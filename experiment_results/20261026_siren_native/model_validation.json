@@ -1,0 +1,40 @@
+{
+  "complete": true,
+  "protocol_sha256": "de35187d7245ba720c82ebb33dc4b854f2446d0ae4753c14edbe269bd3f1bfa2",
+  "digests": {
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/Qwen3-4B/model-00001-of-00003.safetensors": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/Qwen3-4B/model-00002-of-00003.safetensors": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/Qwen3-4B/model-00003-of-00003.safetensors": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1"
+  },
+  "identities": {
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/Qwen3-4B/model-00001-of-00003.safetensors": {
+      "size": 3957900840,
+      "inode": 465582358,
+      "device": 2080,
+      "mtime_ns": 1792952364881606705,
+      "ctime_ns": 1792952373984861920
+    },
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/Qwen3-4B/model-00002-of-00003.safetensors": {
+      "size": 3987450520,
+      "inode": 465582360,
+      "device": 2080,
+      "mtime_ns": 1792952370133175483,
+      "ctime_ns": 1792952380036373882
+    },
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/Qwen3-4B/model-00003-of-00003.safetensors": {
+      "size": 99630640,
+      "inode": 465580877,
+      "device": 2080,
+      "mtime_ns": 1792950646656620616,
+      "ctime_ns": 1792950646664620816
+    }
+  },
+  "metadata": {
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/Qwen3-4B/tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/Qwen3-4B/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/Qwen3-4B/config.json": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/Qwen3-4B/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/Qwen3-4B/generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/Qwen3-4B/model.safetensors.index.json": "6dc0981b8829fead746441f68f38f24c5ca4a3a66351f652c26c6df0efc43ab2"
+  }
+}

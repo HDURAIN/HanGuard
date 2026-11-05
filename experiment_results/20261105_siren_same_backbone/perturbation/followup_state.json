@@ -1,0 +1,30 @@
+{
+  "state": "archiving",
+  "complete": false,
+  "study": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_siren_same_backbone_20261105",
+  "identity": {
+    "pid": 1694575,
+    "uid": 1036,
+    "start_time_ticks": 3529103,
+    "command_sha256": "477a0509c2d5bb1ddd45bfda0acd511537df2df21693efe0b474e63403c3bd86",
+    "argv": [
+      "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/.venv-hanguard/bin/python",
+      "-u",
+      "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/scripts/hanguard/siren_same_backbone_perturbation.py",
+      "followup",
+      "--study",
+      "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_siren_same_backbone_20261105",
+      "--output",
+      "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_siren_same_backbone_20261105/perturbation",
+      "--poll-seconds",
+      "5",
+      "--bootstrap",
+      "1000"
+    ],
+    "cwd": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard"
+  },
+  "active_workers": [],
+  "resource_failed_caps_by_gpu": {},
+  "retry_after_by_gpu": {},
+  "updated_unix": 1793877247.4326785
+}

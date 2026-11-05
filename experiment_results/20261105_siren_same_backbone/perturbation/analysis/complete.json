@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "schema": "siren_same_backbone_perturbation_v1",
+  "streams": 33,
+  "bootstrap": 1000,
+  "files": {
+    "results.json": "a391b12f7bda31ab537f4dd34e92bd45d6ec7518747949905f5d8e76108fc763",
+    "metrics_per_seed.csv": "f48aaff9ef82ef90c3ba570a37bbf41f0fbf83e3c0c59516e76be7e525552077",
+    "clean_numerical_consistency.json": "2d30e682b4040c597943ae4091cced0af9f32addabbe78e69bd1dfdf312bc39e",
+    "paired_counts.csv": "b91abd6b843f0d43006d0c4c004caf8b746a674416e74cad0ccf096a31193a56",
+    "paired_predictions.parquet": "7ecf0374c4c3e561e376d09b5e5f70acd9760b1bd4542ce29416229c5d3a9b36",
+    "metrics_seed_summary.csv": "7a253c398ee3361557affc61437d62041681bc1de6f1ccc91ca7289e9b7db40f",
+    "clean_numerical_consistency.csv": "980a972bbeecc75bf7284069acc2b312b8343d283d9fc850d4573ea16ecbde56"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "documentation_precision_correction",
+  "recorded_unix": 1793846449.8507884,
+  "supersedes": "The word lossless in the frozen protocol feature description",
+  "actual": "BF16 valid-token mean, then FP16 storage; very small values may round or underflow because BF16 and FP16 exponent ranges differ",
+  "changes_to_code_data_or_training": false,
+  "scientific_dtype_definition_unchanged": true
+}

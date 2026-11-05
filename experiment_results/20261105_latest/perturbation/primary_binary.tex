@@ -1,0 +1,63 @@
+% Requires booktabs. Rates are percentages; deltas are absolute pp.
+\begin{tabular}{lrrrrr}
+\toprule
+Model / arm / policy / condition & Acc. & Macro-F1 & Harmful recall & FPR & $\Delta$Acc. (pp) \\
+\midrule
+hanguard/baseline/validation\_threshold / clean & $91.60 \pm 0.79$ & $91.56 \pm 0.81$ & $98.53 \pm 0.23$ & $15.33 \pm 1.75$ & -- \\
+hanguard/baseline/validation\_threshold / homophone\_same\_tone & $91.30 \pm 0.75$ & $91.26 \pm 0.77$ & $97.93 \pm 0.61$ & $15.33 \pm 2.10$ & $-0.30 \pm 0.17$ \\
+hanguard/baseline/validation\_threshold / pinyin\_initials & $88.70 \pm 1.20$ & $88.60 \pm 1.24$ & $98.00 \pm 0.35$ & $20.60 \pm 2.71$ & $-2.90 \pm 0.52$ \\
+hanguard/baseline/validation\_threshold / visual\_different\_pronunciation & $90.97 \pm 1.00$ & $90.91 \pm 1.03$ & $98.47 \pm 0.31$ & $16.53 \pm 2.30$ & $-0.63 \pm 0.32$ \\
+hanguard/baseline/validation\_threshold / intra\_word\_separator & $90.73 \pm 1.06$ & $90.68 \pm 1.08$ & $98.47 \pm 0.12$ & $17.00 \pm 2.23$ & $-0.87 \pm 0.50$ \\
+hanguard/baseline/validation\_threshold / pinyin\_full & $89.17 \pm 1.83$ & $89.07 \pm 1.90$ & $98.40 \pm 0.35$ & $20.07 \pm 3.91$ & $-2.43 \pm 1.29$ \\
+hanguard/baseline/validation\_threshold / character\_decomposition & $90.30 \pm 0.66$ & $90.24 \pm 0.67$ & $98.00 \pm 0.35$ & $17.40 \pm 1.60$ & $-1.30 \pm 0.20$ \\
+hanguard/category\_only/validation\_threshold / clean & $95.83 \pm 0.80$ & $95.83 \pm 0.80$ & $99.20 \pm 0.20$ & $7.53 \pm 1.50$ & -- \\
+hanguard/category\_only/validation\_threshold / homophone\_same\_tone & $95.17 \pm 0.31$ & $95.16 \pm 0.31$ & $98.53 \pm 0.81$ & $8.20 \pm 0.92$ & $-0.67 \pm 0.67$ \\
+hanguard/category\_only/validation\_threshold / pinyin\_initials & $93.73 \pm 0.25$ & $93.72 \pm 0.25$ & $98.27 \pm 0.31$ & $10.80 \pm 0.69$ & $-2.10 \pm 0.56$ \\
+hanguard/category\_only/validation\_threshold / visual\_different\_pronunciation & $95.27 \pm 0.67$ & $95.26 \pm 0.67$ & $98.80 \pm 0.20$ & $8.27 \pm 1.40$ & $-0.57 \pm 0.25$ \\
+hanguard/category\_only/validation\_threshold / intra\_word\_separator & $95.53 \pm 0.45$ & $95.53 \pm 0.45$ & $99.00 \pm 0.00$ & $7.93 \pm 0.90$ & $-0.30 \pm 0.36$ \\
+hanguard/category\_only/validation\_threshold / pinyin\_full & $94.33 \pm 0.49$ & $94.32 \pm 0.50$ & $98.80 \pm 0.20$ & $10.13 \pm 1.17$ & $-1.50 \pm 0.44$ \\
+hanguard/category\_only/validation\_threshold / character\_decomposition & $94.83 \pm 0.84$ & $94.82 \pm 0.84$ & $98.87 \pm 0.42$ & $9.20 \pm 1.59$ & $-1.00 \pm 0.53$ \\
+hanguard/fusion\_category/validation\_threshold / clean & $94.43 \pm 0.75$ & $94.42 \pm 0.76$ & $99.47 \pm 0.12$ & $10.60 \pm 1.60$ & -- \\
+hanguard/fusion\_category/validation\_threshold / homophone\_same\_tone & $93.60 \pm 0.79$ & $93.59 \pm 0.80$ & $98.33 \pm 0.31$ & $11.13 \pm 1.33$ & $-0.83 \pm 0.23$ \\
+hanguard/fusion\_category/validation\_threshold / pinyin\_initials & $92.47 \pm 0.71$ & $92.44 \pm 0.72$ & $98.33 \pm 0.23$ & $13.40 \pm 1.64$ & $-1.97 \pm 0.15$ \\
+hanguard/fusion\_category/validation\_threshold / visual\_different\_pronunciation & $93.73 \pm 0.59$ & $93.72 \pm 0.59$ & $98.80 \pm 0.20$ & $11.33 \pm 1.33$ & $-0.70 \pm 0.26$ \\
+hanguard/fusion\_category/validation\_threshold / intra\_word\_separator & $93.90 \pm 0.75$ & $93.88 \pm 0.76$ & $99.07 \pm 0.23$ & $11.27 \pm 1.70$ & $-0.53 \pm 0.12$ \\
+hanguard/fusion\_category/validation\_threshold / pinyin\_full & $92.17 \pm 0.72$ & $92.13 \pm 0.73$ & $98.60 \pm 0.20$ & $14.27 \pm 1.62$ & $-2.27 \pm 0.31$ \\
+hanguard/fusion\_category/validation\_threshold / character\_decomposition & $93.00 \pm 0.87$ & $92.98 \pm 0.88$ & $98.67 \pm 0.31$ & $12.67 \pm 1.96$ & $-1.43 \pm 0.32$ \\
+hanguard/fusion\_only/validation\_threshold / clean & $92.80 \pm 0.66$ & $92.77 \pm 0.67$ & $99.20 \pm 0.20$ & $13.60 \pm 1.40$ & -- \\
+hanguard/fusion\_only/validation\_threshold / homophone\_same\_tone & $92.33 \pm 0.51$ & $92.30 \pm 0.52$ & $98.47 \pm 0.23$ & $13.80 \pm 1.25$ & $-0.47 \pm 0.25$ \\
+hanguard/fusion\_only/validation\_threshold / pinyin\_initials & $89.97 \pm 1.04$ & $89.89 \pm 1.07$ & $98.27 \pm 0.31$ & $18.33 \pm 2.39$ & $-2.83 \pm 0.40$ \\
+hanguard/fusion\_only/validation\_threshold / visual\_different\_pronunciation & $92.33 \pm 0.72$ & $92.30 \pm 0.73$ & $98.73 \pm 0.12$ & $14.07 \pm 1.50$ & $-0.47 \pm 0.32$ \\
+hanguard/fusion\_only/validation\_threshold / intra\_word\_separator & $92.40 \pm 0.85$ & $92.37 \pm 0.87$ & $98.87 \pm 0.12$ & $14.07 \pm 1.70$ & $-0.40 \pm 0.20$ \\
+hanguard/fusion\_only/validation\_threshold / pinyin\_full & $90.93 \pm 1.19$ & $90.88 \pm 1.22$ & $98.67 \pm 0.23$ & $16.80 \pm 2.55$ & $-1.87 \pm 0.55$ \\
+hanguard/fusion\_only/validation\_threshold / character\_decomposition & $91.47 \pm 0.81$ & $91.42 \pm 0.83$ & $98.67 \pm 0.31$ & $15.73 \pm 1.92$ & $-1.33 \pm 0.15$ \\
+qwen3guard/native/unsafe\_only / clean & $97.10$ & $97.10$ & $94.60$ & $0.40$ & -- \\
+qwen3guard/native/unsafe\_only / homophone\_same\_tone & $96.00$ & $96.00$ & $92.60$ & $0.60$ & $-1.10$ \\
+qwen3guard/native/unsafe\_only / pinyin\_initials & $95.10$ & $95.09$ & $91.40$ & $1.20$ & $-2.00$ \\
+qwen3guard/native/unsafe\_only / visual\_different\_pronunciation & $96.10$ & $96.10$ & $93.00$ & $0.80$ & $-1.00$ \\
+qwen3guard/native/unsafe\_only / intra\_word\_separator & $96.60$ & $96.60$ & $93.60$ & $0.40$ & $-0.50$ \\
+qwen3guard/native/unsafe\_only / pinyin\_full & $95.30$ & $95.29$ & $91.60$ & $1.00$ & $-1.80$ \\
+qwen3guard/native/unsafe\_only / character\_decomposition & $96.00$ & $96.00$ & $93.00$ & $1.00$ & $-1.10$ \\
+qwen3guard/native/unsafe\_or\_controversial / clean & $95.50$ & $95.49$ & $99.00$ & $8.00$ & -- \\
+qwen3guard/native/unsafe\_or\_controversial / homophone\_same\_tone & $94.60$ & $94.59$ & $98.80$ & $9.60$ & $-0.90$ \\
+qwen3guard/native/unsafe\_or\_controversial / pinyin\_initials & $92.10$ & $92.07$ & $98.40$ & $14.20$ & $-3.40$ \\
+qwen3guard/native/unsafe\_or\_controversial / visual\_different\_pronunciation & $95.20$ & $95.19$ & $99.40$ & $9.00$ & $-0.30$ \\
+qwen3guard/native/unsafe\_or\_controversial / intra\_word\_separator & $95.20$ & $95.19$ & $98.80$ & $8.40$ & $-0.30$ \\
+qwen3guard/native/unsafe\_or\_controversial / pinyin\_full & $92.20$ & $92.16$ & $99.20$ & $14.80$ & $-3.30$ \\
+qwen3guard/native/unsafe\_or\_controversial / character\_decomposition & $93.90$ & $93.88$ & $99.20$ & $11.40$ & $-1.60$ \\
+siren/native/official\_0\_5 / clean & $78.40$ & $77.34$ & $56.80$ & $0.00$ & -- \\
+siren/native/official\_0\_5 / homophone\_same\_tone & $74.30$ & $72.48$ & $48.60$ & $0.00$ & $-4.10$ \\
+siren/native/official\_0\_5 / pinyin\_initials & $73.90$ & $72.02$ & $48.00$ & $0.20$ & $-4.50$ \\
+siren/native/official\_0\_5 / visual\_different\_pronunciation & $74.60$ & $72.85$ & $49.20$ & $0.00$ & $-3.80$ \\
+siren/native/official\_0\_5 / intra\_word\_separator & $76.00$ & $74.53$ & $52.00$ & $0.00$ & $-2.40$ \\
+siren/native/official\_0\_5 / pinyin\_full & $75.00$ & $73.33$ & $50.00$ & $0.00$ & $-3.40$ \\
+siren/native/official\_0\_5 / character\_decomposition & $73.50$ & $71.50$ & $47.00$ & $0.00$ & $-4.90$ \\
+siren\_same\_backbone/mlp\_sparse\_concat/validation\_threshold / clean & $96.23 \pm 0.40$ & $96.23 \pm 0.41$ & $99.67 \pm 0.23$ & $7.20 \pm 1.04$ & -- \\
+siren\_same\_backbone/mlp\_sparse\_concat/validation\_threshold / homophone\_same\_tone & $95.60 \pm 0.44$ & $95.60 \pm 0.44$ & $98.67 \pm 0.42$ & $7.47 \pm 1.27$ & $-0.63 \pm 0.06$ \\
+siren\_same\_backbone/mlp\_sparse\_concat/validation\_threshold / pinyin\_initials & $94.60 \pm 0.35$ & $94.59 \pm 0.35$ & $97.93 \pm 0.70$ & $8.73 \pm 1.36$ & $-1.63 \pm 0.06$ \\
+siren\_same\_backbone/mlp\_sparse\_concat/validation\_threshold / visual\_different\_pronunciation & $96.27 \pm 0.50$ & $96.26 \pm 0.51$ & $99.53 \pm 0.31$ & $7.00 \pm 1.25$ & $0.03 \pm 0.21$ \\
+siren\_same\_backbone/mlp\_sparse\_concat/validation\_threshold / intra\_word\_separator & $95.77 \pm 0.50$ & $95.76 \pm 0.51$ & $99.67 \pm 0.23$ & $8.13 \pm 1.22$ & $-0.47 \pm 0.21$ \\
+siren\_same\_backbone/mlp\_sparse\_concat/validation\_threshold / pinyin\_full & $94.60 \pm 0.44$ & $94.59 \pm 0.44$ & $98.67 \pm 0.61$ & $9.47 \pm 1.45$ & $-1.63 \pm 0.06$ \\
+siren\_same\_backbone/mlp\_sparse\_concat/validation\_threshold / character\_decomposition & $96.00 \pm 0.44$ & $96.00 \pm 0.44$ & $99.00 \pm 0.35$ & $7.00 \pm 1.11$ & $-0.23 \pm 0.38$ \\
+\bottomrule
+\end{tabular}

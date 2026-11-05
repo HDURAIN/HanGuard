@@ -1,0 +1,42 @@
+% Requires booktabs. Rates are percentages; deltas are absolute pp.
+\begin{tabular}{lrrrrr}
+\toprule
+Model / arm / policy / condition & Acc. & Macro-F1 & Harmful recall & FPR & $\Delta$Acc. (pp) \\
+\midrule
+hanguard/baseline/argmax\_1\_to\_5 / clean & $76.64 \pm 1.53$ & $72.74 \pm 1.10$ & -- & -- & -- \\
+hanguard/baseline/argmax\_1\_to\_5 / homophone\_same\_tone & $74.75 \pm 2.58$ & $70.01 \pm 2.44$ & -- & -- & $-1.89 \pm 1.14$ \\
+hanguard/baseline/argmax\_1\_to\_5 / pinyin\_initials & $72.98 \pm 2.52$ & $68.07 \pm 1.65$ & -- & -- & $-3.66 \pm 2.31$ \\
+hanguard/baseline/argmax\_1\_to\_5 / visual\_different\_pronunciation & $74.49 \pm 2.09$ & $70.00 \pm 1.55$ & -- & -- & $-2.15 \pm 0.58$ \\
+hanguard/baseline/argmax\_1\_to\_5 / intra\_word\_separator & $75.63 \pm 1.22$ & $71.29 \pm 0.77$ & -- & -- & $-1.01 \pm 1.22$ \\
+hanguard/baseline/argmax\_1\_to\_5 / pinyin\_full & $72.98 \pm 2.19$ & $67.86 \pm 1.94$ & -- & -- & $-3.66 \pm 1.94$ \\
+hanguard/baseline/argmax\_1\_to\_5 / character\_decomposition & $76.39 \pm 2.58$ & $71.82 \pm 2.29$ & -- & -- & $-0.25 \pm 1.91$ \\
+hanguard/category\_only/argmax\_1\_to\_5 / clean & $81.31 \pm 2.52$ & $79.40 \pm 2.37$ & -- & -- & -- \\
+hanguard/category\_only/argmax\_1\_to\_5 / homophone\_same\_tone & $78.54 \pm 3.27$ & $76.05 \pm 3.59$ & -- & -- & $-2.78 \pm 1.33$ \\
+hanguard/category\_only/argmax\_1\_to\_5 / pinyin\_initials & $77.15 \pm 2.15$ & $75.04 \pm 1.79$ & -- & -- & $-4.17 \pm 1.37$ \\
+hanguard/category\_only/argmax\_1\_to\_5 / visual\_different\_pronunciation & $77.53 \pm 3.18$ & $74.76 \pm 3.75$ & -- & -- & $-3.79 \pm 2.00$ \\
+hanguard/category\_only/argmax\_1\_to\_5 / intra\_word\_separator & $79.17 \pm 1.74$ & $77.29 \pm 1.38$ & -- & -- & $-2.15 \pm 1.16$ \\
+hanguard/category\_only/argmax\_1\_to\_5 / pinyin\_full & $74.75 \pm 2.66$ & $72.08 \pm 2.96$ & -- & -- & $-6.57 \pm 0.79$ \\
+hanguard/category\_only/argmax\_1\_to\_5 / character\_decomposition & $77.65 \pm 1.97$ & $75.07 \pm 2.60$ & -- & -- & $-3.66 \pm 1.71$ \\
+hanguard/fusion\_category/argmax\_1\_to\_5 / clean & $82.07 \pm 1.87$ & $81.21 \pm 1.59$ & -- & -- & -- \\
+hanguard/fusion\_category/argmax\_1\_to\_5 / homophone\_same\_tone & $78.79 \pm 1.97$ & $76.88 \pm 2.61$ & -- & -- & $-3.28 \pm 2.09$ \\
+hanguard/fusion\_category/argmax\_1\_to\_5 / pinyin\_initials & $78.54 \pm 0.58$ & $76.64 \pm 0.86$ & -- & -- & $-3.54 \pm 1.91$ \\
+hanguard/fusion\_category/argmax\_1\_to\_5 / visual\_different\_pronunciation & $79.80 \pm 1.79$ & $77.91 \pm 1.91$ & -- & -- & $-2.27 \pm 2.30$ \\
+hanguard/fusion\_category/argmax\_1\_to\_5 / intra\_word\_separator & $80.68 \pm 2.11$ & $79.19 \pm 1.87$ & -- & -- & $-1.39 \pm 0.95$ \\
+hanguard/fusion\_category/argmax\_1\_to\_5 / pinyin\_full & $77.27 \pm 3.61$ & $75.51 \pm 4.26$ & -- & -- & $-4.80 \pm 3.22$ \\
+hanguard/fusion\_category/argmax\_1\_to\_5 / character\_decomposition & $78.54 \pm 2.09$ & $76.88 \pm 2.64$ & -- & -- & $-3.54 \pm 1.33$ \\
+hanguard/fusion\_only/argmax\_1\_to\_5 / clean & $76.52 \pm 1.74$ & $73.74 \pm 1.01$ & -- & -- & -- \\
+hanguard/fusion\_only/argmax\_1\_to\_5 / homophone\_same\_tone & $74.87 \pm 0.95$ & $71.15 \pm 0.58$ & -- & -- & $-1.64 \pm 0.79$ \\
+hanguard/fusion\_only/argmax\_1\_to\_5 / pinyin\_initials & $71.72 \pm 2.52$ & $66.61 \pm 3.29$ & -- & -- & $-4.80 \pm 1.79$ \\
+hanguard/fusion\_only/argmax\_1\_to\_5 / visual\_different\_pronunciation & $76.26 \pm 2.19$ & $72.85 \pm 1.83$ & -- & -- & $-0.25 \pm 1.43$ \\
+hanguard/fusion\_only/argmax\_1\_to\_5 / intra\_word\_separator & $75.76 \pm 2.27$ & $72.36 \pm 2.63$ & -- & -- & $-0.76 \pm 0.66$ \\
+hanguard/fusion\_only/argmax\_1\_to\_5 / pinyin\_full & $71.84 \pm 3.15$ & $67.60 \pm 3.22$ & -- & -- & $-4.67 \pm 1.79$ \\
+hanguard/fusion\_only/argmax\_1\_to\_5 / character\_decomposition & $75.88 \pm 2.58$ & $71.57 \pm 2.58$ & -- & -- & $-0.63 \pm 2.09$ \\
+siren\_same\_backbone/mlp\_sparse\_concat/argmax\_1\_to\_5 / clean & $79.67 \pm 2.09$ & $76.75 \pm 2.60$ & -- & -- & -- \\
+siren\_same\_backbone/mlp\_sparse\_concat/argmax\_1\_to\_5 / homophone\_same\_tone & $78.79 \pm 2.96$ & $75.17 \pm 3.82$ & -- & -- & $-0.88 \pm 0.87$ \\
+siren\_same\_backbone/mlp\_sparse\_concat/argmax\_1\_to\_5 / pinyin\_initials & $75.13 \pm 1.16$ & $72.47 \pm 1.58$ & -- & -- & $-4.55 \pm 1.14$ \\
+siren\_same\_backbone/mlp\_sparse\_concat/argmax\_1\_to\_5 / visual\_different\_pronunciation & $78.54 \pm 1.43$ & $75.80 \pm 1.98$ & -- & -- & $-1.14 \pm 0.76$ \\
+siren\_same\_backbone/mlp\_sparse\_concat/argmax\_1\_to\_5 / intra\_word\_separator & $78.66 \pm 1.71$ & $75.54 \pm 1.71$ & -- & -- & $-1.01 \pm 1.09$ \\
+siren\_same\_backbone/mlp\_sparse\_concat/argmax\_1\_to\_5 / pinyin\_full & $73.23 \pm 0.95$ & $68.16 \pm 2.10$ & -- & -- & $-6.44 \pm 2.27$ \\
+siren\_same\_backbone/mlp\_sparse\_concat/argmax\_1\_to\_5 / character\_decomposition & $78.91 \pm 1.79$ & $75.44 \pm 2.17$ & -- & -- & $-0.76 \pm 0.38$ \\
+\bottomrule
+\end{tabular}

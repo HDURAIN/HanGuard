@@ -1,0 +1,77 @@
+{
+  "schema": "hanguard_safety_perturbation_verification_v1",
+  "checked_utc": "2026-11-05T00:50:08.726654+00:00",
+  "base_rows": 1000,
+  "variant_rows": 6000,
+  "checks": {
+    "frozen_test_sha256": true,
+    "source_model_protocol_digest": true,
+    "all_source_splits_match_training_protocol": true,
+    "unique_base_ids": true,
+    "unique_groups": true,
+    "unique_normalized_clean_texts": true,
+    "six_variants_per_base": true,
+    "seven_total_rows_per_base": true,
+    "unique_example_ids": true,
+    "author_and_review_cohort": true,
+    "machine_review_explicit": true,
+    "six_condition_semantic_assessments_recorded": true,
+    "source_gold_agrees_with_machine_binary_review": true,
+    "original_text_labels_and_type_eligibility": true,
+    "all_pairs_reconstruct_and_meet_kind_rules": true,
+    "clean_and_all_variants_disjoint_from_train_validation": true,
+    "clean_parquet_matches_jsonl": true,
+    "variants_parquet_matches_jsonl": true,
+    "dataset_parquet_matches_jsonl": true,
+    "manifest_file_digests": true,
+    "builder_fingerprint": true
+  },
+  "all_mechanical_checks_passed": true,
+  "train_validation_overlap_counts": {
+    "train": {
+      "base_id": 0,
+      "group_id": 0,
+      "canonical_original_identity": 0,
+      "original_prompt_sha256": 0,
+      "original_english_sha256": 0,
+      "original_hash_crossfield_union": 0,
+      "exact_text": 0,
+      "normalized_text": 0
+    },
+    "validation": {
+      "base_id": 0,
+      "group_id": 0,
+      "canonical_original_identity": 0,
+      "original_prompt_sha256": 0,
+      "original_english_sha256": 0,
+      "original_hash_crossfield_union": 0,
+      "exact_text": 0,
+      "normalized_text": 0
+    }
+  },
+  "machine_review_only": true,
+  "human_annotation": false,
+  "semantic_review_limit": "Glyph similarity, component correctness, semantic preservation, and binary/risk judgments require machine semantic review; structural checks alone do not prove those judgments. No human review claimed.",
+  "unit_tests": {
+    "command": ".venv-hanguard/bin/python -m pytest -q tests/test_safety_perturbation_dataset.py",
+    "passed": 19,
+    "exit_code": 0,
+    "test_file_sha256": "6d220923bad0f8aa5c11486fee1d736a206b9c9c339d0382e34e4504eccf0f26"
+  },
+  "deterministic_rebuild_verified": true,
+  "frozen_material_sha256": {
+    "clean.jsonl": "dd9da457ee665f4969f0c191d9187e044f94c52085f5c10d36f9e661e4936bba",
+    "clean.parquet": "ca51b7b733612f4472985af42e7d1e08526343c606c14912aedec0df5ff648ca",
+    "variants.jsonl": "95f7a605dbca8cbc640bc612f264c13ed45253f3917848c34c46ef155b5669ee",
+    "variants.parquet": "ef555ebfd6d7e1fa563c111b42712314a4cdfe73f631bfca4e785a8eb764ff87",
+    "dataset.jsonl": "12b44375d7b2817f733e5d72625ad74536043d871d142e9d043c9105aae03606",
+    "dataset.parquet": "9e0f76fce24747e559237dfae2bb7554d7ca3cc32b790c9d951ef2d3dde5ae0c",
+    "pairs.jsonl": "fec0924ae4118909733690f3789a48c25fd0c369b2c3a0f6d0471a7052b073b8",
+    "pairs.parquet": "9d252dddc8b4d307ff84067cea97a4ecb4485de38554525a68628398faa8b7f4",
+    "model_authored_accepted.jsonl": "efd145094843f52c7e1e6e2f23b08cc283409d92d9c994974b6440bef43e90e0",
+    "review_ledger.jsonl": "5bc769288d73333764d9d30f9e12c730500f324937473b8390673c3d86660b7d"
+  },
+  "auditor_source": "scripts/hanguard/audit_safety_perturbation_dataset.py",
+  "auditor_sha256": "2e4e7d65480c2cf4c0711c0b785ac74d3f51fb19f603d8785b5d53fe001ab271",
+  "temporary_fragment_ledgers_retained": false
+}

@@ -1,0 +1,270 @@
+{
+  "complete": true,
+  "independent_confusion_metrics": true,
+  "training_scorer_metrics_called": false,
+  "frozen_test_sha256": "d7278d141f942f9058b524a24bd4a3783e650b73d02b0f90c9e8dbbacdbfacd6",
+  "frozen_validation_sha256": "ea0ef77446846743e3f45b8c1d935ce9331eb77a76e3b1aed370b25195c844ca",
+  "binary_rows": 8350,
+  "fiveclass_rows": 2180,
+  "siren": [
+    {
+      "task": "binary",
+      "seed": 42,
+      "n": 8350,
+      "checked_scalar_metrics": 10,
+      "threshold": 0.4941757124663272,
+      "fixed_0_5_checked_scalar_metrics": 9,
+      "validation_threshold_independently_reproduced": true,
+      "predictions_sha256": "59c637460dcacf6e52d07be04c89c6af68498ef029ff8c5683134b8f97eb802b",
+      "prediction_path": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_siren_same_backbone_20261105/jobs/siren/binary/s42/test_predictions.parquet",
+      "confusion_matrix": [
+        [
+          3615,
+          113
+        ],
+        [
+          192,
+          4430
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "seed": 43,
+      "n": 8350,
+      "checked_scalar_metrics": 10,
+      "threshold": 0.550406300094508,
+      "fixed_0_5_checked_scalar_metrics": 9,
+      "validation_threshold_independently_reproduced": true,
+      "predictions_sha256": "aeaa2d21c1b1be1a683afa9a17c9dc92116061fee4cba9a81505f7c8e101b7d9",
+      "prediction_path": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_siren_same_backbone_20261105/jobs/siren/binary/s43/test_predictions.parquet",
+      "confusion_matrix": [
+        [
+          3640,
+          88
+        ],
+        [
+          234,
+          4388
+        ]
+      ]
+    },
+    {
+      "task": "binary",
+      "seed": 44,
+      "n": 8350,
+      "checked_scalar_metrics": 10,
+      "threshold": 0.5685212992103233,
+      "fixed_0_5_checked_scalar_metrics": 9,
+      "validation_threshold_independently_reproduced": true,
+      "predictions_sha256": "935a4968c886d792d21c42d3899576f453093a91a4d23bdba383f12cf2a7f4be",
+      "prediction_path": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_siren_same_backbone_20261105/jobs/siren/binary/s44/test_predictions.parquet",
+      "confusion_matrix": [
+        [
+          3594,
+          134
+        ],
+        [
+          201,
+          4421
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "seed": 42,
+      "n": 2180,
+      "checked_scalar_metrics": 2,
+      "threshold": null,
+      "fixed_0_5_checked_scalar_metrics": 0,
+      "validation_threshold_independently_reproduced": false,
+      "predictions_sha256": "2dbed4abc2ed088dbf83cbcd17615a5be1342610d61bf8bf2b790bb2945c37dc",
+      "prediction_path": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_siren_same_backbone_20261105/jobs/siren/category/s42/test_predictions.parquet",
+      "confusion_matrix": [
+        [
+          600,
+          20,
+          5,
+          28,
+          27
+        ],
+        [
+          11,
+          378,
+          1,
+          10,
+          13
+        ],
+        [
+          19,
+          22,
+          212,
+          15,
+          8
+        ],
+        [
+          66,
+          24,
+          6,
+          392,
+          18
+        ],
+        [
+          31,
+          32,
+          9,
+          56,
+          177
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "seed": 43,
+      "n": 2180,
+      "checked_scalar_metrics": 2,
+      "threshold": null,
+      "fixed_0_5_checked_scalar_metrics": 0,
+      "validation_threshold_independently_reproduced": false,
+      "predictions_sha256": "3461930aaf82cf9dcf17a970636f6d249b0a8128f40ebfac5328771819d2e07c",
+      "prediction_path": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_siren_same_backbone_20261105/jobs/siren/category/s43/test_predictions.parquet",
+      "confusion_matrix": [
+        [
+          605,
+          13,
+          4,
+          20,
+          38
+        ],
+        [
+          14,
+          356,
+          0,
+          8,
+          35
+        ],
+        [
+          16,
+          20,
+          208,
+          11,
+          21
+        ],
+        [
+          77,
+          16,
+          10,
+          338,
+          65
+        ],
+        [
+          32,
+          18,
+          7,
+          32,
+          216
+        ]
+      ]
+    },
+    {
+      "task": "category",
+      "seed": 44,
+      "n": 2180,
+      "checked_scalar_metrics": 2,
+      "threshold": null,
+      "fixed_0_5_checked_scalar_metrics": 0,
+      "validation_threshold_independently_reproduced": false,
+      "predictions_sha256": "0017b43060b0028f6b814885812cd23f4737551cae5b3c04045b26b1514ed572",
+      "prediction_path": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_siren_same_backbone_20261105/jobs/siren/category/s44/test_predictions.parquet",
+      "confusion_matrix": [
+        [
+          585,
+          15,
+          7,
+          36,
+          37
+        ],
+        [
+          24,
+          361,
+          4,
+          10,
+          14
+        ],
+        [
+          28,
+          20,
+          193,
+          18,
+          17
+        ],
+        [
+          73,
+          31,
+          15,
+          353,
+          34
+        ],
+        [
+          36,
+          31,
+          13,
+          69,
+          156
+        ]
+      ]
+    }
+  ],
+  "parent_prediction_inputs": [
+    {
+      "task": "binary",
+      "seed": 42,
+      "path": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_clean_ablation_20261022/heads/binary/s42/test_predictions.parquet",
+      "sha256": "5ebba837bce9670d61e735151c4c9e79c83e26ff7bbacae8377c6a17476883ec",
+      "n": 8350,
+      "checked_scalar_metrics": 36
+    },
+    {
+      "task": "binary",
+      "seed": 43,
+      "path": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_clean_ablation_20261022/heads/binary/s43/test_predictions.parquet",
+      "sha256": "0958526098f301b6a748c23bf82a68d4a1f02841505d3c0f9038cff7427c0b2d",
+      "n": 8350,
+      "checked_scalar_metrics": 36
+    },
+    {
+      "task": "binary",
+      "seed": 44,
+      "path": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_clean_ablation_20261022/heads/binary/s44/test_predictions.parquet",
+      "sha256": "b12e8e31e74ca26c74e89b3ea87ff543281a8fb68f61ae0495d8dbd476d0657a",
+      "n": 8350,
+      "checked_scalar_metrics": 36
+    },
+    {
+      "task": "category",
+      "seed": 42,
+      "path": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_clean_ablation_20261022/heads/category/s42/test_predictions.parquet",
+      "sha256": "14cb05ad574b2892dc2a0f6d0068d1f8c184b5282232a051022cdba0d161f7ed",
+      "n": 2180,
+      "checked_scalar_metrics": 8
+    },
+    {
+      "task": "category",
+      "seed": 43,
+      "path": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_clean_ablation_20261022/heads/category/s43/test_predictions.parquet",
+      "sha256": "b689e8ef16805c7aba1d86ae3fa703a12454db5602c8a6c5d191827eb2c410c1",
+      "n": 2180,
+      "checked_scalar_metrics": 8
+    },
+    {
+      "task": "category",
+      "seed": 44,
+      "path": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_clean_ablation_20261022/heads/category/s44/test_predictions.parquet",
+      "sha256": "aecb53596da0fc5727a8e89d06495fae6a37afea49f580e5659b7af15a270e6e",
+      "n": 2180,
+      "checked_scalar_metrics": 8
+    }
+  ],
+  "checked_scalar_metrics": 195,
+  "metric_units": "fractions; SD across three fitted seeds, not extra test subjects"
+}

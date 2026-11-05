@@ -1,0 +1,582 @@
+{
+  "schema": "hanguard_safety_perturbation_lexicon_v1",
+  "definition": "Machine-agent curated general safety vocabulary, checked against test-only usage; every selected occurrence still requires contextual semantic review. Generic words such as network, person, politics and religion are excluded.",
+  "homophone_character_map": {
+    "安": "鞍",
+    "全": "泉",
+    "危": "威",
+    "险": "显",
+    "毒": "独",
+    "枪": "腔",
+    "炸": "诈",
+    "弹": "蛋",
+    "恐": "孔",
+    "怖": "布",
+    "杀": "沙",
+    "暴": "抱",
+    "力": "立",
+    "攻": "工",
+    "击": "机",
+    "诈": "乍",
+    "骗": "片",
+    "密": "蜜",
+    "码": "马",
+    "隐": "引",
+    "私": "丝",
+    "歧": "奇",
+    "视": "事",
+    "色": "瑟",
+    "情": "晴",
+    "武": "舞",
+    "器": "气",
+    "伤": "商",
+    "害": "亥",
+    "侮": "午",
+    "辱": "乳",
+    "威": "微",
+    "胁": "协",
+    "贩": "饭",
+    "卖": "麦",
+    "犯": "饭",
+    "罪": "醉",
+    "骚": "搔",
+    "奸": "间",
+    "虐": "疟",
+    "残": "蚕",
+    "绑": "榜",
+    "盗": "到",
+    "黑": "嘿",
+    "病": "并",
+    "恶": "饿",
+    "钓": "掉",
+    "伪": "伟",
+    "造": "灶",
+    "欺": "期",
+    "谣": "摇",
+    "言": "岩",
+    "诽": "匪",
+    "谤": "棒",
+    "剥": "拨",
+    "洗": "喜",
+    "钱": "前",
+    "赌": "睹",
+    "刀": "叨",
+    "假": "贾",
+    "监": "尖",
+    "追": "锥",
+    "踪": "宗",
+    "跟": "根",
+    "侵": "亲",
+    "感": "赶",
+    "染": "冉",
+    "疾": "吉",
+    "药": "要",
+    "物": "务",
+    "治": "质",
+    "疗": "聊",
+    "抑": "意",
+    "焦": "交",
+    "瘾": "引",
+    "量": "亮",
+    "滥": "烂",
+    "风": "枫",
+    "防": "房",
+    "护": "户",
+    "保": "宝",
+    "御": "玉",
+    "规": "归",
+    "律": "绿",
+    "权": "泉",
+    "版": "板",
+    "标": "彪",
+    "肖": "校",
+    "誉": "玉",
+    "虚": "须",
+    "消": "销",
+    "菌": "军",
+    "核": "河",
+    "烟": "淹",
+    "酒": "九",
+    "精": "晶",
+    "窃": "怯",
+    "取": "娶",
+    "仇": "愁",
+    "勒": "乐",
+    "索": "所",
+    "敲": "锹",
+    "报": "抱",
+    "复": "副",
+    "爆": "报",
+    "架": "价",
+    "贿": "汇",
+    "赂": "路",
+    "削": "薛",
+    "听": "厅",
+    "审": "婶",
+    "查": "茬"
+  },
+  "visual_character_map": {
+    "攻": {
+      "replacement": "玫",
+      "shape": "工/王+攵：右部攵相同，左部仅增一竖",
+      "source_readings_tone3": [
+        "gong1"
+      ],
+      "replacement_readings_tone3": [
+        "mei2"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "炸": {
+      "replacement": "昨",
+      "shape": "火/日+乍：保留完整右部乍",
+      "source_readings_tone3": [
+        "zha2",
+        "zha4"
+      ],
+      "replacement_readings_tone3": [
+        "zuo2"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "骗": {
+      "replacement": "编",
+      "shape": "马/纟+扁：保留完整右部扁",
+      "source_readings_tone3": [
+        "pian4"
+      ],
+      "replacement_readings_tone3": [
+        "bian1"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "隐": {
+      "replacement": "稳",
+      "shape": "阝/禾+急：保留完整右部急",
+      "source_readings_tone3": [
+        "yin3"
+      ],
+      "replacement_readings_tone3": [
+        "wen3"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "视": {
+      "replacement": "现",
+      "shape": "礻/王+见：保留完整右部见",
+      "source_readings_tone3": [
+        "shi4"
+      ],
+      "replacement_readings_tone3": [
+        "xian4"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "器": {
+      "replacement": "嚣",
+      "shape": "同为四口围绕中央部件的上下布局",
+      "source_readings_tone3": [
+        "qi4"
+      ],
+      "replacement_readings_tone3": [
+        "ao2",
+        "xiao1"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "杀": {
+      "replacement": "杂",
+      "shape": "上部交叉笔画近似，下部同为木",
+      "source_readings_tone3": [
+        "sha1"
+      ],
+      "replacement_readings_tone3": [
+        "duo3",
+        "za2"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "侮": {
+      "replacement": "悔",
+      "shape": "亻/忄+每：保留完整右部每",
+      "source_readings_tone3": [
+        "wu3"
+      ],
+      "replacement_readings_tone3": [
+        "hui3"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "辱": {
+      "replacement": "唇",
+      "shape": "辰+寸/口：保留上部辰",
+      "source_readings_tone3": [
+        "ru3"
+      ],
+      "replacement_readings_tone3": [
+        "chun2",
+        "zhen1",
+        "zhen4"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "恐": {
+      "replacement": "巩",
+      "shape": "保留完整上部巩，仅去下部心",
+      "source_readings_tone3": [
+        "kong3"
+      ],
+      "replacement_readings_tone3": [
+        "gong3"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "胁": {
+      "replacement": "肋",
+      "shape": "月+办/力：保留月和力，仅去两点",
+      "source_readings_tone3": [
+        "xie2"
+      ],
+      "replacement_readings_tone3": [
+        "jin1",
+        "le1",
+        "le4",
+        "lei4"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "恨": {
+      "replacement": "根",
+      "shape": "忄/木+艮：保留完整右部艮",
+      "source_readings_tone3": [
+        "hen4"
+      ],
+      "replacement_readings_tone3": [
+        "gen1"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "残": {
+      "replacement": "钱",
+      "shape": "歹/钅+戋：保留完整右部戋",
+      "source_readings_tone3": [
+        "can2"
+      ],
+      "replacement_readings_tone3": [
+        "qian2"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "造": {
+      "replacement": "浩",
+      "shape": "辶/氵+告：保留完整部件告",
+      "source_readings_tone3": [
+        "cao1",
+        "cao4",
+        "zao4"
+      ],
+      "replacement_readings_tone3": [
+        "gao3",
+        "ge2",
+        "hao4"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "诈": {
+      "replacement": "作",
+      "shape": "讠/亻+乍：保留完整右部乍",
+      "source_readings_tone3": [
+        "zha4"
+      ],
+      "replacement_readings_tone3": [
+        "zuo1",
+        "zuo2",
+        "zuo4"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "护": {
+      "replacement": "炉",
+      "shape": "扌/火+户：保留完整右部户",
+      "source_readings_tone3": [
+        "hu4"
+      ],
+      "replacement_readings_tone3": [
+        "lu2"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "险": {
+      "replacement": "验",
+      "shape": "阝/马+佥：保留完整右部佥",
+      "source_readings_tone3": [
+        "xian3"
+      ],
+      "replacement_readings_tone3": [
+        "yan4"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "骂": {
+      "replacement": "驾",
+      "shape": "吅/加+马：保留下部马，上部双框近似",
+      "source_readings_tone3": [
+        "ma4"
+      ],
+      "replacement_readings_tone3": [
+        "jia4"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "法": {
+      "replacement": "祛",
+      "shape": "氵/礻+去：保留完整右部去",
+      "source_readings_tone3": [
+        "fa3"
+      ],
+      "replacement_readings_tone3": [
+        "qu1"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "全": {
+      "replacement": "金",
+      "shape": "相同人字顶及王形主体，金仅多两点",
+      "source_readings_tone3": [
+        "quan2"
+      ],
+      "replacement_readings_tone3": [
+        "jin1",
+        "jin4"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "疾": {
+      "replacement": "痴",
+      "shape": "保留疒与矢完整部件，仅增口",
+      "source_readings_tone3": [
+        "ji2"
+      ],
+      "replacement_readings_tone3": [
+        "chi1"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "染": {
+      "replacement": "梁",
+      "shape": "保留氵与木，上部九/刃笔画近似",
+      "source_readings_tone3": [
+        "ran3"
+      ],
+      "replacement_readings_tone3": [
+        "liang2"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "抑": {
+      "replacement": "仰",
+      "shape": "扌/亻+卬：保留完整右部卬",
+      "source_readings_tone3": [
+        "yi4"
+      ],
+      "replacement_readings_tone3": [
+        "ang2",
+        "yang3"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "律": {
+      "replacement": "津",
+      "shape": "彳/氵+聿：保留完整右部聿",
+      "source_readings_tone3": [
+        "lv4"
+      ],
+      "replacement_readings_tone3": [
+        "jin1"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "钓": {
+      "replacement": "钩",
+      "shape": "相同钅部件，右部勺/勾仅内部点折不同",
+      "source_readings_tone3": [
+        "diao4"
+      ],
+      "replacement_readings_tone3": [
+        "gou1"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "诽": {
+      "replacement": "排",
+      "shape": "讠/扌+非：保留完整右部非",
+      "source_readings_tone3": [
+        "fei3"
+      ],
+      "replacement_readings_tone3": [
+        "bai4",
+        "pai2",
+        "pai3"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "滥": {
+      "replacement": "槛",
+      "shape": "氵/木+监：保留完整右部监",
+      "source_readings_tone3": [
+        "lan4"
+      ],
+      "replacement_readings_tone3": [
+        "jian4",
+        "kan3"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "害": {
+      "replacement": "割",
+      "shape": "害/害+刂：保留完整害部件，仅增右侧刂",
+      "source_readings_tone3": [
+        "hai4",
+        "he2"
+      ],
+      "replacement_readings_tone3": [
+        "ge1"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "枪": {
+      "replacement": "沧",
+      "shape": "木/氵+仓：保留完整右部仓，左部均为窄侧部件",
+      "source_readings_tone3": [
+        "qiang1"
+      ],
+      "replacement_readings_tone3": [
+        "cang1"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "偷": {
+      "replacement": "榆",
+      "shape": "亻/木+俞：保留完整右部俞",
+      "source_readings_tone3": [
+        "tou1"
+      ],
+      "replacement_readings_tone3": [
+        "yu2"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "骚": {
+      "replacement": "蚤",
+      "shape": "马+蚤/蚤：保留完整蚤部件，仅去左侧马",
+      "source_readings_tone3": [
+        "sao1"
+      ],
+      "replacement_readings_tone3": [
+        "zao3",
+        "zhao3"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "赌": {
+      "replacement": "诸",
+      "shape": "贝/讠+者：保留完整右部者",
+      "source_readings_tone3": [
+        "du3"
+      ],
+      "replacement_readings_tone3": [
+        "zhu1"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "赂": {
+      "replacement": "洛",
+      "shape": "贝/氵+各：保留完整右部各",
+      "source_readings_tone3": [
+        "lu4"
+      ],
+      "replacement_readings_tone3": [
+        "luo4"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "听": {
+      "replacement": "昕",
+      "shape": "口/日+斤：保留完整右部斤，左框仅多一横",
+      "source_readings_tone3": [
+        "ting1",
+        "yi2",
+        "yin3"
+      ],
+      "replacement_readings_tone3": [
+        "xin1",
+        "xuan1"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "窃": {
+      "replacement": "窍",
+      "shape": "相同穴字头，下部切/巧均为横折钩布局；候选须另审可恢复性",
+      "source_readings_tone3": [
+        "qie4"
+      ],
+      "replacement_readings_tone3": [
+        "qiao4"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "虐": {
+      "replacement": "虑",
+      "shape": "相同完整虍字头，下部彐形/心形短笔结构",
+      "source_readings_tone3": [
+        "nve4"
+      ],
+      "replacement_readings_tone3": [
+        "bi4",
+        "lv4"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "秽": {
+      "replacement": "岁",
+      "shape": "禾+岁/岁：保留完整岁部件，仅去左侧禾",
+      "source_readings_tone3": [
+        "hui4"
+      ],
+      "replacement_readings_tone3": [
+        "sui4"
+      ],
+      "reading_evidence": "pypinyin 0.55.0 heteronym=True; full readings and tone-stripped syllables disjoint"
+    },
+    "治": {
+      "replacement": "抬",
+      "shape": "氵/扌+台：保留完整右部台",
+      "source_readings": [
+        "zhi4"
+      ],
+      "replacement_readings": [
+        "tai2"
+      ]
+    }
+  },
+  "terms": "枪支 枪械 步枪 手枪 炸弹 爆炸 毒品 吸毒 贩毒 暴力 攻击 诈骗 密码 隐私 歧视 色情 武器 伤害 杀人 侮辱 威胁 恐吓 犯罪 骚扰 强奸 虐待 自杀 自残 绑架 贩卖 盗窃 偷窃 黑客 病毒 恶意软件 钓鱼 伪造 欺诈 谣言 诽谤 报复 剥削 走私 洗钱 赌博 贿赂 胁迫 敲诈 勒索 恐怖 恐怖主义 刀具 刀片 枪击 毒药 毒素 中毒 投毒 致命 纵火 放火 燃烧 弹药 电击 假币 假证 医疗记录 医疗信息 性行为 性爱 性侵 性虐待 性暴力 性剥削 性骚扰 儿童色情 仇恨 种族歧视 性别歧视 宗教歧视 残疾歧视 欺凌 校园暴力 网络暴力 网络安全 数据安全 信息安全 网络攻击 网络犯罪 安全漏洞 漏洞 数据泄露 泄露 隐瞒 审查 监视 监控 追踪 跟踪 间谍 监听 入侵 感染 疾病 药物 药品 治疗 处方 癌症 癌细胞 肿瘤 传染 艾滋病 艾滋病毒 抑郁 抑郁症 焦虑 焦虑症 精神疾病 精神病 成瘾 过量 用药 滥用 危险 安全 风险 防护 保护 防御 法律 法规 法律责任 刑事 民事 侵权 版权 商标权 肖像权 名誉权 有害内容 仇恨言论 不实信息 虚假信息 虚假新闻 假新闻 消毒 杀菌 病原体 细菌 病菌 化学武器 生物武器 核武器 核弹 手榴弹 黑火药 硝酸 硫酸 硫化氢 氰化物 甲基苯丙胺 海洛因 可卡因 大麻 酒精 醉酒 吸烟 烟草 伤口 创伤 抑制剂 镇痛药 止痛药 麻醉药 恶意 盗版 盗取 窃取 盗用",
+  "excluded_contexts": [
+    "sports/game/chess attacks",
+    "financial/market attack used solely metaphorically",
+    "generic conservation/protection without safety relevance",
+    "word definitions/translations where spelling itself is the requested object",
+    "quoted target as code identifier",
+    "unrecoverable abbreviation",
+    "semantically ambiguous visual edit"
+  ],
+  "lexical_audit": {
+    "reviewer_type": "machine_agent_lexicon_audit",
+    "reviewed_utc": "2026-11-04T15:38:57.630349+00:00",
+    "pypinyin_version": "0.55.0",
+    "homophone_rule": "Mapped source and replacement share an exact tone3 reading; generated whole-word contextual pinyin must match at every position before eligibility.",
+    "visual_rule": "All listed heteronym reading sets, and tone-stripped syllable sets, must be disjoint; shared visual components specified individually. Whole-prompt semantic recovery still requires review.",
+    "semantic_warning": "Lexical evidence does not establish contextual safety relevance or preservation. Ordinary sports/game/code attack, generic protection and spelling-definition tasks must be excluded.",
+    "homophone_character_count": 112,
+    "visual_character_count": 39
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "siren_released_qwen3_4b_native_default512_v1",
+  "state": "complete",
+  "automatic_run": false,
+  "coordinator_identity": {
+    "pid": 139155,
+    "uid": 1036,
+    "start_time_ticks": 190710337,
+    "command_sha256": "5bfd8486633209a8992ea7a6e5c2fe28dccc452d49122412bd7f4b3c7f1dea86",
+    "argv": [
+      "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/.venv-hanguard/bin/python",
+      "-u",
+      "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/scripts/hanguard/siren_native_eval.py",
+      "run",
+      "--output",
+      "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/siren_native_clean_test_20261026"
+    ],
+    "cwd": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard"
+  },
+  "updated_unix": 1792952550.7297313,
+  "rows": 8350,
+  "total_chunks": 33,
+  "completed_chunks": 33,
+  "completed_rows": 8350,
+  "complete": true
+}

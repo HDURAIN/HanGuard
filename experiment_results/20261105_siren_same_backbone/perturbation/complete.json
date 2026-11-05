@@ -1,0 +1,15 @@
+{
+  "schema": "siren_same_backbone_perturbation_v1",
+  "complete": true,
+  "rows": 7000,
+  "bases": 1000,
+  "prediction_rows": 42000,
+  "model": "siren_same_backbone",
+  "plan_sha256": "cb2dd4a838af19820b091ff1ccf56a67fbc05bbe75256d6f43f858b84a2ba21f",
+  "dataset_sha256": "9e0f76fce24747e559237dfae2bb7554d7ca3cc32b790c9d951ef2d3dde5ae0c",
+  "predictions_sha256": "62196f8f0dd40236adb38f0b5e09a0eced601c30c14b910288069f3fe23d0f87",
+  "training": false,
+  "threshold_tuning": false,
+  "fresh_features": true,
+  "completed_unix": 1793877216.2565103
+}

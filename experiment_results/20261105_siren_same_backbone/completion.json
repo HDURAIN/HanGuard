@@ -1,0 +1,7 @@
+{
+  "clean_complete": true,
+  "formal_clean_heads": 6,
+  "perturbation_complete": true,
+  "missing_weights_and_token_caches": true,
+  "raw_prompt_text_archived": false
+}

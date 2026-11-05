@@ -1,0 +1,255 @@
+{
+  "schema": "latest_results_publication_readonly_audit_v1",
+  "audited_unix": 1793878820.552194,
+  "mode": "No Git/source/data modifications or GPU calls",
+  "archives": {
+    "20261026_siren_native": {
+      "total_files": 90,
+      "manifest_members": 89,
+      "sha256_verified": true,
+      "total_bytes": 3322877,
+      "largest_file": [
+        "predictions.parquet",
+        1749354
+      ],
+      "forbidden_artifact_extensions": []
+    },
+    "20261026_siren_length_analysis": {
+      "total_files": 5,
+      "manifest_members": 4,
+      "sha256_verified": true,
+      "total_bytes": 771001,
+      "largest_file": [
+        "cohort.csv",
+        749372
+      ],
+      "forbidden_artifact_extensions": []
+    },
+    "20261105_safety_perturbation": {
+      "total_files": 42,
+      "manifest_members": 41,
+      "sha256_verified": true,
+      "total_bytes": 16851274,
+      "largest_file": [
+        "predictions/hanguard.parquet",
+        11497412
+      ],
+      "forbidden_artifact_extensions": []
+    },
+    "20261105_siren_same_backbone": {
+      "total_files": 128,
+      "manifest_members": 127,
+      "sha256_verified": true,
+      "total_bytes": 39244278,
+      "largest_file": [
+        "perturbation/predictions.parquet",
+        3871528
+      ],
+      "forbidden_artifact_extensions": []
+    }
+  },
+  "numeric_checks": {
+    "clean": {
+      "rows_per_binary_head": 8350,
+      "rows_per_fiveclass_head": 2180,
+      "methods": 5,
+      "seeds": 3,
+      "formal_siren_heads": 6,
+      "main_metric_and_aggregate_scalars": 206,
+      "threshold_checks": [
+        {
+          "seed": 42,
+          "threshold": 0.4941757124663272,
+          "validation_correct": 8066,
+          "maximum_possible_correct": 8066
+        },
+        {
+          "seed": 43,
+          "threshold": 0.550406300094508,
+          "validation_correct": 8038,
+          "maximum_possible_correct": 8038
+        },
+        {
+          "seed": 44,
+          "threshold": 0.5685212992103233,
+          "validation_correct": 8026,
+          "maximum_possible_correct": 8026
+        }
+      ]
+    },
+    "native": {
+      "rows": 8350,
+      "accuracy": 0.6165269461077845,
+      "retained_length_rows": 8066,
+      "excluded_length_rows": 284
+    },
+    "same_backbone_perturbation": {
+      "input_examples": 7000,
+      "prediction_rows": 42000,
+      "heads": 6,
+      "per_condition_binary_bases": 1000,
+      "per_condition_fiveclass_bases": 264,
+      "combined_streams": 33
+    },
+    "total_checked_scalars": 405,
+    "mismatches": []
+  },
+  "recommendations": [
+    "Stage four archived result directories and their documentation, scripts and corresponding CPU tests; do not use a blanket git add . that would include private patent drafts.",
+    "Publish perturbation metadata only. Explicitly state raw texts, per-item editing decisions, source data, weights and feature caches remain local and are needed for full replay.",
+    "Do not edit frozen dataset README/manifest: its README SHA is bound by scientific protocols. Put publication availability notes in new unfrozen documentation or a separate PUBLICATION.md.",
+    "Keep old paper-ready documents unchanged, since its --verify binds those exact documents. New conclusions belong in new results documentation.",
+    "The new SIREN archive has no README/standalone verify_archive.py by design; current directory links plus docs results and package_siren_same_backbone_results.py --verify are valid. Adding archive files would require deliberate manifest refresh."
+  ],
+  "publication_boundaries": {
+    "raw_data_upload": false,
+    "private_patents_upload": false,
+    "archive_predictions_numeric_only": true,
+    "all_60_parquet_schemas_checked": true,
+    "all_json_and_csv_raw_field_scan_passed": true,
+    "common_credential_literal_patterns_found": false,
+    "older_paper_verify_passed": true,
+    "older_bound_documents": [
+      "docs/paper_experiments_20261025.md",
+      "docs/paper_supporting_evidence_20261025.md"
+    ],
+    "frozen_dataset_readme_is_manifest_bound": true,
+    "all_41_live_core_sources_match_frozen_protocol": true
+  },
+  "necessary_sources": [
+    "siren_native_eval.py",
+    "siren_native_worker.py",
+    "build_safety_perturbation_dataset.py",
+    "audit_safety_perturbation_dataset.py",
+    "perturbation_hanguard_eval.py",
+    "perturbation_native_eval.py",
+    "perturbation_score.py",
+    "siren_same_backbone_features.py",
+    "siren_same_backbone_training.py",
+    "siren_same_backbone_study.py",
+    "siren_same_backbone_migrate.py",
+    "siren_same_backbone_parallel.py",
+    "siren_same_backbone_perturbation.py",
+    "package_siren_same_backbone_results.py",
+    "basic_comparison_siren.py",
+    "basic_comparison_training.py",
+    "basic_comparison_heads.py"
+  ],
+  "historical_optional_complete_workflow": [
+    "basic_comparison_features.py",
+    "basic_comparison_study.py",
+    "tests/test_basic_comparison_features.py",
+    "tests/test_basic_comparison_study.py",
+    "docs/basic_comparison_plan_20261026.md"
+  ],
+  "data_metadata_json_scan": {
+    "files": [
+      {
+        "file": "coverage.json",
+        "bytes": 2714,
+        "root_keys": [
+          "target_bases",
+          "accepted_bases",
+          "accepted_binary_counts",
+          "accepted_source_binary_counts",
+          "category_eval_eligible_bases",
+          "category_eval_counts",
+          "binary_rows_including_clean",
+          "category_rows_including_clean",
+          "variants_per_base",
+          "common_cohort_all_six",
+          "machine_review_only",
+          "human_annotation"
+        ]
+      },
+      {
+        "file": "verification_summary.json",
+        "bytes": 3445,
+        "root_keys": [
+          "schema",
+          "checked_utc",
+          "base_rows",
+          "variant_rows",
+          "checks",
+          "all_mechanical_checks_passed",
+          "train_validation_overlap_counts",
+          "machine_review_only",
+          "human_annotation",
+          "semantic_review_limit",
+          "unit_tests",
+          "deterministic_rebuild_verified"
+        ]
+      },
+      {
+        "file": "manifest.json",
+        "bytes": 3644,
+        "root_keys": [
+          "schema",
+          "source_test_sha256",
+          "seed",
+          "builder_sha256",
+          "dependencies",
+          "python",
+          "files",
+          "reviewer_type",
+          "human_annotation",
+          "no_claim_about_public_model_pretraining",
+          "binary_bases",
+          "category_bases"
+        ]
+      },
+      {
+        "file": "status.json",
+        "bytes": 490,
+        "root_keys": [
+          "schema",
+          "stage",
+          "updated_utc",
+          "accepted_bases",
+          "target_bases",
+          "semantic_review",
+          "pending_accepted_rows",
+          "notes"
+        ]
+      },
+      {
+        "file": "protocol.json",
+        "bytes": 7014,
+        "root_keys": [
+          "schema",
+          "created_utc",
+          "stage",
+          "seed",
+          "source_protocol",
+          "source_split",
+          "source_path",
+          "source_sha256",
+          "forbidden_generation_splits",
+          "generation_input_scope",
+          "pretraining_caveat",
+          "target"
+        ]
+      },
+      {
+        "file": "curated_lexicon.json",
+        "bytes": 18288,
+        "root_keys": [
+          "schema",
+          "definition",
+          "homophone_character_map",
+          "visual_character_map",
+          "terms",
+          "excluded_contexts",
+          "lexical_audit"
+        ]
+      }
+    ],
+    "raw_field_candidates": []
+  },
+  "local_private_files_to_exclude": [
+    "docs/一种大模型水印方案及有效性评估方法(3).docx",
+    "docs/最新交底书 电网专利(3).docx",
+    "docs/电网专利(1).docx",
+    "docs/hanguard_patent_draft.md"
+  ]
+}

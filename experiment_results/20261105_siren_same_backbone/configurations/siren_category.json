@@ -1,0 +1,19 @@
+{
+  "protocol_sha256": "e4383a1232d54f94cd0d56cebe619fcda359d781e804514a02b4dfdd88cefdb9",
+  "method": "siren",
+  "task": "category",
+  "configuration": {
+    "eta": 0.6,
+    "hidden_layers": [
+      512,
+      512
+    ],
+    "dropouts": [
+      0.2,
+      0.2
+    ],
+    "lr": 0.001
+  },
+  "pilot_selection_sha256": "221ab9e0735df50dd57b80a121a3fa876fb33aa617dbf2e1035947f2d250adeb",
+  "selection_scope": "seed42_validation_only"
+}

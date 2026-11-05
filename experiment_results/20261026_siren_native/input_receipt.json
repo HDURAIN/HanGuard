@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "protocol_sha256": "de35187d7245ba720c82ebb33dc4b854f2446d0ae4753c14edbe269bd3f1bfa2",
+  "inputs_sha256": "dd2c4408ef55887eabcffe12c95f17c80ae7cd768c2048dd0e303c7448afb51a",
+  "plan_sha256": "37e8e800b0cc929289809a074932e2618282251ff075ba8976aaf8f1b8fdacdc",
+  "rows": 8350,
+  "chunks": 33,
+  "truncated_rows": 284,
+  "truncation_rate": 0.034011976047904194,
+  "max_cleaned_tokens": 1501
+}

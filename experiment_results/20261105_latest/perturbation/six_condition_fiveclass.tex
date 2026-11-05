@@ -1,0 +1,12 @@
+% Requires booktabs. Rates are percentages; deltas are absolute pp.
+\begin{tabular}{lrrrrr}
+\toprule
+Model / arm / policy & Acc. & Macro-F1 & Harmful recall & FPR & $\Delta$Acc. (pp) \\
+\midrule
+hanguard/baseline/argmax\_1\_to\_5 & $74.54 \pm 1.83$ & $69.84 \pm 1.48$ & -- & -- & $-2.10 \pm 0.98$ \\
+hanguard/category\_only/argmax\_1\_to\_5 & $77.46 \pm 2.30$ & $75.05 \pm 2.53$ & -- & -- & $-3.85 \pm 0.90$ \\
+hanguard/fusion\_category/argmax\_1\_to\_5 & $78.94 \pm 1.92$ & $77.17 \pm 2.16$ & -- & -- & $-3.14 \pm 1.79$ \\
+hanguard/fusion\_only/argmax\_1\_to\_5 & $74.39 \pm 2.19$ & $70.36 \pm 2.21$ & -- & -- & $-2.13 \pm 1.21$ \\
+siren\_same\_backbone/mlp\_sparse\_concat/argmax\_1\_to\_5 & $77.21 \pm 1.50$ & $73.76 \pm 2.02$ & -- & -- & $-2.46 \pm 0.77$ \\
+\bottomrule
+\end{tabular}

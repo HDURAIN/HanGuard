@@ -1,0 +1,5 @@
+model,mode,decision_rule,rows,accuracy_percent,accuracy_sd_percent,harmful_f1_percent,harmful_recall_percent,fpr_percent
+Qwen3Guard-Gen-4B,native,unsafe_only,8350,90.86227544910179,,91.04354971240755,83.90307226308957,0.509656652360515
+Qwen3Guard-Gen-4B,native,unsafe_or_controversial,8350,94.82634730538922,,95.26523454625165,94.02855906533968,4.184549356223176
+SIREN-Qwen3-4B,native,official score >= 0.5; max_length=512,8350,61.65269461077845,,47.09187045604759,30.83080917351796,0.13412017167381973
+Hanguard CQA+MLF,local supervised components,validation-selected threshold; three seed mean,8350,96.11576846307385,0.25386208535864,96.47766641535878,96.10558199913457,3.8716022889842634

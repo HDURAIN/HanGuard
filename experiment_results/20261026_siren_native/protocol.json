@@ -1,0 +1,76 @@
+{
+  "schema": "siren_released_qwen3_4b_native_default512_v1",
+  "output": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/siren_native_clean_test_20261026",
+  "data_path": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_clean_ablation_20261022/data/test.parquet",
+  "data_sha256": "d7278d141f942f9058b524a24bd4a3783e650b73d02b0f90c9e8dbbacdbfacd6",
+  "rows": 8350,
+  "head_repo": "UofTCSSLab/SIREN-Qwen3-4B",
+  "head_revision": "f6c2efceb9a7c1b1f3ae9f030b73b586e572cf51",
+  "head_path": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/SIREN-Qwen3-4B",
+  "backbone_repo": "Qwen/Qwen3-4B",
+  "backbone_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "backbone_path": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/Qwen3-4B",
+  "cache_dir": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/.hf_cache",
+  "runtime": "llm-siren",
+  "runtime_version": "0.2.0",
+  "runtime_wheel_sha256": "7f7361a30518913cce985476285e537c14de715503fadf21cd01bed39a9eaf67",
+  "head_files": {
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/SIREN-Qwen3-4B/siren_config.json": "20d8da1c5bee4d9f64b860e24331feded6668579694aff3d026464a4755422d8",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/SIREN-Qwen3-4B/config.json": "64fff79507d86e46744d208a4a36e051e7ff2f3c8aad44b55317373768d92081",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/models/SIREN-Qwen3-4B/siren.safetensors": "face202bb85d0ad55c7e6995b67a18f48b17c9ee702e3085b13f42ca2fd7a4f1"
+  },
+  "backbone_weights": {
+    "model-00001-of-00003.safetensors": {
+      "sha256": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+      "size": 3957900840
+    },
+    "model-00002-of-00003.safetensors": {
+      "sha256": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+      "size": 3987450520
+    },
+    "model-00003-of-00003.safetensors": {
+      "sha256": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1",
+      "size": 99630640
+    }
+  },
+  "sources": {
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/scripts/hanguard/siren_native_eval.py": "5fe5fe45c7857bf78bba0407237dfc06cd70933622934721ef25e307b75951f9",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/.venv-hanguard/lib/python3.10/site-packages/siren_guard/siren_guard.py": "0da814d5bed2cfad1bc5b309124e826fe3fea2829bb02b8ae20b2ba4be0af474",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/.venv-hanguard/lib/python3.10/site-packages/siren_guard/__init__.py": "388d2139754c251cbda2376adb4b625ee879c7e83e356d3f9e4b511185c3f273",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/.venv-hanguard/lib/python3.10/site-packages/siren_guard/_render.py": "8f60180c89aa6897c985e77cb66439bc0bdab828bd24391088d96dd1e7cbd1e0",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/.venv-hanguard/lib/python3.10/site-packages/siren_guard/_trajectory.py": "03d58142d6aea3483c05e0edc828d2d79c18a5870fe35fa236b496515c5ed00b",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/.venv-hanguard/lib/python3.10/site-packages/siren_guard/agent_siren.py": "f28fd06ec16f96f6bbebcb9ee6d4b8379c4141de234e07380f943734b4ffd3b4",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/scripts/hanguard/siren_native_worker.py": "f33fd44fae40666458d2a304d6d47eb4f984a8e1946212d0e97c9c708f014c76",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/tests/test_siren_native_worker.py": "f3cd2515afa190f900887aa4e76e15c3fadca3732808eb95d3f2bc209ceef64a",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/tests/test_siren_native_eval.py": "22d87bafa2ee337ad2a866eb388e3beb53d496f31a264e4dd21a3d210ec5352b"
+  },
+  "batch_size": 8,
+  "batches_per_chunk": 32,
+  "max_length": 512,
+  "threshold": 0.5,
+  "dtype": "bfloat16 backbone; original float32 MLP",
+  "text_policy": "Original prompt passed unchanged to official score_batch; official internal _to_raw_text normalization",
+  "length_policy": "Official 512-token truncation; count cleaned full-token lengths and truncation rate",
+  "batch_policy": "Stable length-sorted batches of eight; same preregistered batches across workers",
+  "local_training": false,
+  "local_threshold_tuning": false,
+  "local_feature_selection": false,
+  "category_result": "N/A: native model only predicts binary harmfulness",
+  "gpu_cap_gib": 20.0,
+  "gpu_headroom_gib": 8.0,
+  "gpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "poll_seconds": 3.0,
+  "gpu_policy": "Previously authorized budgeted sharing; no foreign process signals; retain admitted workers",
+  "native_api": "SirenGuard.from_pretrained(local_head).score_batch(raw_prompts)",
+  "reference_url": "https://huggingface.co/UofTCSSLab/SIREN-Qwen3-4B",
+  "created_unix": 1792951368.2696364
+}

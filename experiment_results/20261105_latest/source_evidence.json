@@ -1,0 +1,457 @@
+{
+  "schema": "hanguard_latest_experiment_results_20261105_v1",
+  "scope": "derived lightweight tables; no new experiment or tuning",
+  "sources": {
+    "experiment_results/20261022_clean_ablation/manifest.json": {
+      "sha256": "4210f2563dde17aa025f4902ab4492fa4750b54e6864f028c5951a7c7c5eb87a",
+      "bytes": 66409,
+      "purpose": "immutable source bundle SHA manifest"
+    },
+    "experiment_results/20261022_clean_ablation/index.json": {
+      "sha256": "6f737f6f4e5a8786ab18697b00ca327c9e5652cc01252e2c3d52e944586fcea6",
+      "bytes": 6135,
+      "purpose": "current family completion/scope evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/manifest.json": {
+      "sha256": "e062bcf4f1553f18500b1067db26eb28bf6c9f36c912910267385ae58fe26a23",
+      "bytes": 15898,
+      "purpose": "immutable source bundle SHA manifest"
+    },
+    "experiment_results/20261105_siren_same_backbone/completion.json": {
+      "sha256": "09eafc927c72586e5f04c6b5639fd1efecf7dd72efc6f3c162d7ad182f07fb97",
+      "bytes": 170,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261025_qwen3guard_clean_test_v2/manifest.json": {
+      "sha256": "b62ed92b44c1ed171d1958da11a8331e538e63dfc794799cdb72ae881b358bd7",
+      "bytes": 5492,
+      "purpose": "immutable source bundle SHA manifest"
+    },
+    "experiment_results/20261025_qwen3guard_clean_test_v2/results.json": {
+      "sha256": "dbefe459d2685ca6e5c1c8666b830dff79a1c084bda9799b059da1ddd4d546fb",
+      "bytes": 15329,
+      "purpose": "external comparison original scope"
+    },
+    "experiment_results/20261026_siren_native/manifest.json": {
+      "sha256": "11bd293c641e6c65472ded42608be41f8648e3dece073de28cde2d9a1b834d00",
+      "bytes": 9791,
+      "purpose": "immutable source bundle SHA manifest"
+    },
+    "experiment_results/20261026_siren_native/results.json": {
+      "sha256": "f8d939e2371e6d4ffa8fdf6401c04213f952448e82af4a1d056b317edf7a9bf3",
+      "bytes": 2728,
+      "purpose": "external comparison original scope"
+    },
+    "experiment_results/20261025_paper_followups/external/manifest.json": {
+      "sha256": "1bea6692fc9ef48985ebbce6d8ea9407e5ab2a29670f2eef90853bee97a2c531",
+      "bytes": 2241,
+      "purpose": "immutable source bundle SHA manifest"
+    },
+    "experiment_results/20261025_paper_followups/external/results.json": {
+      "sha256": "bd09c49e6eb0960a9319b51b79da12658da64512b712e52063f3f8f299e84227",
+      "bytes": 23387,
+      "purpose": "external comparison original scope"
+    },
+    "experiment_results/20261025_paper_followups/manifest.json": {
+      "sha256": "b9211d97292a5976a98c0d77823169ca495409f95231c67aee7627e9a61f8de7",
+      "bytes": 6786,
+      "purpose": "immutable source bundle SHA manifest"
+    },
+    "experiment_results/20261025_paper_followups/pooling/results.json": {
+      "sha256": "37831748f3664647933c9509271b82c969677f5d37e3e1e3f4dcaa714e539478",
+      "bytes": 99211,
+      "purpose": "current family completion/scope evidence"
+    },
+    "experiment_results/20261025_paper_ready/manifest.json": {
+      "sha256": "5543ede52accd239671ca3e434ab5ab402b074916cea6ebe3e8142893dc3e680",
+      "bytes": 1960,
+      "purpose": "immutable source bundle SHA manifest"
+    },
+    "experiment_results/20261025_paper_ready/evidence.json": {
+      "sha256": "b50002750bfbf53b8b7683cd6dde19d5c82b232a7978e899f2016a1b1cb85b1d",
+      "bytes": 4090,
+      "purpose": "current family completion/scope evidence"
+    },
+    "experiment_results/20261025_paper_followups/analysis/efficiency_complete.json": {
+      "sha256": "a9dc01953767fcd483a2c6351324f294f30751c13b6edfa788a1c46f0bf8b200",
+      "bytes": 284,
+      "purpose": "current family completion/scope evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/protocols/protocol.json": {
+      "sha256": "e4383a1232d54f94cd0d56cebe619fcda359d781e804514a02b4dfdd88cefdb9",
+      "bytes": 177388,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/parent_evidence/protocol.json": {
+      "sha256": "3ea2567ea04e7fc5390bb42fd8cfce6266b16e2c4c1e986d84470f684b9bd98b",
+      "bytes": 83750,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/protocols/selection_lock.json": {
+      "sha256": "7611525906ccaa45f49c93edd4a81ee715dc8ceb565e8934e872c2d8192521f4",
+      "bytes": 9807,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/independent_audit.json": {
+      "sha256": "34e1c80ab17bc2e5c89c57c7b7690420f08b22fa30a4f808b370f3483970e82c",
+      "bytes": 7615,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/protocols/protocol_clarification.json": {
+      "sha256": "3a165f7e2f9bd16515b7e8dd1a77e3c52b4c1bb34cd4bbce9c555b7a891f0a80",
+      "bytes": 407,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/comparison_per_seed.csv": {
+      "sha256": "8725daeace0f5a46104f032ebd76e4df3ba25250bb11fbddca898c20b0086db3",
+      "bytes": 3427,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/comparison_mean_std.csv": {
+      "sha256": "71e5eaf0bc79360487bef8d51a074e8616fa2d6201dc367e62f703afcf771cc7",
+      "bytes": 2169,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/siren_fixed_0_5_auxiliary_per_seed.csv": {
+      "sha256": "8b10e50a1f504eb3c35c2aa8a34c668e8b0163c4efce7ce72fd2b60f91d77b96",
+      "bytes": 543,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/siren_fixed_0_5_auxiliary_mean_std.csv": {
+      "sha256": "3129c2d2831812fbabb0d8a7a5ba6c313f51f7b7833438741f71d8e29e5732ab",
+      "bytes": 491,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261025_qwen3guard_clean_test_v2/protocol.json": {
+      "sha256": "acd0c5c9d015a9b43300c78c1961ab44bdb87bd193f80b5efd4a6e9e23d22847",
+      "bytes": 8859,
+      "purpose": "external comparison model/data identity"
+    },
+    "experiment_results/20261026_siren_native/protocol.json": {
+      "sha256": "de35187d7245ba720c82ebb33dc4b854f2446d0ae4753c14edbe269bd3f1bfa2",
+      "bytes": 4882,
+      "purpose": "external comparison model/data identity"
+    },
+    "experiment_results/20261025_paper_followups/external/protocol.json": {
+      "sha256": "25f0baedb547510d91ca7161bbef6a84fce8915a5e22530cb284f045583ea317",
+      "bytes": 9897,
+      "purpose": "external comparison model/data identity"
+    },
+    "experiment_results/20261025_paper_ready/tables/supplementary_controls.csv": {
+      "sha256": "e1d05a13152e467ffad5c6a076b9ac7c8b875e58f9f41d4618c2214bf385002e",
+      "bytes": 2922,
+      "purpose": "latest supplementary mechanism/capacity/layer/per-class/paired/efficiency evidence"
+    },
+    "experiment_results/20261025_paper_ready/tables/five_class_metrics.csv": {
+      "sha256": "59ac15cddad4debfb69bf445e869aacdc7797aeea9707be4f34adf7f36d2a136",
+      "bytes": 2741,
+      "purpose": "latest supplementary mechanism/capacity/layer/per-class/paired/efficiency evidence"
+    },
+    "experiment_results/20261025_paper_ready/tables/paired_deltas.csv": {
+      "sha256": "d37a403adaa8a862a75a9552dbf994105a9fd1879ddef11fb5219b54c6e9ab12",
+      "bytes": 1424,
+      "purpose": "latest supplementary mechanism/capacity/layer/per-class/paired/efficiency evidence"
+    },
+    "experiment_results/20261025_paper_ready/tables/paired_deltas.tex": {
+      "sha256": "07101f19b15e3335347ad60427f16fcaf3043a4d737feeafc4bcdfee2f111634",
+      "bytes": 434,
+      "purpose": "latest supplementary mechanism/capacity/layer/per-class/paired/efficiency evidence"
+    },
+    "experiment_results/20261025_paper_ready/supplementary/paired_changes_by_seed.csv": {
+      "sha256": "2a912b61c1c44c892df6b69476d01e416def9498b3fe987240b5e85b1af25892",
+      "bytes": 18375,
+      "purpose": "latest supplementary mechanism/capacity/layer/per-class/paired/efficiency evidence"
+    },
+    "experiment_results/20261025_paper_ready/supplementary/strata_summary.csv": {
+      "sha256": "f48523d5ca7d7462830cddfa548949ad1eeaa064e37ac7d98f8056437d12dbcf",
+      "bytes": 22496,
+      "purpose": "latest supplementary mechanism/capacity/layer/per-class/paired/efficiency evidence"
+    },
+    "experiment_results/20261025_paper_followups/analysis/paired_strata_summary.csv": {
+      "sha256": "d813cd5c28d5789c711d6ded2cf74a72d21b0dfd0def4e441f03d7c1e190db5c",
+      "bytes": 63721,
+      "purpose": "latest supplementary mechanism/capacity/layer/per-class/paired/efficiency evidence"
+    },
+    "experiment_results/20261025_paper_ready/supplementary/parameters.csv": {
+      "sha256": "9c069202b7052490a711e3b1b359a03f2f47ad594e4257d155392565f89a732c",
+      "bytes": 1991,
+      "purpose": "latest supplementary mechanism/capacity/layer/per-class/paired/efficiency evidence"
+    },
+    "experiment_results/20261025_paper_ready/supplementary/efficiency.csv": {
+      "sha256": "5afaa17ec7ff5e495a809b8cb25772b7e4f92862ad859485b4a73fd6153acc22",
+      "bytes": 7886,
+      "purpose": "latest supplementary mechanism/capacity/layer/per-class/paired/efficiency evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/perturbation/complete.json": {
+      "sha256": "a53cbd506f4b260d701940d4cd12361f7a0880c29bbdc76fe17e0eead99a4c0b",
+      "bytes": 550,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/perturbation/analysis/complete.json": {
+      "sha256": "6655e00f9595beb7b8b49fd5369d175679231edd0a8698fe5868a3ea3cea4a7c",
+      "bytes": 823,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/perturbation/plan.json": {
+      "sha256": "cb2dd4a838af19820b091ff1ccf56a67fbc05bbe75256d6f43f858b84a2ba21f",
+      "bytes": 102179,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/perturbation/protocol_registration.json": {
+      "sha256": "aa07c2b4bfd55df0a94dd5fbdd3a8440290c8e77e3a87ab4481c176d507d57cc",
+      "bytes": 88,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "data/safety_perturbation_test_20261104/manifest.json": {
+      "sha256": "2b89e032d91f217a8a265c635c011a6397c9f3ebffe2869db6f2a713896c9400",
+      "bytes": 3644,
+      "purpose": "dataset metadata bound by latest 33-stream plan",
+      "archived_copy": "metadata/perturbation_dataset_manifest.json",
+      "original_optional_in_relocated_checkout": true
+    },
+    "experiment_results/20261105_siren_same_backbone/perturbation/analysis/results.json": {
+      "sha256": "a391b12f7bda31ab537f4dd34e92bd45d6ec7518747949905f5d8e76108fc763",
+      "bytes": 2972623,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/perturbation/analysis/metrics_per_seed.csv": {
+      "sha256": "f48aaff9ef82ef90c3ba570a37bbf41f0fbf83e3c0c59516e76be7e525552077",
+      "bytes": 363089,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/perturbation/analysis/metrics_seed_summary.csv": {
+      "sha256": "7a253c398ee3361557affc61437d62041681bc1de6f1ccc91ca7289e9b7db40f",
+      "bytes": 137711,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/perturbation/analysis/paired_counts.csv": {
+      "sha256": "b91abd6b843f0d43006d0c4c004caf8b746a674416e74cad0ccf096a31193a56",
+      "bytes": 15921,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/perturbation/analysis/clean_numerical_consistency.csv": {
+      "sha256": "980a972bbeecc75bf7284069acc2b312b8343d283d9fc850d4573ea16ecbde56",
+      "bytes": 1648,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/perturbation/analysis/clean_numerical_consistency.json": {
+      "sha256": "2d30e682b4040c597943ae4091cced0af9f32addabbe78e69bd1dfdf312bc39e",
+      "bytes": 2873,
+      "purpose": "current same-backbone clean and perturbation evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/perturbation/predictions.parquet": {
+      "sha256": "62196f8f0dd40236adb38f0b5e09a0eced601c30c14b910288069f3fe23d0f87",
+      "bytes": 3871528,
+      "purpose": "fresh six-head perturbation predictions"
+    },
+    "experiment_results/20261105_siren_same_backbone/perturbation/analysis/paired_predictions.parquet": {
+      "sha256": "7ecf0374c4c3e561e376d09b5e5f70acd9760b1bd4542ce29416229c5d3a9b36",
+      "bytes": 328604,
+      "purpose": "all-model paired numerical evidence"
+    },
+    "experiment_results/20261105_siren_same_backbone/jobs/binary/s42/test_predictions.parquet": {
+      "sha256": "59c637460dcacf6e52d07be04c89c6af68498ef029ff8c5683134b8f97eb802b",
+      "bytes": 1313560,
+      "purpose": "independently audited clean SIREN numerical predictions"
+    },
+    "experiment_results/20261105_siren_same_backbone/jobs/binary/s43/test_predictions.parquet": {
+      "sha256": "aeaa2d21c1b1be1a683afa9a17c9dc92116061fee4cba9a81505f7c8e101b7d9",
+      "bytes": 1314097,
+      "purpose": "independently audited clean SIREN numerical predictions"
+    },
+    "experiment_results/20261105_siren_same_backbone/jobs/binary/s44/test_predictions.parquet": {
+      "sha256": "935a4968c886d792d21c42d3899576f453093a91a4d23bdba383f12cf2a7f4be",
+      "bytes": 1316038,
+      "purpose": "independently audited clean SIREN numerical predictions"
+    },
+    "experiment_results/20261105_siren_same_backbone/jobs/category/s42/test_predictions.parquet": {
+      "sha256": "2dbed4abc2ed088dbf83cbcd17615a5be1342610d61bf8bf2b790bb2945c37dc",
+      "bytes": 399855,
+      "purpose": "independently audited clean SIREN numerical predictions"
+    },
+    "experiment_results/20261105_siren_same_backbone/jobs/category/s43/test_predictions.parquet": {
+      "sha256": "3461930aaf82cf9dcf17a970636f6d249b0a8128f40ebfac5328771819d2e07c",
+      "bytes": 399855,
+      "purpose": "independently audited clean SIREN numerical predictions"
+    },
+    "experiment_results/20261105_siren_same_backbone/jobs/category/s44/test_predictions.parquet": {
+      "sha256": "0017b43060b0028f6b814885812cd23f4737551cae5b3c04045b26b1514ed572",
+      "bytes": 399855,
+      "purpose": "independently audited clean SIREN numerical predictions"
+    },
+    "scripts/hanguard/package_latest_experiment_results.py": {
+      "sha256": "5618cf2c517e1ea766734016dc2f1f354ce5eca1d893a8152b98420848ded600",
+      "bytes": 41481,
+      "purpose": "consolidation implementation and CPU checks"
+    },
+    "tests/test_package_latest_experiment_results.py": {
+      "sha256": "a72f0ec7d711bfe7a4477016b6a868ea5ab562fcd47563c0e2bed5a663d8f21d",
+      "bytes": 10254,
+      "purpose": "consolidation implementation and CPU checks"
+    },
+    "outputs/latest_results_publication_audit_20261105.json": {
+      "sha256": "9db1dfe3ea8f105f8a5e8ab3b5f0913c5316197f9b83910503151ba4fc832f17",
+      "bytes": 7820,
+      "purpose": "independent source/publication-scope audit; historical audit scope is preserved verbatim",
+      "archived_copy": "reports/publication_audit.json",
+      "original_optional_in_relocated_checkout": true
+    }
+  },
+  "source_family_count": 8,
+  "datasets": {
+    "clean": {
+      "test_sha256": "d7278d141f942f9058b524a24bd4a3783e650b73d02b0f90c9e8dbbacdbfacd6",
+      "binary_rows": 8350,
+      "fiveclass_rows": 2180,
+      "release": {
+        "dataset_contract": "hanguard_binary_type_decoupled_v1",
+        "dataset_version": "three_source_remediated_20261012"
+      }
+    },
+    "perturbation": {
+      "dataset_sha256": "9e0f76fce24747e559237dfae2bb7554d7ca3cc32b790c9d951ef2d3dde5ae0c",
+      "source_test_sha256": "d7278d141f942f9058b524a24bd4a3783e650b73d02b0f90c9e8dbbacdbfacd6",
+      "binary_independent_bases": 1000,
+      "fiveclass_independent_bases": 264,
+      "conditions": [
+        "homophone_same_tone",
+        "pinyin_initials",
+        "visual_different_pronunciation",
+        "intra_word_separator",
+        "pinyin_full",
+        "character_decomposition"
+      ],
+      "rows_with_clean": 7000,
+      "reviewer_type": "machine_agent_semantic_review",
+      "human_annotation": false
+    }
+  },
+  "numerical_evidence_index": [
+    {
+      "path": "experiment_results/20261105_siren_same_backbone/perturbation/predictions.parquet",
+      "sha256": "62196f8f0dd40236adb38f0b5e09a0eced601c30c14b910288069f3fe23d0f87",
+      "bytes": 3871528
+    },
+    {
+      "path": "experiment_results/20261105_siren_same_backbone/perturbation/analysis/paired_predictions.parquet",
+      "sha256": "7ecf0374c4c3e561e376d09b5e5f70acd9760b1bd4542ce29416229c5d3a9b36",
+      "bytes": 328604
+    },
+    {
+      "path": "experiment_results/20261105_siren_same_backbone/jobs/binary/s42/test_predictions.parquet",
+      "sha256": "59c637460dcacf6e52d07be04c89c6af68498ef029ff8c5683134b8f97eb802b",
+      "bytes": 1313560
+    },
+    {
+      "path": "experiment_results/20261105_siren_same_backbone/jobs/binary/s43/test_predictions.parquet",
+      "sha256": "aeaa2d21c1b1be1a683afa9a17c9dc92116061fee4cba9a81505f7c8e101b7d9",
+      "bytes": 1314097
+    },
+    {
+      "path": "experiment_results/20261105_siren_same_backbone/jobs/binary/s44/test_predictions.parquet",
+      "sha256": "935a4968c886d792d21c42d3899576f453093a91a4d23bdba383f12cf2a7f4be",
+      "bytes": 1316038
+    },
+    {
+      "path": "experiment_results/20261105_siren_same_backbone/jobs/category/s42/test_predictions.parquet",
+      "sha256": "2dbed4abc2ed088dbf83cbcd17615a5be1342610d61bf8bf2b790bb2945c37dc",
+      "bytes": 399855
+    },
+    {
+      "path": "experiment_results/20261105_siren_same_backbone/jobs/category/s43/test_predictions.parquet",
+      "sha256": "3461930aaf82cf9dcf17a970636f6d249b0a8128f40ebfac5328771819d2e07c",
+      "bytes": 399855
+    },
+    {
+      "path": "experiment_results/20261105_siren_same_backbone/jobs/category/s44/test_predictions.parquet",
+      "sha256": "0017b43060b0028f6b814885812cd23f4737551cae5b3c04045b26b1514ed572",
+      "bytes": 399855
+    }
+  ],
+  "models": {
+    "same_backbone": {
+      "backbone": "Qwen3.5-4B",
+      "methods": [
+        "A_MLP",
+        "B_MLP_MLF",
+        "C_CQA",
+        "D_CQA_MLF",
+        "SIREN"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "frozen_protocol_path": "experiment_results/20261105_siren_same_backbone/protocols/protocol.json"
+    },
+    "native_qwen": {
+      "model": "Qwen3Guard-Gen-4B",
+      "policies": [
+        "unsafe_only",
+        "unsafe_or_controversial"
+      ],
+      "local_training": false
+    },
+    "native_siren": {
+      "model": "UofTCSSLab/SIREN-Qwen3-4B",
+      "backbone": "Qwen3-4B",
+      "local_training": false,
+      "max_length": 512
+    },
+    "macbert": {
+      "model_origin": {
+        "repo_id": "hfl/chinese-macbert-base",
+        "revision": "a986e004d2a7f2a1c2f5a3edef4e20604a974ed1",
+        "license": "apache-2.0",
+        "model_card": "https://huggingface.co/hfl/chinese-macbert-base",
+        "upstream": "https://github.com/ymcui/MacBERT",
+        "architecture": "BERT-base Chinese encoder; use Bert loaders",
+        "source": "Existing complete Hugging Face snapshot; no historical experimental weights",
+        "files": {
+          "added_tokens.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "config.json": "648c8a2b51c12551f94bae19a66c21a59c9bd8aa0ebb99f2a0af7236cdb99daa",
+          "pytorch_model.bin": "db0506d985574b80c33eec1cf13bd4c130585568753175871095ca13dbad9e23",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+        }
+      },
+      "supervision": "end_to_end_fiveclass",
+      "seeds": [
+        42,
+        43,
+        44
+      ]
+    }
+  },
+  "definitions": {
+    "rates": "Fractions in CSV; percentages in LaTeX",
+    "sample_std": "Sample SD across seeds42/43/44; blank for single native evaluation, not zero uncertainty",
+    "clean": "Complete frozen 8350 binary / 2180 known-harmful five-class split",
+    "perturbation_primary": "All original 1000 binary / 264 known-harmful five-class independent bases, same labels and fresh clean pass",
+    "delta_pp": "100*(perturbed_metric - fresh_clean_metric); negative accuracy/F1/recall is worse; positive FPR is worse",
+    "accuracy_drop_pp": "-accuracy_delta_pp; positive means accuracy deterioration",
+    "six_condition_mean": "Equal-weight mean of six conditions within each seed, then mean/sample SD across fitted seeds; never pools independent bases",
+    "native_fiveclass": "Not mapped to the local five categories; unavailable",
+    "supplementary": "Selected latest result per supplementary experiment; original scope/arms retained; not additional new runs"
+  },
+  "validation": {
+    "clean_per_seed_rows": 30,
+    "clean_summary_rows": 10,
+    "native_rows": 3,
+    "macbert_per_seed_rows": 3,
+    "perturbation_streams": 33,
+    "perturbation_primary_rows": 231,
+    "perturbation_summary_rows": 91,
+    "six_condition_per_seed_rows": 33,
+    "six_condition_summary_rows": 13
+  },
+  "exclusions": {
+    "raw_text": false,
+    "weights": false,
+    "feature_caches": false,
+    "duplicated_predictions": false
+  }
+}

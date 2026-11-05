@@ -1,0 +1,65 @@
+{
+  "records": [
+    {
+      "task": "binary",
+      "seed": 42,
+      "rows": 1000,
+      "prediction_disagreements": 1,
+      "previous_accuracy": 0.959,
+      "fresh_clean_accuracy": 0.96,
+      "source": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_siren_same_backbone_20261105/jobs/siren/binary/s42/test_predictions.parquet",
+      "source_sha256": "59c637460dcacf6e52d07be04c89c6af68498ef029ff8c5683134b8f97eb802b"
+    },
+    {
+      "task": "binary",
+      "seed": 43,
+      "rows": 1000,
+      "prediction_disagreements": 2,
+      "previous_accuracy": 0.969,
+      "fresh_clean_accuracy": 0.967,
+      "source": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_siren_same_backbone_20261105/jobs/siren/binary/s43/test_predictions.parquet",
+      "source_sha256": "aeaa2d21c1b1be1a683afa9a17c9dc92116061fee4cba9a81505f7c8e101b7d9"
+    },
+    {
+      "task": "binary",
+      "seed": 44,
+      "rows": 1000,
+      "prediction_disagreements": 0,
+      "previous_accuracy": 0.96,
+      "fresh_clean_accuracy": 0.96,
+      "source": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_siren_same_backbone_20261105/jobs/siren/binary/s44/test_predictions.parquet",
+      "source_sha256": "935a4968c886d792d21c42d3899576f453093a91a4d23bdba383f12cf2a7f4be"
+    },
+    {
+      "task": "category",
+      "seed": 42,
+      "rows": 264,
+      "prediction_disagreements": 0,
+      "previous_accuracy": 0.8068181818181818,
+      "fresh_clean_accuracy": 0.8068181818181818,
+      "source": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_siren_same_backbone_20261105/jobs/siren/category/s42/test_predictions.parquet",
+      "source_sha256": "2dbed4abc2ed088dbf83cbcd17615a5be1342610d61bf8bf2b790bb2945c37dc"
+    },
+    {
+      "task": "category",
+      "seed": 43,
+      "rows": 264,
+      "prediction_disagreements": 0,
+      "previous_accuracy": 0.8106060606060606,
+      "fresh_clean_accuracy": 0.8106060606060606,
+      "source": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_siren_same_backbone_20261105/jobs/siren/category/s43/test_predictions.parquet",
+      "source_sha256": "3461930aaf82cf9dcf17a970636f6d249b0a8128f40ebfac5328771819d2e07c"
+    },
+    {
+      "task": "category",
+      "seed": 44,
+      "rows": 264,
+      "prediction_disagreements": 1,
+      "previous_accuracy": 0.7765151515151515,
+      "fresh_clean_accuracy": 0.7727272727272727,
+      "source": "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/outputs/hanguard_siren_same_backbone_20261105/jobs/siren/category/s44/test_predictions.parquet",
+      "source_sha256": "0017b43060b0028f6b814885812cd23f4737551cae5b3c04045b26b1514ed572"
+    }
+  ],
+  "note": "Only this fresh clean cohort defines perturbation deltas; old predictions are a numerical diagnostic."
+}

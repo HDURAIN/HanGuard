@@ -1,0 +1,31 @@
+{
+  "complete": true,
+  "results": [
+    {
+      "file": "model-00001-of-00003.safetensors",
+      "verified": true,
+      "sha256": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+      "size": 3957900840,
+      "existing": false
+    },
+    {
+      "file": "model-00002-of-00003.safetensors",
+      "verified": true,
+      "sha256": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+      "size": 3987450520,
+      "existing": false
+    },
+    {
+      "file": "model-00003-of-00003.safetensors",
+      "verified": true,
+      "existing": true
+    }
+  ],
+  "source": "Official ModelScope Qwen/Qwen3-4B",
+  "revision": "8cd0101f70cac4f1efcebc979faf483558e39297",
+  "verified_against": "HF pinned LFS SHA256",
+  "completed_unix": 1792952380.0404882,
+  "hf_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "hf_repo": "Qwen/Qwen3-4B",
+  "all_weights_verified_against_hf": true
+}

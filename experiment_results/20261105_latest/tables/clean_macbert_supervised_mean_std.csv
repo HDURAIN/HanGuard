@@ -1,0 +1,2 @@
+model,task,policy,backbone,evaluation_mode,n,test_data_sha256,source_bundle,evaluation_count,fit_seed_count,seeds,sd_definition,accuracy_mean,accuracy_sample_std,macro_f1_mean,macro_f1_sample_std
+hfl/chinese-macbert-base,fiveclass,argmax_1_to_5,MacBERT-base,different_encoder_end_to_end_supervised,2180,d7278d141f942f9058b524a24bd4a3783e650b73d02b0f90c9e8dbbacdbfacd6,20261025_paper_followups/external,3,3,"42,43,44",sample_SD_across_fitted_seeds,0.8103975535168196,0.006261649917260919,0.7988546054201802,0.007103479985421274

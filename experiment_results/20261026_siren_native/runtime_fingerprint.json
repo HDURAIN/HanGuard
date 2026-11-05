@@ -1,0 +1,21 @@
+{
+  "protocol_sha256": "de35187d7245ba720c82ebb33dc4b854f2446d0ae4753c14edbe269bd3f1bfa2",
+  "python": "3.10.20 (main, Mar 11 2026, 17:46:40) [GCC 14.3.0]",
+  "library_versions": {
+    "torch": "2.6.0",
+    "transformers": "5.3.0",
+    "safetensors": "0.7.0",
+    "huggingface-hub": "1.32.0",
+    "llm-siren": "0.2.0"
+  },
+  "dependency_sha256": {
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/scripts/hanguard/qwen3guard_clean_queue.py": "39a20a3c28bf7d3289c31cd1db4cd7751e9fb3fe45bd0ee83a7cc3433bc73ff7",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/scripts/hanguard/ab_readout_parallel_queue.py": "3898d7797e7fef0b5cef4b82305fc3a32e7fbeef026bdbbfacbe8a83e3a0be70",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/scripts/hanguard/clean_ablation_training.py": "5146c503f18502f384e204431097fab5b7719a1c8be63e8f36b0ca7532541aff",
+    "/mnt/data1/zhouhanyu/projects/jailbreak-defense/hanguard/scripts/hanguard/frozen_lora_layer_diagnostics.py": "7547d3387ef44c9bce5d38104a8e2570a0f4ac1c0cbca41ec808246fcba1d38f"
+  },
+  "repository_base_commit": "ddf5d701adf959ab37de7cbe35e9674d36d7dfb4",
+  "local_training": false,
+  "native_threshold": 0.5,
+  "native_max_length": 512
+}

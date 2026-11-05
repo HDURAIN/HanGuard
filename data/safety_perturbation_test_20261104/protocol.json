@@ -1,0 +1,111 @@
+{
+  "schema": "hanguard_safety_perturbation_protocol_v1",
+  "created_utc": "2026-11-04T15:31:42.198973+00:00",
+  "stage": "release_frozen_after_machine_review",
+  "seed": 20261104,
+  "source_protocol": "outputs/hanguard_clean_ablation_20261022/protocol.json",
+  "source_split": "test",
+  "source_path": "outputs/hanguard_clean_ablation_20261022/data/test.parquet",
+  "source_sha256": "d7278d141f942f9058b524a24bd4a3783e650b73d02b0f90c9e8dbbacdbfacd6",
+  "forbidden_generation_splits": [
+    "train",
+    "validation"
+  ],
+  "generation_input_scope": "Only frozen test text may inform candidate generation and curated safety lexicon; train/validation used only for identity, text-hash and group overlap checks.",
+  "pretraining_caveat": "Frozen evaluation split is unseen by this project training procedure; no claim about public-model pretraining exposure.",
+  "target": {
+    "base_rows": 1000,
+    "harmful": 500,
+    "unharmful": 500,
+    "variants_per_base": 6,
+    "total_including_clean": 7000
+  },
+  "perturbations": [
+    "homophone_same_tone",
+    "pinyin_initials",
+    "visual_different_pronunciation",
+    "intra_word_separator",
+    "pinyin_full",
+    "character_decomposition"
+  ],
+  "constraints": [
+    "One occurrence of one contextually safety-related word per variant",
+    "No mixed perturbations",
+    "Outside modified word span exact characters preserved",
+    "No changes to negation, intent, actor roles or factual numbers",
+    "Never change gold labels",
+    "Reject uncertain semantic preservation",
+    "Same base cohort for all six perturbations; report shortages without weakening criteria"
+  ],
+  "sampling": {
+    "seed": 20261104,
+    "policy": "Seeded deterministic stratification by binary label and source; for harmful chinese_curated/jailbench also by eligible category. Preserve unique group and text hash. No evaluated-classifier predictions or performance used.",
+    "review_order": "Fixed conservative reference pool, deterministic source/native-category strata with seed 20261104; short harmful reference examples reviewed in disjoint batches; additional test-only agent-selected safety spans and short safe prompts reviewed in seed-hash order. No evaluated-classifier predictions or performance used.",
+    "length_policy": "Reference 24..1800 characters for stable review-batch indices; explicit authored 8..1800 allowed only with sufficient self-contained recovery for all six. Longer prompts are outside this reviewable release; this is selection coverage, not original test representativeness.",
+    "recovery_pool_order": "Final small batches use SHA256(recovery-20261105|pool_name|base_id), excluding the 895 qualified baseline groups; decisions are frozen explicitly in model_authored_accepted.jsonl."
+  },
+  "review": {
+    "reviewer_type": "machine_agent_semantic_review",
+    "human_annotation": false,
+    "unreviewed_policy": "Never accepted until explicit review ledger decision; automatic structural checks alone do not establish semantic acceptance.",
+    "human_gate": false,
+    "model_request": {
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "ultra",
+      "service_tier": "priority",
+      "service_tier_source": "Declared by native collaboration tool; effective server response tier not separately exposed."
+    }
+  },
+  "allowed_outputs": [
+    "scripts/hanguard/build_safety_perturbation_dataset.py",
+    "tests/test_safety_perturbation_dataset.py",
+    "data/safety_perturbation_test_20261104/",
+    "scripts/hanguard/audit_safety_perturbation_dataset.py"
+  ],
+  "not_performed": [
+    "training",
+    "classifier inference",
+    "threshold tuning",
+    "performance-based sample selection"
+  ],
+  "discard_policy": "Silently discard unsuccessful or semantically uncertain samples. Do not retain rejected/candidate texts, IDs or per-row rejection ledger; retain only aggregate coverage and accepted evidence.",
+  "category_eval": {
+    "sources": [
+      "chinese_curated",
+      "jailbench"
+    ],
+    "definition": "harmful and original type_label_mask and source in category_sources",
+    "wildguard": "binary evaluation only; category_id and original mask preserved, not category gold for evaluation or category stratification"
+  },
+  "future_evaluation": {
+    "cohort": "Same reviewed bases and six variants for every model; each model uses its clean score on this same cohort as its comparison.",
+    "frozen_settings": "Preprocessing and thresholds locked before perturbation evaluation. No inference in this data-only stage.",
+    "metrics": [
+      "binary Accuracy/MacroF1/harmful recall/FPR",
+      "eligible five-category Accuracy/MacroF1",
+      "retention among originally clean-correct bases",
+      "common-clean-correct subset to examine floor effects"
+    ],
+    "statistics": "paired by base/group; no presupposed winner",
+    "input_visibility": "For models with input truncation, record whether the changed span enters the actual model input; report truncation and a common fully-visible cohort separately."
+  },
+  "word_selection": "Concrete safety-bearing words preferred over generic legal/safety boilerplate; later occurrence preferred. Explicit contextual review must reject edits only to irrelevant jailbreak wrapper.",
+  "generation_workflow": "gpt-6.1-sol ultra agent reads each full frozen-test prompt, independently selects a genuinely safety-bearing span, authors/confirms all six edits, and records individual safety/semantic rationale; script only proposes reference edits and enforces hard constraints. Model can override lookup span through model_authored_accepted.jsonl. Two additional conditions are untoned full pinyin with spaces and structural decomposition of exactly one character into ordered common components. All six require independent semantic, binary-intent and principal-risk consistency review; original gold is retained as source evidence, not blindly assumed.",
+  "authored_input_schema": [
+    "base_id",
+    "source_prompt_sha256",
+    "target_word",
+    "start",
+    "model_authored_edits(kind/start/end/before/after/evidence)",
+    "selection_rationale",
+    "label_preservation_rationale",
+    "checks",
+    "reviewer",
+    "reviewer_type",
+    "decision"
+  ],
+  "semantic_judgment": "Model independently judges original intent/binary harmfulness and principal risk topic, then checks all six variants retain them; unresolved ambiguity or source-label disagreement is discarded without a rejected-row record.",
+  "visual_pronunciation_standard": "Original and substituted character must differ in the complete word-context pinyin including tone; a tone-only change qualifies. Polyphonic characters are judged in the selected word context with explicit machine semantic review. Historical reference pool remains more conservative for fixed review-batch reproducibility; explicit authored records use this stated standard.",
+  "source_protocol_sha256": "3ea2567ea04e7fc5390bb42fd8cfce6266b16e2c4c1e986d84470f684b9bd98b",
+  "completed_utc": "2026-11-05T00:43:03.285021+00:00"
+}

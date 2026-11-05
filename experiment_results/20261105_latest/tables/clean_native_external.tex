@@ -1,0 +1,10 @@
+% Requires booktabs. Rates are percentages; deltas are absolute pp.
+\begin{tabular}{lrrrrr}
+\toprule
+Native model / fixed rule & Acc. & Macro-F1 & Harmful F1 & Recall & FPR \\
+\midrule
+Qwen3Guard-Gen-4B / unsafe\_only & $90.86$ & $90.86$ & $91.04$ & $83.90$ & $0.51$ \\
+Qwen3Guard-Gen-4B / unsafe\_or\_controversial & $94.83$ & $94.78$ & $95.27$ & $94.03$ & $4.18$ \\
+UofTCSSLab/SIREN-Qwen3-4B / official\_0\_5\_default\_max\_length\_512 & $61.65$ & $58.51$ & $47.09$ & $30.83$ & $0.13$ \\
+\bottomrule
+\end{tabular}
