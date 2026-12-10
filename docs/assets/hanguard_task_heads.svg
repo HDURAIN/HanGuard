@@ -4,8 +4,8 @@
 		xmlns:v="http://schemas.microsoft.com/visio/2003/SVGExtensions/" width="1120.77" height="500"
 		viewBox="0 0 1120.77 500" xml:space="preserve" color-interpolation-filters="sRGB" class="st28"
 		role="img" aria-labelledby="diagram-title diagram-description">
-	<title id="diagram-title">HanGuard 任务分类头结构</title>
-	<desc id="diagram-description">冻结的 Qwen3.5-4B 提供隐藏状态。有害性二分类头和主要风险多分类头各自训练一套类别查询聚合、多层残差融合和分类评分头。</desc>
+	<title id="diagram-title">HanGuard 二分类头与多分类头</title>
+	<desc id="diagram-description">冻结的 Qwen3.5-4B 提供隐藏状态。有害性二分类头和主要风险多分类头各自训练一套类别查询聚合、多层残差融合和逐类评分器。</desc>
 	<v:documentProperties v:langID="2052" v:metric="true" v:viewMarkup="false">
 		<v:userDefs>
 			<v:ud v:nameU="msvConvertTheme"/>
@@ -792,11 +792,11 @@
 			</g>
 			<g id="shape118-280" v:mID="118" v:groupContext="shape" transform="translate(913.586,-270.767)">
 				<title>工作表.118</title>
-				<desc>同一任务各类别共用分类评分头</desc>
+				<desc>同一任务各类别共用逐类评分器</desc>
 				<v:textBlock v:margins="rect(0,0,0,0)" v:tabSpace="42.5197"/>
 				<v:textRect cx="84.9514" cy="544.419" width="169.91" height="30.6525"/>
 				<path d="M169.9 529.09 L0 529.09 L0 559.75 L169.9 559.75 L169.9 529.09" class="st11"/>
-				<text x="70.65" y="551.17" text-anchor="middle" class="st12">分类评分头<tspan font-family="Times New Roman, 宋体">（MLP）</tspan></text>
+				<text x="70.65" y="551.17" text-anchor="middle" class="st12">逐类评分器<tspan font-family="Times New Roman, 宋体">（MLP）</tspan></text>
 			</g>
 			<g id="shape119-284" v:mID="119" v:groupContext="shape" transform="translate(981.123,-196.559)">
 				<title>工作表.119</title>
