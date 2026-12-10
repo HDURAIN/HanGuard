@@ -51,3 +51,5 @@ HanGuard 为业务大模型提供中文输入安全检测。在请求进入业�
 **后续目标**　根据天津公司提供的业务流程、典型请求和权限边界，建设**电力场景越狱评测样本库**，覆盖越狱风险样本和正常业务对照样本。同步适配**电力场景越狱检测模型**，在独立的业务评测集上验证越狱请求检出率和正常业务误拦截率。
 
 仓库资料 [项目 README](../README.md) · [论文实验稿](paper_experiments_20261025.md) · [主实验数据发布记录](../data/three_source_remediated_20261012/manifest.json) · [中文语料来源记录](https://github.com/HDURAIN/HanGuard/blob/35133c2d37f6445a826d907e52593d25d47dffd6/README.md#数据来源与处理方法) · [专项评测数据](../data/safety_perturbation_test_20261104/README.md) · [实验结果](experiment_results_latest.md) · [逐类指标](../experiment_results/20261105_latest/supplementary/five_class_metrics.csv) · [电网演示说明](../examples/README.md)
+
+#### 4. 探索hardsample
