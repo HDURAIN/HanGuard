@@ -796,8 +796,7 @@
 				<v:textBlock v:margins="rect(0,0,0,0)" v:tabSpace="42.5197"/>
 				<v:textRect cx="84.9514" cy="544.419" width="169.91" height="30.6525"/>
 				<path d="M169.9 529.09 L0 529.09 L0 559.75 L169.9 559.75 L169.9 529.09" class="st11"/>
-				<text x="70.65" y="541" text-anchor="middle" class="st12">分类评分头<tspan font-family="Times New Roman, 宋体">（MLP）</tspan></text>
-				<text x="70.65" y="565" text-anchor="middle" class="st18" style="font-size:16px">任务内各类别共享</text>
+				<text x="70.65" y="551.17" text-anchor="middle" class="st12">分类评分头<tspan font-family="Times New Roman, 宋体">（MLP）</tspan></text>
 			</g>
 			<g id="shape119-284" v:mID="119" v:groupContext="shape" transform="translate(981.123,-196.559)">
 				<title>工作表.119</title>
