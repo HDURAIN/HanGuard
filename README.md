@@ -246,13 +246,79 @@ curl -s http://127.0.0.1:8000/classify \
 
 ### 复现步骤
 
-以下流程对应上方的**论文主消融表**。统一实验入口负责登记数据和基座、提取特征、训练、验证和测试。[论文实验入口](scripts/hanguard/clean_ablation_study.py) · [锁定实验协议](experiment_results/20261022_clean_ablation/artifacts/outputs/hanguard_clean_ablation_20261022/protocol.json)
+使用 [clean_ablation_study.py](scripts/hanguard/clean_ablation_study.py) 复现[论文主消融表](#实验结果)。下方的 `train.py` 用于兼容部署包的训练，复现主实验无需运行它。
 
-1. **准备环境和基座。** 原实验使用 Linux、CUDA 12.4、PyTorch 2.6.0、Transformers 5.3.0。完整重跑要求输出目录所在磁盘至少有 256 GiB 空闲空间，调度器只使用空闲显存至少 20 GiB 且无其他计算进程的 GPU。准备未经 HanGuard 微调的完整 Qwen3.5-4B 权重与分词器，按锁定协议核对文件哈希。[Qwen3.5-4B 模型](https://huggingface.co/Qwen/Qwen3.5-4B) · [训练依赖](requirements-train.txt)
-2. **准备固定划分。** 公开仓库提供 20261012 版数据的发布清单、发布验收和划分记录。完整重跑还需另行取得 `train.parquet`、`validation.parquet` 和 `test.parquet`，按清单核对 SHA-256。二分类使用三个来源的 `prompt_harm_label`，训练／验证／测试分别为 66,802／8,350／8,350 条。五分类沿用同一划分，仅使用中文整理语料和 JailBench 中已知类型的有害样本（`type_label_mask` 为真，`category_id` 为 1–5），分别为 17,440／2,180／2,180 条。[数据发布清单](data/three_source_remediated_20261012/manifest.json) · [数据发布说明](data/three_source_remediated_20261012/README.md)
-3. **登记实验并提取特征。** 在统一实验入口选择空目录，登记固定数据和基座后启动实验。直接对原始文本分词，关闭额外特殊词元和截断，输入长度上限为 4,096 词元。冻结 Qwen3.5-4B，将训练和验证样本的第 32 层全部有效词元、每层最后一个有效词元的隐藏状态缓存为 FP16。调度器会刷新当前检出中的实验归档，需要保留原归档时可在独立检出中复现。
-4. **按两个任务分别训练。** 两个任务都使用随机种子 42、43、44。主表比较末层末词元 MLP、仅 MLF、仅 CQA 和 CQA＋MLF。完整入口还会训练线性探针及其他机制对照。分类头宽度为 128，使用 Softmax 交叉熵和 AdamW，学习率和权重衰减均为 0.001，Dropout 为 0.1，梯度裁剪范数为 5，有效批量大小为 128。已报告的主实验各组实际训练 12 轮。
-5. **锁定验证选择，再评估测试集。** 每套模型按验证集交叉熵最低选择检查点。二分类用验证集准确率最高的有害概率阈值判定，五分类取分数最高的类别。选择结果锁定后再提取测试特征，分别评估两个任务的固定测试集。二分类报告准确率和有害类 F1，五分类报告准确率和 Macro-F1。按三个随机种子汇报均值和样本标准差，在输出目录的 `results.json` 查看重跑结果，并与归档表格核对。[逐种子结果](experiment_results/20261025_paper_ready/tables/seed_results.csv) · [主消融表](experiment_results/20261025_paper_ready/tables/main_ablation.csv)
+**1. 核对数据版本**
+
+[下载标签与清单 v1.0.0（ZIP）](https://github.com/HDURAIN/HanGuard/releases/download/data-catalog-v1.0.0/hanguard-data-catalog-v1.0.0.zip) · [发布说明与校验值](https://github.com/HDURAIN/HanGuard/releases/tag/data-catalog-v1.0.0) · [字段说明](data-release/datasets-v1.0.0/README.md)
+
+公开包提供 CSV、分组保存的 Parquet 标签表和原文件 SHA-256。克隆仓库后可直接核对标签和样本数，无需另下 ZIP 或安装训练依赖。以下命令均从仓库根目录执行。
+
+```bash
+python3 data-release/datasets-v1.0.0/verify.py
+```
+
+| 任务 | 训练集 | 验证集 | 测试集 |
+|---|---:|---:|---:|
+| 有害性二分类 | 66,802 | 8,350 | 8,350 |
+| 主要风险五分类 | 17,440 | 2,180 | 2,180 |
+
+> **完整训练所需的三份原始 Parquet 暂未公开下载。** 公开包的同名文件仅含标签，缺少请求原文和样本标识。请勿将标签文件复制到训练目录。
+
+取得[清单](data-release/datasets-v1.0.0/catalog.csv)中的原始文件后，按下列路径放置，保留同目录已有的 `manifest.json`、`release_qa.json` 和 `split_policy.json`。
+
+```text
+data/three_source_remediated_20261012/
+├── train.parquet
+├── validation.parquet
+└── test.parquet
+```
+
+下面的命令逐个核对原始文件的 SHA-256。两项任务共用这三份文件，脚本会从中文整理语料和 JailBench 中选出有明确主类的有害样本用于五分类。
+
+```bash
+python3 data-release/datasets-v1.0.0/verify.py --data-dir data/three_source_remediated_20261012
+```
+
+**2. 准备训练环境和基座**
+
+建议在独立的仓库副本中运行，调度器会更新该副本的 `experiment_results/20261022_clean_ablation/` 归档。使用 Linux、Python 3.10 和支持 BF16 的 NVIDIA GPU。原实验使用 CUDA 12.4、PyTorch 2.6.0 和 Transformers 5.3.0。输出盘至少预留 256 GiB。调度器会自动使用空闲显存不少于 20 GiB 且无其他计算进程的 GPU，可能占用多张卡。
+
+```bash
+python3.10 -m venv .venv-hanguard
+source .venv-hanguard/bin/activate
+python -m pip install -r requirements-train.txt
+```
+
+将未经微调的 [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) 完整权重、分片索引、配置和分词器放到 `models/Qwen3.5-4B/`。原实验的文件哈希、依赖版本和超参数见[实验协议](experiment_results/20261022_clean_ablation/artifacts/outputs/hanguard_clean_ablation_20261022/protocol.json)。
+
+**3. 初始化并启动训练**
+
+选择一个尚不存在的输出目录，保留示例中的 `hanguard_clean_ablation_` 前缀。`init` 校验数据和基座并写入 `protocol.json`，随后用同一环境运行 `run`。
+
+```bash
+OUT=outputs/hanguard_clean_ablation_repro
+python scripts/hanguard/clean_ablation_study.py init --output "$OUT" \
+  --data data/three_source_remediated_20261012 --model models/Qwen3.5-4B
+python scripts/hanguard/clean_ablation_study.py run --output "$OUT"
+```
+
+`run` 会依次完成以下工作。
+
+- **提取特征。** 冻结 Qwen3.5-4B，对训练集和验证集原文分词，最长 4,096 个词元，不截断。在输出目录的 `features/` 下缓存第 32 层全部有效词元及各层末个有效词元的 FP16 特征。
+- **独立训练两个任务。** 二分类和五分类共用特征，各自训练分类头。完整实验包含线性探针及每个任务的 9 组配置，随机种子为 42、43、44。主表对比基础 MLP、仅 MLF、仅 CQA、CQA＋MLF。分类头宽度为 128，采用交叉熵和 AdamW，学习率与权重衰减均为 0.001，Dropout 为 0.1，梯度裁剪范数为 5，有效批量为 128。论文主实验实际训练了 12 轮。
+- **选模和测试。** 按验证集交叉熵最低选择检查点。二分类在验证集选取准确率最高的有害概率阈值，五分类取分数最高的类别。锁定选择后再提取测试特征并评估。
+
+**4. 查看进度和核对结果**
+
+运行期间，可在另一终端从仓库根目录查看进度。
+
+```bash
+.venv-hanguard/bin/python scripts/hanguard/clean_ablation_study.py status \
+  --output outputs/hanguard_clean_ablation_repro
+```
+
+状态为 `completed` 后，在输出目录的 `results.json` 中查看结果。`fusion_category` 对应 CQA＋MLF。对照[逐种子结果](experiment_results/20261025_paper_ready/tables/seed_results.csv)和[主消融表](experiment_results/20261025_paper_ready/tables/main_ablation.csv)，核对三个种子的均值与样本标准差。论文报告的二分类准确率为 **96.12% ± 0.25%**，五分类准确率为 **83.13% ± 0.87%**，两项任务分别报告有害类 F1 和 Macro-F1。
 
 ### 校验已归档的论文材料
 
