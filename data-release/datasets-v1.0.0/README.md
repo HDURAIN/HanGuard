@@ -18,7 +18,9 @@
 
 - [catalog.csv](catalog.csv) 每行对应一个原始数据文件或归档成员，记录仓库相对路径、用途、行数、字节数和 SHA-256。归档成员使用 `归档路径::成员路径`。
 - [split-labels.csv.gz](split-labels.csv.gz) 含 442,911 行，覆盖上表七个版本及格式控制、模板留出两个诊断视图。字段为 `dataset`、`view`、`split`、`source`、`prompt_harm_label`、`category_id`、`type_label_mask`。主划分按各自原文件的行序排列；诊断视图按混合划分的原文件行序排列。缺失字段留空。
+- [分划分 Parquet](parquet/) 提供相同 442,911 行标签的列式版本，共 25 个文件。常规数据使用 `parquet/<版本>/<划分>.parquet`，诊断视图在版本目录下各有子目录，扰动数据仅有 `test.parquet`。各文件含 `source`、`prompt_harm_label`、`category_id`、`type_label_mask`，保留划分内的行序，缺失值为 null。这些文件用于标签和划分核对，实验输入的原始 Parquet 另见文件清单。
 - [build_split_labels.py](build_split_labels.py) 使用 PyArrow 从已取得的实验原文件重建公开标签表。可使用 `--root` 和 `--output` 指定数据根目录及输出路径。
+- [build_split_parquet.py](build_split_parquet.py) 使用 PyArrow 从公开标签表生成各划分的 Parquet。可使用 `--input` 和 `--output-dir` 指定路径。
 - [SHA256SUMS](SHA256SUMS) 校验本版本的公开文件。在与清单相同的目录运行 `sha256sum -c SHA256SUMS`。若已持有原始 Parquet，可将本地 `sha256sum` 结果与 `catalog.csv` 的 `sha256` 字段比对。
 
 二分类以来源有害标签为准。风险类型 `1`–`5` 对应五个已知有害类别，`0` 对应安全类，`-1` 对应未知类型。五分类只使用已知类型的有害行。旧版类型监督字段以当时的注册协议为准。
