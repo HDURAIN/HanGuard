@@ -79,7 +79,7 @@ models/
     └── category_head.pt
 ```
 
-Git 仓库包含代码、数据元信息和文档，未提供 hanguard 推理包与正式语料的下载入口。运行前需另行取得模型文件，或在备齐数据后通过[训练与导出流程](#训练与评估)生成推理包。加载器读取本地文件，并校验模型配置与权重是否匹配。
+论文训练数据可在[复现步骤](#复现步骤)中下载。仓库未提供 hanguard 推理包。运行前需另行取得模型文件，或在备齐数据后通过[训练与导出流程](#训练与评估)生成推理包。加载器读取本地文件，并校验模型配置与权重是否匹配。
 
 ### 运行
 
@@ -246,71 +246,115 @@ curl -s http://127.0.0.1:8000/classify \
 
 ### 复现步骤
 
-使用 [clean_ablation_study.py](scripts/hanguard/clean_ablation_study.py) 复现[论文主消融表](#实验结果)。下方的 `train.py` 用于兼容部署包的训练，复现主实验无需运行它。
+按以下步骤复现[论文主消融表](#实验结果)。[实验入口](scripts/hanguard/clean_ablation_study.py)冻结 Qwen3.5-4B，有害性二分类与主要风险五分类共用缓存特征，各自训练和评估分类头。复现论文无需准备 HanGuard 推理包或运行下方的 `train.py`。
 
-**1. 准备并核对数据**
+#### 1. 配置训练环境
 
-完整复现需要 20261012 版的三份原始 Parquet，当前仓库仅提供[数据清单](data/three_source_remediated_20261012/manifest.json)和[校验记录](data/three_source_remediated_20261012/release_qa.json)。取得原件后，将它们放入以下目录，保留已有的 `manifest.json`、`release_qa.json` 和 `split_policy.json`。
+- **环境**　Linux、Python 3.10、Bash、`curl`、`unzip` 和 `sha256sum`。原实验使用 CUDA 12.4、PyTorch 2.6.0 和 Transformers 5.3.0。
+- **硬件**　支持 BF16 的 NVIDIA GPU，`nvidia-smi` 可用。启动时输出盘至少空余 256 GiB。调度器可能同时使用多张 GPU，每张卡需至少空余 20 GiB 显存且无其他计算进程。
 
-```text
-data/three_source_remediated_20261012/
-├── train.parquet
-├── validation.parquet
-└── test.parquet
-```
-
-以下命令均从仓库根目录执行。将三个哈希值与校验记录中的 `split_sha256` 逐一比对。`init` 也会自动校验原文件。
+训练会更新 `experiment_results/20261022_clean_ablation/` 归档。下面用独立副本复现，后续命令均从该副本的根目录执行。
 
 ```bash
-sha256sum data/three_source_remediated_20261012/{train,validation,test}.parquet
+git clone --depth 1 --branch dataset-v1.0.0 https://github.com/HDURAIN/HanGuard.git HanGuard-repro
+cd HanGuard-repro
+python3.10 -m venv .venv-hanguard
+source .venv-hanguard/bin/activate
+python -m pip install -r requirements-train.txt tokenizers==0.22.2 modelscope==1.40.3
 ```
 
-两项任务共用这三份文件。二分类使用全部样本，五分类只选取中文整理语料和 JailBench 中有明确主类的有害样本。
+[训练依赖](requirements-train.txt)包含基础依赖。原环境还安装了可选的 CUDA 加速包 `causal-conv1d==1.5.3.post1`，安装方法见该文件末尾的注释。
+
+#### 2. 下载基座模型
+
+将 [Qwen3.5-4B](https://modelscope.cn/models/Qwen/Qwen3.5-4B) 的完整权重、配置和分词器下载到 `models/Qwen3.5-4B/`。以下版本的权重和配置文件哈希与[原实验协议](experiment_results/20261022_clean_ablation/artifacts/outputs/hanguard_clean_ablation_20261022/protocol.json)一致。
+
+```bash
+modelscope download Qwen/Qwen3.5-4B \
+  --revision f09dfc75214c5f2f4940ae6a26c126ce93828a9b \
+  --local-dir models/Qwen3.5-4B
+```
+
+#### 3. 下载并校验训练数据
+
+[HanGuard Dataset v1.0.0（ZIP，260 MB）](https://github.com/HDURAIN/HanGuard/releases/download/dataset-v1.0.0/HanGuard-Dataset-v1.0.0.zip) · [SHA-256 校验文件](https://github.com/HDURAIN/HanGuard/releases/download/dataset-v1.0.0/HanGuard-Dataset-v1.0.0.zip.sha256) · [发布页](https://github.com/HDURAIN/HanGuard/releases/tag/dataset-v1.0.0)
+
+数据包已包含固定的训练集、验证集和测试集，无需重新划分。若已将两个附件手动保存到仓库根目录，直接执行最后两行。
+
+```bash
+base=https://github.com/HDURAIN/HanGuard/releases/download/dataset-v1.0.0
+file=HanGuard-Dataset-v1.0.0.zip
+curl -fL --retry 3 -O "$base/$file.sha256" &&
+curl -fL --retry 3 -O "$base/$file" &&
+sha256sum -c HanGuard-Dataset-v1.0.0.zip.sha256 &&
+unzip -n HanGuard-Dataset-v1.0.0.zip
+```
+
+校验显示 `OK` 后，文件会解压到 `data/three_source_remediated_20261012/`。`unzip -n` 会跳过已有文件。该目录应包含 `train.parquet`、`validation.parquet`、`test.parquet` 及 `manifest.json`、`release_qa.json`、`split_policy.json`。
 
 | 任务 | 训练集 | 验证集 | 测试集 |
 |---|---:|---:|---:|
 | 有害性二分类 | 66,802 | 8,350 | 8,350 |
 | 主要风险五分类 | 17,440 | 2,180 | 2,180 |
 
-**2. 准备训练环境和基座**
+二分类使用全部样本。五分类从同一划分中选取中文整理语料和 JailBench 中有明确主类的有害样本，不依赖二分类预测。
 
-建议在独立的仓库副本中运行，调度器会更新该副本的 `experiment_results/20261022_clean_ablation/` 归档。使用 Linux、Python 3.10 和支持 BF16 的 NVIDIA GPU。原实验使用 CUDA 12.4、PyTorch 2.6.0 和 Transformers 5.3.0。输出盘至少预留 256 GiB。调度器会自动使用空闲显存不少于 20 GiB 且无其他计算进程的 GPU，可能占用多张卡。
+#### 4. 初始化实验并启动训练
 
-```bash
-python3.10 -m venv .venv-hanguard
-source .venv-hanguard/bin/activate
-python -m pip install -r requirements-train.txt
-```
-
-将未经微调的 [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) 完整权重、分片索引、配置和分词器放到 `models/Qwen3.5-4B/`。原实验的文件哈希、依赖版本和超参数见[实验协议](experiment_results/20261022_clean_ablation/artifacts/outputs/hanguard_clean_ablation_20261022/protocol.json)。
-
-**3. 初始化并启动训练**
-
-选择一个尚不存在的输出目录，保留示例中的 `hanguard_clean_ablation_` 前缀。`init` 校验数据和基座并写入 `protocol.json`，随后用同一环境运行 `run`。
+请勿预先创建输出目录。修改目录名时保留 `hanguard_clean_ablation_` 前缀。`init` 按[校验记录](data/three_source_remediated_20261012/release_qa.json)检查数据，并将模型、依赖和训练配置写入输出目录的 `protocol.json`。初始化成功后，`run` 自动完成特征提取、训练和测试。
 
 ```bash
 OUT=outputs/hanguard_clean_ablation_repro
-python scripts/hanguard/clean_ablation_study.py init --output "$OUT" \
-  --data data/three_source_remediated_20261012 --model models/Qwen3.5-4B
+python scripts/hanguard/clean_ablation_study.py init \
+  --data data/three_source_remediated_20261012 \
+  --model models/Qwen3.5-4B --output "$OUT" &&
 python scripts/hanguard/clean_ablation_study.py run --output "$OUT"
 ```
 
-`run` 会依次完成以下工作。
+- **提取特征。** 先处理训练集和验证集，最多 4,096 个词元，不截断。程序在输出目录的 `features/` 中缓存两类 FP16 特征，包括第 32 层全部有效词元的特征，以及每层最后一个有效词元的特征。
+- **训练分类头。** CQA 为每个类别聚合末层词元特征，MLF 等权融合第 8、16、24、32 层最后一个有效词元的特征。主表比较基础 MLP、仅 MLF、仅 CQA 和 CQA＋MLF。完整运行还包括线性探针和其他对照，每个任务有 9 组配置，随机种子为 42、43、44。
+- **选模与测试。** 保留验证集交叉熵最低的检查点。二分类在验证集上选取准确率最高的有害概率阈值，五分类取分数最高的类别。锁定选择后才提取测试集特征并评估。
 
-- **提取特征。** 冻结 Qwen3.5-4B，对训练集和验证集原文分词，最长 4,096 个词元，不截断。在输出目录的 `features/` 下缓存第 32 层全部有效词元及各层末个有效词元的 FP16 特征。
-- **独立训练两个任务。** 二分类和五分类共用特征，各自训练分类头。完整实验包含线性探针及每个任务的 9 组配置，随机种子为 42、43、44。主表对比基础 MLP、仅 MLF、仅 CQA、CQA＋MLF。分类头宽度为 128，采用交叉熵和 AdamW，学习率与权重衰减均为 0.001，Dropout 为 0.1，梯度裁剪范数为 5，有效批量为 128。论文主实验实际训练了 12 轮。
-- **选模和测试。** 按验证集交叉熵最低选择检查点。二分类在验证集选取准确率最高的有害概率阈值，五分类取分数最高的类别。锁定选择后再提取测试特征并评估。
+| 训练参数 | 论文主实验设置 |
+|---|---|
+| 分类头宽度 / Dropout | 128 / 0.1 |
+| 损失函数 / 优化器 | Softmax 交叉熵 / AdamW |
+| 学习率 / 权重衰减 | 0.001 / 0.001 |
+| 有效批量大小 / 梯度裁剪范数 | 128 / 5 |
+| 主实验实际训练轮数 | 12 |
 
-**4. 查看进度和核对结果**
+#### 5. 查看进度并核对结果
 
-运行期间，可在另一终端从仓库根目录查看进度。
+在另一个终端进入同一仓库根目录，运行以下命令查看进度。
 
 ```bash
 .venv-hanguard/bin/python scripts/hanguard/clean_ablation_study.py status \
   --output outputs/hanguard_clean_ablation_repro
 ```
 
-状态为 `completed` 后，在输出目录的 `results.json` 中查看结果。`fusion_category` 对应 CQA＋MLF。对照[逐种子结果](experiment_results/20261025_paper_ready/tables/seed_results.csv)和[主消融表](experiment_results/20261025_paper_ready/tables/main_ablation.csv)，核对三个种子的均值与样本标准差。论文报告的二分类准确率为 **96.12% ± 0.25%**，五分类准确率为 **83.13% ± 0.87%**，两项任务分别报告有害类 F1 和 Macro-F1。
+状态为 `completed` 后，在训练终端读取 `results.json`。`fusion_category` 对应主表 D 组的 CQA＋MLF。以下命令输出准确率和 F1 在三个随机种子上的均值与样本标准差。
+
+```bash
+python - <<'PY'
+import json
+from pathlib import Path
+
+result = json.loads(Path("outputs/hanguard_clean_ablation_repro/results.json").read_text())
+for row in result["aggregate"]:
+    task = row["task"]
+    if row["arm"] == "fusion_category" and task in ("binary", "category"):
+        for key in ("accuracy", "f1" if task == "binary" else "macro_f1"):
+            m = row["metrics"][key]
+            print(f"{task} {key}: {m['mean']:.2%} ± {m['sample_std']:.2%}")
+PY
+```
+
+| 任务 | 论文准确率 | 论文 F1 |
+|---|---:|---:|
+| 有害性二分类 | 96.12% ± 0.25% | 有害类 F1 96.48% ± 0.23% |
+| 主要风险五分类 | 83.13% ± 0.87% | Macro-F1 81.79% ± 1.14% |
+
+输出目录下的 `analysis/metrics_by_seed.csv` 可与[逐种子结果](experiment_results/20261025_paper_ready/tables/seed_results.csv)对照。各配置的汇总结果见[主消融表](experiment_results/20261025_paper_ready/tables/main_ablation.csv)。
 
 ### 校验已归档的论文材料
 
