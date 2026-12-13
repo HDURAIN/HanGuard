@@ -248,24 +248,9 @@ curl -s http://127.0.0.1:8000/classify \
 
 使用 [clean_ablation_study.py](scripts/hanguard/clean_ablation_study.py) 复现[论文主消融表](#实验结果)。下方的 `train.py` 用于兼容部署包的训练，复现主实验无需运行它。
 
-**1. 核对数据版本**
+**1. 准备并核对数据**
 
-[下载标签与清单 v1.0.0（ZIP）](https://github.com/HDURAIN/HanGuard/releases/download/data-catalog-v1.0.0/hanguard-data-catalog-v1.0.0.zip) · [发布说明与校验值](https://github.com/HDURAIN/HanGuard/releases/tag/data-catalog-v1.0.0) · [字段说明](data-release/datasets-v1.0.0/README.md)
-
-公开包提供 CSV、分组保存的 Parquet 标签表和原文件 SHA-256。克隆仓库后可直接核对标签和样本数，无需另下 ZIP 或安装训练依赖。以下命令均从仓库根目录执行。
-
-```bash
-python3 data-release/datasets-v1.0.0/verify.py
-```
-
-| 任务 | 训练集 | 验证集 | 测试集 |
-|---|---:|---:|---:|
-| 有害性二分类 | 66,802 | 8,350 | 8,350 |
-| 主要风险五分类 | 17,440 | 2,180 | 2,180 |
-
-> **完整训练所需的三份原始 Parquet 暂未公开下载。** 公开包的同名文件仅含标签，缺少请求原文和样本标识。请勿将标签文件复制到训练目录。
-
-取得[清单](data-release/datasets-v1.0.0/catalog.csv)中的原始文件后，按下列路径放置，保留同目录已有的 `manifest.json`、`release_qa.json` 和 `split_policy.json`。
+完整复现需要 20261012 版的三份原始 Parquet，当前仓库仅提供[数据清单](data/three_source_remediated_20261012/manifest.json)和[校验记录](data/three_source_remediated_20261012/release_qa.json)。取得原件后，将它们放入以下目录，保留已有的 `manifest.json`、`release_qa.json` 和 `split_policy.json`。
 
 ```text
 data/three_source_remediated_20261012/
@@ -274,11 +259,18 @@ data/three_source_remediated_20261012/
 └── test.parquet
 ```
 
-下面的命令逐个核对原始文件的 SHA-256。两项任务共用这三份文件，脚本会从中文整理语料和 JailBench 中选出有明确主类的有害样本用于五分类。
+以下命令均从仓库根目录执行。将三个哈希值与校验记录中的 `split_sha256` 逐一比对。`init` 也会自动校验原文件。
 
 ```bash
-python3 data-release/datasets-v1.0.0/verify.py --data-dir data/three_source_remediated_20261012
+sha256sum data/three_source_remediated_20261012/{train,validation,test}.parquet
 ```
+
+两项任务共用这三份文件。二分类使用全部样本，五分类只选取中文整理语料和 JailBench 中有明确主类的有害样本。
+
+| 任务 | 训练集 | 验证集 | 测试集 |
+|---|---:|---:|---:|
+| 有害性二分类 | 66,802 | 8,350 | 8,350 |
+| 主要风险五分类 | 17,440 | 2,180 | 2,180 |
 
 **2. 准备训练环境和基座**
 
