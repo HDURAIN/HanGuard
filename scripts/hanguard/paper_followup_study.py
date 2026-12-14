@@ -280,7 +280,7 @@ def run(args):
     logs = output / "logs"
     logs.mkdir(exist_ok=True)
     lock_root = ROOT / "outputs/.qwen3guard_gpu_admission"
-    lock_root.mkdir(exist_ok=True)
+    lock_root.mkdir(parents=True, exist_ok=True)
     with (output / ".coordinator.lock").open("a+") as singleton:
         fcntl.flock(singleton, fcntl.LOCK_EX | fcntl.LOCK_NB)
         prior = common.read(output / "queue_state.json") if (output / "queue_state.json").exists() else {}

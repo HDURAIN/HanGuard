@@ -169,7 +169,11 @@ class Fixture(unittest.TestCase):
     def test_complete_study_finishes_without_gpu_inventory_or_child_launch(self):
         statuses = dict(analysis=dict(cpu_analysis_complete=True, benchmark_complete=True),
                         pooling=dict(pending_jobs=[]), external=dict(pending_jobs=[]))
-        with patch.object(study, 'verify', return_value={'poll_seconds': .001}), \
+        # A fresh checkout with a custom study path has no default outputs folder.
+        locks = self.root / 'outputs/.qwen3guard_gpu_admission'
+        self.assertFalse(locks.parent.exists())
+        with patch.object(study, 'ROOT', self.root), \
+             patch.object(study, 'verify', return_value={'poll_seconds': .001}), \
              patch.object(study, 'progress', return_value=statuses), \
              patch.object(study, 'refresh_archive'), \
              patch.object(study, 'module', return_value=SimpleNamespace(is_complete=lambda _: True)), \
@@ -177,6 +181,7 @@ class Fixture(unittest.TestCase):
              patch.object(study.subprocess, 'Popen') as popen:
             study.run(self.args)
         inventory.assert_not_called(); popen.assert_not_called()
+        self.assertTrue(locks.is_dir())
         self.assertEqual(study.common.read(self.output / 'queue_state.json')['state'], 'complete')
 
     def test_worker_record_is_accepted_by_actual_pooling_admission_validator(self):

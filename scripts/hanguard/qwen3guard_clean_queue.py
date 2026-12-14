@@ -191,7 +191,7 @@ def run(args):
         if any(same_process(x["identity"]) for x in prior.get("active_workers", [])):
             raise RuntimeError("A prior exact worker is still alive; refuse duplicate coordinator")
         lock_dir = ROOT / "outputs/.qwen3guard_gpu_admission"
-        lock_dir.mkdir(exist_ok=True)
+        lock_dir.mkdir(parents=True, exist_ok=True)
         logs = output / "logs"
         logs.mkdir(exist_ok=True)
         active, failures, events = {}, {}, []

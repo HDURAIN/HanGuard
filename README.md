@@ -93,7 +93,7 @@ HanGuard 是面向大语言模型的中文输入安全分类器。它判断用�
 
 ## 复现步骤
 
-以下步骤对应 `paper-v1.0.0` 代码和 `dataset-v1.0.0` 数据。训练入口为 [clean_ablation_study.py](scripts/hanguard/clean_ablation_study.py)。两个任务共用固定的数据划分，分别使用随机种子 42、43 和 44 训练。
+以下步骤对应 `paper-v1.0.1` 代码和 `dataset-v1.0.0` 数据。训练入口为 [clean_ablation_study.py](scripts/hanguard/clean_ablation_study.py)。两个任务共用固定的数据划分，分别使用随机种子 42、43 和 44 训练。
 
 [配置环境](#1-配置训练环境) → [下载模型](#2-下载基座模型) → [校验数据](#3-下载并校验训练数据) → [启动训练](#4-初始化实验并启动训练) → [核对结果](#5-查看进度并核对结果)
 
@@ -106,7 +106,7 @@ HanGuard 是面向大语言模型的中文输入安全分类器。它判断用�
 建议使用 24 GB 级显卡。程序会在 `outputs/` 下保存本次训练的缓存、检查点和结果，仓库中的论文结果保持不变。后续步骤均在 `HanGuard-repro/` 目录下执行。
 
 ```bash
-git clone --depth 1 --branch paper-v1.0.0 https://github.com/HDURAIN/HanGuard.git HanGuard-repro
+git clone --depth 1 --branch paper-v1.0.1 https://github.com/HDURAIN/HanGuard.git HanGuard-repro
 cd HanGuard-repro
 python3.10 -m venv .venv-hanguard
 source .venv-hanguard/bin/activate
