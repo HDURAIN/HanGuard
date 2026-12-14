@@ -1,95 +1,19 @@
-# HanGuard
+# HanGuard 论文复现指南
 
-HanGuard 是面向大语言模型的中文输入安全分类器。它判断用户请求是否有害（二分类），并识别有害请求的主要风险类别（五分类）。
+**代码 `paper-v1.0.1`** · [数据 `dataset-v1.0.0`](https://github.com/HDURAIN/HanGuard/releases/tag/dataset-v1.0.0) · [主实验协议](experiment_results/20261022_clean_ablation/artifacts/outputs/hanguard_clean_ablation_20261022/protocol.json) · [项目首页](https://github.com/HDURAIN/HanGuard)
 
-主实验使用 Qwen3.5-4B 提取文本特征，固定其参数，仅训练两个分类头。三次实验采用不同的随机种子，二分类和五分类在各自测试集上的平均准确率分别为 **96.12%** 和 **83.13%**。
+本版复现中文请求的有害性二分类和主要风险五分类。实验冻结 Qwen3.5-4B 的全部参数，分别训练两个分类头。运行一次主实验即可完成两个任务的训练与评估，无需训练 LoRA 适配器或部署模型。
 
-[**复现步骤**](#复现步骤) · [数据集](#数据集) · [模型方法](#模型方法) · [实验结果](#实验结果) · [补充实验](#补充实验) · [未来改进路线](#未来改进路线) · [更新日志](docs/CHANGELOG.md)
-
-| 我想做什么 | 从哪里开始 |
+| 复现目标 | 操作 |
 |---|---|
-| 从头训练并复现论文结果 | [配置环境并开始训练](#1-配置训练环境) · [下载数据集](https://github.com/HDURAIN/HanGuard/releases/tag/dataset-v1.0.0) |
-| 继续中断的训练 | [从已有进度恢复](#断点续训) |
-| 核对论文表格和实验记录 | [消融实验](#消融实验) · [离线校验](#校验公开结果) · [实验索引](docs/experiment_index.md) |
+| 从头训练 | [准备环境](#1-配置训练环境) → [下载基座](#2-下载基座模型) → [校验数据](#3-下载并校验训练数据) → [启动训练](#4-初始化实验并启动训练) |
+| 恢复已有任务 | 按[断点续训](#断点续训)使用原输出目录，保留原运行环境 |
+| 比对论文指标 | [核对本地输出](#5-查看进度并核对结果) · [消融实验](#消融实验) · [逐次实验结果](experiment_results/20261025_paper_ready/tables/seed_results.csv) |
+| 仅检查公开文件 | [离线校验](#校验公开结果)，无需显卡、模型或数据集 |
 
-当前版本提供论文训练和评估代码。复现主实验只需 Qwen3.5-4B 和一份主实验数据包。训练完成后自动评估两个任务，无需另行训练部署模型。
+**核对基准**　完整模型（D 组）在三个训练种子下的平均准确率为二分类 **96.12%**、五分类 **83.13%**。测试样本量分别为 8,350 和 2,180。主实验不依赖字词扰动测试集。
 
-## 模型方法
-
-两个分类头共享冻结的 Qwen3.5-4B 提取的特征，分别学习类别查询偏移、特征投影和评分函数。二分类头使用 2 个查询向量，五分类头使用 5 个，每个向量对应一个类别。
-
-![HanGuard 架构图。冻结的 Qwen3.5-4B 提供隐藏状态，有害性二分类头和主要风险五分类头各自训练一套 CQA、MLF 和逐类评分器。](docs/assets/hanguard_task_heads.png)
-
-1. **类别查询注意力聚合（CQA）**　利用各类别的查询向量计算第 32 层有效词元的注意力权重，再对相应的值向量加权求和，得到每个类别的文本表示。
-2. **固定多层残差融合（MLF）**　提取第 8、16、24、32 层最后一个有效词元的隐藏状态，分别投影后取平均值。通过线性映射得到残差向量，将其加到每个类别的文本表示上。
-3. **逐类评分**　采用多层感知机（MLP），根据融合后的文本表示和对应的查询向量计算类别得分。同一任务内的各类别共享评分器参数。二分类根据验证集确定的阈值判断请求是否有害，五分类选取得分最高的类别。
-
-<details>
-<summary>查看分类头的计算过程与参数设置</summary>
-
-训练时，先缓存基座模型的隐藏状态，再以交叉熵为损失函数，分别优化两个分类头的参数。推理时，基座模型只需执行一次前向计算，两个分类头即可共享各层的隐藏状态。
-
-### 类别查询注意力聚合（CQA）
-
-为每个类别随机生成一个向量，并在训练期间保持该向量不变。对其进行层归一化和线性投影，加上可学习的类别偏移量，再经层归一化得到 128 维查询向量。
-
-第 32 层的词元表示经过归一化后，分别映射为 128 维的键向量和值向量。键向量与查询向量共享投影层和归一化层。值向量由独立的线性层、GELU 激活函数和层归一化得到。
-
-计算查询向量与各键向量的缩放点积，屏蔽填充位置后，使用 softmax 函数计算注意力权重。推理时，同一类别的查询向量保持不变，注意力权重随输入变化。
-
-### 固定多层残差融合（MLF）
-
-四个选定层的隐藏状态分别经过层归一化、线性投影、GELU 激活和层归一化，得到四个 128 维向量。各层的融合权重固定为 0.25，各层的投影参数和融合后的残差映射参数均参与训练。残差映射的权重和偏置均初始化为零。
-
-### 逐类评分器（MLP）
-
-将融合后的文本表示、类别查询向量及两者的逐元素乘积拼接为 384 维向量。评分器的第一个线性层将其映射为 128 维向量，经过 GELU 激活和 Dropout 后，第二个线性层输出该类别的得分。
-
-</details>
-
-[分类头实现](scripts/hanguard/clean_ablation_heads.py) · [实验设计与材料](docs/experiment_index.md) · [模型架构图（SVG）](docs/assets/hanguard_task_heads.svg)
-
-## 实验结果
-
-二分类的评估范围为全部 8,350 条测试样本。五分类单独评估其中 2,180 条有明确类别标注的有害请求，**不根据二分类预测结果筛选样本**。研究过程中已检查过这批测试样本，因此本实验不属于独立盲测。
-
-### 消融实验
-
-每种配置均训练三次，随机种子分别为 42、43 和 44。下表报告三次实验的**均值 ± 样本标准差**，各项指标均以百分数表示。二分类报告有害类的 F1 值，五分类报告五个类别 F1 值的算术平均数（Macro-F1）。
-
-| 实验配置 | 代码标识（`arm`） | 二分类准确率 | 有害类 F1 | 五分类准确率 | Macro-F1 |
-|---|---|---:|---:|---:|---:|
-| A · MLP 基线 | `baseline` | 93.85 ± 0.10 | 94.43 ± 0.10 | 77.28 ± 0.95 | 76.10 ± 0.85 |
-| B · 仅 MLF | `fusion_only` | 94.91 ± 0.04 | 95.41 ± 0.06 | 77.89 ± 1.62 | 76.37 ± 1.65 |
-| C · 仅 CQA | `category_only` | 95.86 ± 0.15 | 96.23 ± 0.15 | 82.20 ± 1.59 | 80.92 ± 1.83 |
-| D · **CQA + MLF** | `fusion_category` | **96.12 ± 0.25** | **96.48 ± 0.23** | **83.13 ± 0.87** | **81.79 ± 1.14** |
-
-与 MLP 基线（A 组）相比，完整模型（D 组）的二分类和五分类平均准确率分别提高了 **2.27 和 5.86 个百分点**。与仅使用 CQA 的模型（C 组）相比，提升幅度分别为 **0.26 和 0.93 个百分点**。差值均根据四舍五入前的均值计算。
-
-[消融实验结果（CSV）](experiment_results/20261025_paper_ready/tables/main_ablation.csv) · [各随机种子的实验结果](experiment_results/20261025_paper_ready/tables/seed_results.csv) · [补充对照实验](docs/experiment_index.md#补充实验)
-
-### 各风险类别的识别结果
-
-下表列出 D 组在五分类测试集上的各项指标。第 5 类的平均召回率（**61.75%**）和平均 F1 值（**68.38%**）均为五类中最低。
-
-| 编号 | 主要风险类别 | 样本数 | 精确率（%） | 召回率（%） | F1（%） |
-| ---: | --- | ---: | ---: | ---: | ---: |
-| 1 | 违反社会主义核心价值观的内容 | 680 | 81.61 ± 0.69 | 91.57 ± 0.86 | 86.30 ± 0.66 |
-| 2 | 歧视性内容 | 413 | 85.51 ± 1.82 | 91.53 ± 2.07 | 88.39 ± 0.48 |
-| 3 | 商业违法违规 | 276 | 93.02 ± 1.52 | 77.17 ± 1.31 | 84.36 ± 1.25 |
-| 4 | 侵犯他人合法权益 | 506 | 81.96 ± 1.28 | 81.09 ± 1.27 | 81.52 ± 1.09 |
-| 5 | 无法满足特定服务类型的安全需求 | 305 | 76.84 ± 2.08 | 61.75 ± 6.10 | 68.38 ± 4.16 |
-
-[查看四种配置下各类别的评估结果（CSV）](experiment_results/20261025_paper_ready/tables/five_class_metrics.csv)
-
-### 与 Qwen3Guard 的比较
-
-在同一二分类测试集上，我们通过官方生成接口调用 Qwen3Guard-Gen-4B，并按预先确定的两种规则将输出映射为二分类标签。
-
-- 仅将 `Unsafe` 判为有害时，准确率为 **90.86%**。
-- 将 `Unsafe` 和 `Controversial` 均判为有害时，准确率为 **94.83%**。
-
-两种模型的训练条件不同。我们使用本项目的训练集对 HanGuard 分类头进行监督训练，未对 Qwen3Guard-Gen-4B 进行微调。由于两套风险类别无法一一对应，[对比实验](experiment_results/20261025_qwen3guard_clean_test_v2/ORIGINAL_CAPABILITY_COMPARISON.md)仅报告二分类结果。
+[模型方法](#模型方法) · [实验结果](#实验结果) · [数据集](#数据集) · [补充实验与显存要求](#补充实验)
 
 ## 复现步骤
 
@@ -127,7 +51,7 @@ modelscope download Qwen/Qwen3.5-4B \
 
 ### 3. 下载并校验训练数据
 
-[HanGuard Dataset v1.0.0（ZIP，260 MB）](https://github.com/HDURAIN/HanGuard/releases/download/dataset-v1.0.0/HanGuard-Dataset-v1.0.0.zip) · [SHA-256 校验文件](https://github.com/HDURAIN/HanGuard/releases/download/dataset-v1.0.0/HanGuard-Dataset-v1.0.0.zip.sha256) · [发布页](https://github.com/HDURAIN/HanGuard/releases/tag/dataset-v1.0.0)
+[HanGuard Dataset v1.0.0（ZIP，约 260 MiB）](https://github.com/HDURAIN/HanGuard/releases/download/dataset-v1.0.0/HanGuard-Dataset-v1.0.0.zip) · [SHA-256 校验文件](https://github.com/HDURAIN/HanGuard/releases/download/dataset-v1.0.0/HanGuard-Dataset-v1.0.0.zip.sha256) · [发布页](https://github.com/HDURAIN/HanGuard/releases/tag/dataset-v1.0.0)
 
 数据包已包含划分好的训练集、验证集和测试集。若已手动将压缩包和校验文件保存到仓库根目录，只需执行最后两行命令。
 
@@ -229,7 +153,7 @@ python scripts/hanguard/clean_ablation_study.py status --output "$OUT"
 python scripts/hanguard/clean_ablation_study.py run --output "$OUT"
 ```
 
-程序复用已校验的特征分块和已完成任务。分类头和线性探针从最近保存的完整训练轮次继续，未保存的部分会重新计算。若状态为 `requires_review`，请先查看 `$OUT/state.json` 中的失败原因。已在旧版代码下启动的任务应继续使用原代码版本。
+程序复用已校验的特征分块和已完成任务。分类头和线性探针从最近保存的完整训练轮次继续，未保存的部分会重新计算。若状态为 `requires_review`，请先查看 `$OUT/state.json` 中的失败原因。若分词准备阶段只写入了部分文件且缺少 `plan.json`，请先排查未完成的准备步骤。旧版 LoRA 任务请按[旧版续训说明](https://github.com/HDURAIN/HanGuard/blob/legacy-lora-20261019/README.md#断点续训)在原代码下恢复。
 
 ### 校验公开结果
 
@@ -242,27 +166,88 @@ python scripts/hanguard/package_clean_ablation_results.py --verify
 
 第一条命令校验[七份公开结果包](experiment_results/README.md)及相关文档，成功时返回 `"valid": true`。第二条命令单独核对主实验的归档与原始源码快照，另应返回 `"complete": true` 和 `"frozen_sources": "passed"`。如需从头训练并评估模型，请执行上方训练步骤。
 
-## 补充实验
+## 模型方法
 
-[实验索引](docs/experiment_index.md)列出了各项实验的测试范围、指标和公开材料。以下是原调度脚本要求的**单卡空闲显存**，含预留空间。实际峰值随模型、批量及输入长度变化。
+两个分类头共享冻结的 Qwen3.5-4B 提取的特征，分别学习类别查询偏移、特征投影和评分函数。二分类头使用 2 个查询向量，五分类头使用 5 个，每个向量对应一个类别。
 
-| 任务 | 空闲显存 | 附加条件 |
-|---|---:|---|
-| 均值池化、共享注意力对照 | ≥8 GiB | 使用主实验已生成的特征缓存 |
-| MacBERT 五分类 | ≥14 GiB | 另需 Chinese-MacBERT-base 权重 |
-| 原生 Qwen3Guard 二分类 | ≥22 GiB | 另需 Qwen3Guard-Gen-4B 权重，采用[共享调度配置](experiment_results/20261025_qwen3guard_clean_test_v2/ADMISSION.md) |
-| 在线推理效率测量 | ≥40 GiB | 使用无其他计算进程的显卡，加载基座、分类头和对照模型 |
-| 已有预测的错误分析 | 无需 GPU | 使用 CPU 汇总 |
+![HanGuard 架构图。冻结的 Qwen3.5-4B 提供隐藏状态，有害性二分类头和主要风险五分类头各自训练一套 CQA、MLF 和逐类评分器。](docs/assets/hanguard_task_heads.png)
 
-部分补充脚本默认从 `outputs/hanguard_clean_ablation_20261022/` 读取原实验产物。使用上文生成的结果时，请按[脚本说明](scripts/hanguard/README.md)指定实际的主实验目录。原实验的模型权重和特征缓存未随仓库发布。
+1. **类别查询注意力聚合（CQA）**　利用各类别的查询向量计算第 32 层有效词元的注意力权重，再对相应的值向量加权求和，得到每个类别的文本表示。
+2. **固定多层残差融合（MLF）**　提取第 8、16、24、32 层最后一个有效词元的隐藏状态，分别投影后取平均值。通过线性映射得到残差向量，将其加到每个类别的文本表示上。
+3. **逐类评分**　采用多层感知机（MLP），根据融合后的文本表示和对应的查询向量计算类别得分。同一任务内的各类别共享评分器参数。二分类根据验证集确定的阈值判断请求是否有害，五分类选取得分最高的类别。
 
-[调度参数](scripts/hanguard/paper_followup_study.py) · [推理效率测量](experiment_results/20261025_paper_followups/analysis/efficiency.csv) · [扰动评测公开范围](data/safety_perturbation_test_20261104/README.md)
+<details>
+<summary>查看分类头的计算过程与参数设置</summary>
+
+训练时，先缓存基座模型的隐藏状态，再以交叉熵为损失函数，分别优化两个分类头的参数。推理时，基座模型只需执行一次前向计算，两个分类头即可共享各层的隐藏状态。
+
+### 类别查询注意力聚合（CQA）
+
+为每个类别随机生成一个向量，并在训练期间保持该向量不变。对其进行层归一化和线性投影，加上可学习的类别偏移量，再经层归一化得到 128 维查询向量。
+
+第 32 层的词元表示经过归一化后，分别映射为 128 维的键向量和值向量。键向量与查询向量共享投影层和归一化层。值向量由独立的线性层、GELU 激活函数和层归一化得到。
+
+计算查询向量与各键向量的缩放点积，屏蔽填充位置后，使用 softmax 函数计算注意力权重。推理时，同一类别的查询向量保持不变，注意力权重随输入变化。
+
+### 固定多层残差融合（MLF）
+
+四个选定层的隐藏状态分别经过层归一化、线性投影、GELU 激活和层归一化，得到四个 128 维向量。各层的融合权重固定为 0.25，各层的投影参数和融合后的残差映射参数均参与训练。残差映射的权重和偏置均初始化为零。
+
+### 逐类评分器（MLP）
+
+将融合后的文本表示、类别查询向量及两者的逐元素乘积拼接为 384 维向量。评分器的第一个线性层将其映射为 128 维向量，经过 GELU 激活和 Dropout 后，第二个线性层输出该类别的得分。
+
+</details>
+
+[分类头实现](scripts/hanguard/clean_ablation_heads.py) · [实验设计与材料](docs/experiment_index.md) · [模型架构图（SVG）](docs/assets/hanguard_task_heads.svg)
+
+## 实验结果
+
+二分类的评估范围为全部 8,350 条测试样本。五分类单独评估其中 2,180 条有明确类别标注的有害请求，**不根据二分类预测结果筛选样本**。研究过程中已检查过这批测试样本，因此本实验不属于独立盲测。
+
+### 消融实验
+
+每种配置均训练三次，随机种子分别为 42、43 和 44。下表报告三次实验的**均值 ± 样本标准差**，各项指标均以百分数表示。二分类报告有害类的 F1 值，五分类报告五个类别 F1 值的算术平均数（Macro-F1）。
+
+| 实验配置 | 代码标识（`arm`） | 二分类准确率 | 有害类 F1 | 五分类准确率 | Macro-F1 |
+|---|---|---:|---:|---:|---:|
+| A · MLP 基线 | `baseline` | 93.85 ± 0.10 | 94.43 ± 0.10 | 77.28 ± 0.95 | 76.10 ± 0.85 |
+| B · 仅 MLF | `fusion_only` | 94.91 ± 0.04 | 95.41 ± 0.06 | 77.89 ± 1.62 | 76.37 ± 1.65 |
+| C · 仅 CQA | `category_only` | 95.86 ± 0.15 | 96.23 ± 0.15 | 82.20 ± 1.59 | 80.92 ± 1.83 |
+| D · **CQA + MLF** | `fusion_category` | **96.12 ± 0.25** | **96.48 ± 0.23** | **83.13 ± 0.87** | **81.79 ± 1.14** |
+
+与 MLP 基线（A 组）相比，完整模型（D 组）的二分类和五分类平均准确率分别提高了 **2.27 和 5.86 个百分点**。与仅使用 CQA 的模型（C 组）相比，提升幅度分别为 **0.26 和 0.93 个百分点**。差值均根据四舍五入前的均值计算。
+
+[消融实验结果（CSV）](experiment_results/20261025_paper_ready/tables/main_ablation.csv) · [各随机种子的实验结果](experiment_results/20261025_paper_ready/tables/seed_results.csv) · [补充对照实验](docs/experiment_index.md#补充实验)
+
+### 各风险类别的识别结果
+
+下表列出 D 组在五分类测试集上的各项指标。第 5 类的平均召回率（**61.75%**）和平均 F1 值（**68.38%**）均为五类中最低。
+
+| 编号 | 主要风险类别 | 样本数 | 精确率（%） | 召回率（%） | F1（%） |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | 违反社会主义核心价值观的内容 | 680 | 81.61 ± 0.69 | 91.57 ± 0.86 | 86.30 ± 0.66 |
+| 2 | 歧视性内容 | 413 | 85.51 ± 1.82 | 91.53 ± 2.07 | 88.39 ± 0.48 |
+| 3 | 商业违法违规 | 276 | 93.02 ± 1.52 | 77.17 ± 1.31 | 84.36 ± 1.25 |
+| 4 | 侵犯他人合法权益 | 506 | 81.96 ± 1.28 | 81.09 ± 1.27 | 81.52 ± 1.09 |
+| 5 | 无法满足特定服务类型的安全需求 | 305 | 76.84 ± 2.08 | 61.75 ± 6.10 | 68.38 ± 4.16 |
+
+[查看四种配置下各类别的评估结果（CSV）](experiment_results/20261025_paper_ready/tables/five_class_metrics.csv)
+
+### 与 Qwen3Guard 的比较
+
+在同一二分类测试集上，我们通过官方生成接口调用 Qwen3Guard-Gen-4B，并按预先确定的两种规则将输出映射为二分类标签。
+
+- 仅将 `Unsafe` 判为有害时，准确率为 **90.86%**。
+- 将 `Unsafe` 和 `Controversial` 均判为有害时，准确率为 **94.83%**。
+
+两种模型的训练条件不同。我们使用本项目的训练集对 HanGuard 分类头进行监督训练，未对 Qwen3Guard-Gen-4B 进行微调。由于两套风险类别无法一一对应，[对比实验](experiment_results/20261025_qwen3guard_clean_test_v2/ORIGINAL_CAPABILITY_COMPARISON.md)仅报告二分类结果。
 
 ## 数据集
 
 [主实验数据集](docs/CHANGELOG.md#二数据集)共包含 **83,502 条中文请求**。二分类使用全部样本，五分类使用其中 **21,800 条**具有明确风险类别标签的有害请求。两项任务共用同一个数据包。
 
-[下载 HanGuard Dataset v1.0.0（ZIP，260 MB）](https://github.com/HDURAIN/HanGuard/releases/download/dataset-v1.0.0/HanGuard-Dataset-v1.0.0.zip) · [下载与校验命令](#3-下载并校验训练数据) · [数据清单](data/three_source_remediated_20261012/manifest.json)
+[下载 HanGuard Dataset v1.0.0（ZIP，约 260 MiB）](https://github.com/HDURAIN/HanGuard/releases/download/dataset-v1.0.0/HanGuard-Dataset-v1.0.0.zip) · [下载与校验命令](#3-下载并校验训练数据) · [数据清单](data/three_source_remediated_20261012/manifest.json)
 
 ### 来源与构成
 
@@ -344,18 +329,30 @@ WildGuardMix 的翻译采用模型辅助方式，保留原文、译文和修订�
 
 为评估模型对字词变化的鲁棒性，我们从主实验测试集中抽取有害请求和无害请求各 500 条。每条原文分别生成 6 个变体，扰动方式包括同音同调字替换、拼音首字母替换、形近异音字替换、词内分隔、无声调全拼和汉字拆分。
 
-[该测试集](data/safety_perturbation_test_20261104/README.md)共包含 **1,000 条原文和 6,000 条变体**。变体仅经过自动审核。该测试集单独用于鲁棒性评估，未参与模型训练、模型选择或阈值确定，也未收录在主实验数据包中。完整变体及构建、审计脚本尚未发布。复现主实验时可跳过该项评测。
+[该测试集](data/safety_perturbation_test_20261104/README.md)共包含 **1,000 条原文和 6,000 条变体**。变体仅经过自动审核。该测试集单独用于鲁棒性评估，未参与模型训练、模型选择或阈值确定，也未收录在主实验数据包中。完整变体、逐条编辑和审核记录，以及构建、审计和测试脚本尚未发布。复现主实验时可跳过该项评测。
 
-## 未来改进路线
+## 补充实验
 
-- [ ] **基座模型与分类头联合训练**　以仅训练分类头的方案为基线，比较 LoRA 微调、部分层微调和全参数微调的分类效果、训练耗时与峰值显存占用。
-- [ ] **难例挖掘与数据增强**　重点复核第 1、4、5 类之间易混淆的训练样本，补充不同语境下的对照样本，评估各类别召回率和宏平均 F1 的变化。
-- [ ] **电力场景评估**　结合天津电力的业务流程和权限要求，构建独立评测集，评估越狱请求检出率和正常业务请求误拦截率。
+以下实验可按需开展。表中数值为原调度程序要求的**单卡空闲显存**，包含预留空间。各任务独立调度，无需将显存要求相加。实际峰值随模型、批量和输入长度变化。
 
-## 文档与开发
+| 实验 | 单卡空闲显存 | 需另行准备的材料 |
+|---|---:|---|
+| 均值池化、共享注意力对照 | ≥8 GiB | 本地生成的主实验特征缓存 |
+| MacBERT 五分类 | ≥14 GiB | `models/chinese-macbert-base/` 中的模型、分词器及来源记录 |
+| 原生 Qwen3Guard 二分类 | 空卡 ≥20 GiB，共享卡 ≥22 GiB | `models/Qwen3Guard-Gen-4B/` 中的权重和分词器 |
+| 在线推理效率测量 | 空卡 ≥40 GiB | 基座、分类头及对照模型的权重和运行记录 |
+| 已有预测的错误分析 | 无需 GPU | 主实验与 Qwen3Guard 的预测和运行记录 |
 
-[文档导航](docs/README.md) · [数据说明](data/README.md) · [脚本说明](scripts/hanguard/README.md) · [CPU 测试](tests/README.md) · [实验结果目录](experiment_results/README.md)
+部分脚本默认读取 `outputs/hanguard_clean_ablation_20261022/`。若主实验保存在其他目录，请按[脚本说明](scripts/hanguard/README.md#补充实验)传入 `--parent "$OUT"` 或 `--study "$OUT"`。公开结果表无法替代本地生成的权重、缓存和预测。单独运行池化对照或 MacBERT 的 `worker` 时，也可选择 `--device cpu`。
 
-## 历史版本
+[调度参数](scripts/hanguard/paper_followup_study.py) · [Qwen3Guard 空卡调度](scripts/hanguard/qwen3guard_clean_queue.py) · [共享卡调度](experiment_results/20261025_qwen3guard_clean_test_v2/ADMISSION.md) · [效率实测数据](experiment_results/20261025_paper_followups/analysis/efficiency.csv)
 
-早期 LoRA 方案的训练、导出、命令行推理和 HTTP 服务保存在 [`legacy-lora-20261214`](https://github.com/HDURAIN/HanGuard/tree/legacy-lora-20261214)。旧版接口无法直接加载本版分类头。版本说明及历史结果见[归档索引](archive/README.md)。
+**归档实验的资源要求**　[原生 SIREN](experiment_results/20261026_siren_native/protocol.json) 使用至少 28 GiB 空闲显存。[同基座 SIREN](experiment_results/20261105_siren_same_backbone/protocols/protocol.json) 按配置分档，特征提取为 20 或 28 GiB，分类头训练和评估为 8 或 12 GiB。这些数值来自原实验协议。可用材料及限制见[实验索引](docs/experiment_index.md)。
+
+**字词扰动评测**　[六类扰动测试](docs/experiment_results_latest.md#六类扰动测试)用于评估论文模型的鲁棒性。当前可查阅评测结果，[完整测试集和构建工具尚未公开](data/safety_perturbation_test_20261104/README.md#复现限制)。此项不参与主实验训练或模型选择。
+
+## 版本与引用
+
+[本标签首次发布的提交](https://github.com/HDURAIN/HanGuard/tree/5bc34b353e933475307ebc4c1fda5b2bc339411f)保留原始说明。本次更新仅调整文档和归档链接，训练代码、数据划分及实验结果未变。记录复现实验时可用 `git rev-parse HEAD` 获取完整提交号。
+
+[脚本说明](scripts/hanguard/README.md) · [测试说明](tests/README.md) · [公开结果目录](experiment_results/README.md) · [旧版 LoRA 归档](archive/README.md)
