@@ -13,5 +13,6 @@ CUDA_VISIBLE_DEVICES='' python -m pytest -q tests
 - `test_remediated_dataset_contract.py` 检查标签约束、划分文件和校验记录。
 - `test_paper_*`、`test_qwen3guard_*` 检查补充实验和原生模型对照。
 - `test_package_*`、`test_verify_results.py` 检查结果打包、文件哈希、遗漏和意外改动。
+- `test_publication.py` 核对当前导航链接和扰动集公开元数据。
 
 [校验已发布的实验结果](../README.md#校验公开结果)只需 Python 标准库，在 Windows 上也可运行。`experiment_results/` 内的源码快照仅作为证据保留，默认测试范围为本目录。

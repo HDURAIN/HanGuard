@@ -33,6 +33,6 @@ MLP 使用 Adam 优化器，学习率为 0.001，权重衰减为 0.0001。微批
 
 ## 测试与扰动评估
 
-在验证集上按准确率确定二分类阈值。六个分类头和阈值选定后，再提取测试特征并进行常规测试。字词扰动评测沿用同一组分类头和阈值。原始测试数据与逐条扰动记录的公开情况见[字词扰动评测说明](../data/safety_perturbation_test_20261104/PUBLICATION.md)。
+在验证集上按准确率确定二分类阈值。六个分类头和阈值选定后，再提取测试特征并进行常规测试。字词扰动评测沿用同一组分类头和阈值。原始测试数据与逐条扰动记录的公开情况见[字词扰动评测说明](../data/safety_perturbation_test_20261104/README.md)。
 
 方法实现参考 SIREN 作者发布的[特征提取代码](https://github.com/CSSLab/SIREN/blob/88d71cbb4dd63cc61b4b6eeefefac38b6149addd/utils/model_hooks.py)、[线性探针](https://github.com/CSSLab/SIREN/blob/88d71cbb4dd63cc61b4b6eeefefac38b6149addd/train/probe_trainer.py)和[分类器训练代码](https://github.com/CSSLab/SIREN/blob/88d71cbb4dd63cc61b4b6eeefefac38b6149addd/train/train_general_siren.py)。

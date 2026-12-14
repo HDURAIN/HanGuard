@@ -41,4 +41,4 @@ python scripts/hanguard/package_clean_ablation_results.py --verify --study "$OUT
 | 错误分析与推理效率 | [paper_error_efficiency.py](paper_error_efficiency.py) 的 `analyze --parent "$OUT"` | 完整的主实验及 Qwen3Guard 运行记录。效率测量还需两套模型的权重与空闲显卡。 |
 | 补充实验调度 | [paper_followup_study.py](paper_followup_study.py) 的 `init --parent "$OUT"` | 先分别完成池化、MacBERT 和错误分析的初始化，并完成 CPU 错误分析。 |
 
-路径参数仅指定输入位置。表中各目录需有与实验协议匹配的实际文件，公开结果目录不能直接替代本地运行目录。[字词扰动评测](../../data/safety_perturbation_test_20261104/PUBLICATION.md)只提供部分材料及数值结果。
+路径参数仅指定输入位置。表中各目录需有与实验协议匹配的实际文件，公开结果目录不能直接替代本地运行目录。[字词扰动评测](../../data/safety_perturbation_test_20261104/README.md)只提供部分材料及数值结果。

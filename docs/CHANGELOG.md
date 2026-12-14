@@ -3,7 +3,7 @@
 ## 2026 年 12 月 14 日 · 论文复现版
 
 - 统一训练入口，独立保留冻结基座所需的特征提取、分类头、评估及调度代码。原 LoRA 部署实现和早期实验记录见[历史版本](../archive/README.md)。
-- 补充[断点续训](../README.md#断点续训)、补充实验显存要求及[扰动评测公开范围](../data/safety_perturbation_test_20261104/PUBLICATION.md)。
+- 补充[断点续训](../README.md#断点续训)、补充实验显存要求及[扰动评测公开范围](../data/safety_perturbation_test_20261104/README.md)。
 - 新增七份公开结果包的[离线校验](../README.md#校验公开结果)。本地训练在 `outputs/` 下生成独立归档。数据划分、原论文指标和原始证据保持不变。
 
 ## 1.0
@@ -60,4 +60,4 @@ HanGuard 为业务大模型提供中文输入安全检测。在请求进入业�
 
 重点复核第 1、4、5 类之间易混淆的训练样本，补充不同语境下的对照样本，观察各类别召回率和宏平均 F1 的变化。
 
-[项目首页](../README.md) · [数据说明](data.md) · [实验索引](experiment_index.md) · [字词扰动评测的公开范围](../data/safety_perturbation_test_20261104/PUBLICATION.md) · [逐类指标](../experiment_results/20261105_latest/supplementary/five_class_metrics.csv)
+[项目首页](../README.md) · [数据说明](data.md) · [实验索引](experiment_index.md) · [字词扰动评测的公开范围](../data/safety_perturbation_test_20261104/README.md) · [逐类指标](../experiment_results/20261105_latest/supplementary/five_class_metrics.csv)

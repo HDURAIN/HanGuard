@@ -9,7 +9,7 @@
 | 其他分类器与计算开销 | [池化对照、MacBERT、错误分析和效率测量](20261025_paper_followups/) |
 | 原生安全模型对照 | [Qwen3Guard-Gen-4B](20261025_qwen3guard_clean_test_v2/) · [SIREN-Qwen3-4B](20261026_siren_native/) |
 | 同一基座上的方法对照 | [冻结 Qwen3.5-4B 的 SIREN 实验](20261105_siren_same_backbone/) |
-| 汇总与鲁棒性 | [常规测试与字词扰动评测汇总](20261105_latest/) · [扰动集发布范围](../data/safety_perturbation_test_20261104/PUBLICATION.md) |
+| 汇总与鲁棒性 | [常规测试与字词扰动评测汇总](20261105_latest/) · [扰动集发布范围](../data/safety_perturbation_test_20261104/README.md) |
 
 ## 如何验证
 

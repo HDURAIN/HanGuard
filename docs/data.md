@@ -44,6 +44,6 @@
 
 ## 公开范围
 
-主实验的三个集合可从同一数据包获得。原始数据说明还记录了格式对照、模板留出和部分逐条审核材料，这些文件未收入该数据包。[中文安全字词扰动测试集](../data/safety_perturbation_test_20261104/PUBLICATION.md)单独用于鲁棒性评估。原始清单和说明按[实验协议](../experiment_results/20261022_clean_ablation/artifacts/outputs/hanguard_clean_ablation_20261022/protocol.json)保留，便于核对数据版本。
+主实验的三个集合可从同一数据包获得。原始数据说明还记录了格式对照、模板留出和部分逐条审核材料，这些文件未收入该数据包。[中文安全字词扰动测试集](../data/safety_perturbation_test_20261104/README.md)单独用于鲁棒性评估。原始清单和说明按[实验协议](../experiment_results/20261022_clean_ablation/artifacts/outputs/hanguard_clean_ablation_20261022/protocol.json)保留，便于核对数据版本。
 
 [数据目录](../data/README.md) · [标注与复核](data_annotation_methodology.md) · [类别定义](primary_category_standard_review.md) · [翻译质量控制](translation_repair.md)

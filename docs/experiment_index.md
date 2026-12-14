@@ -23,7 +23,7 @@
 | 更换特征聚合方式或基座后，结果如何变化？ | [池化对照](../experiment_results/20261025_paper_followups/pooling/) · [MacBERT 五分类](../experiment_results/20261025_paper_followups/external/)。前者复用主实验特征，后者需要 Chinese-MacBERT-base 权重。 |
 | 各类别的错误分布和在线推理开销如何？ | [错误分析](../experiment_results/20261025_paper_followups/analysis/analysis_results.json) · [效率测量](../experiment_results/20261025_paper_followups/analysis/efficiency.csv)。测量包含基座前向计算，重新计时需要模型和分类头权重。 |
 | 在相同的基座和数据划分下，与 SIREN 的差异有多大？ | [实验设计](siren_same_backbone_20261105.md) · [结果](siren_same_backbone_results_20261105.md) · [数值归档](../experiment_results/20261105_siren_same_backbone/)。归档提供源码快照和预测记录，未包含完整权重及特征缓存。 |
-| 字词变化对分类结果有何影响？ | [评测范围](../data/safety_perturbation_test_20261104/PUBLICATION.md) · [各扰动条件的结果](../experiment_results/20261105_latest/perturbation/primary_mean_std.csv)。完整变体和逐条编辑记录尚未发布。 |
+| 字词变化对分类结果有何影响？ | [评测范围](../data/safety_perturbation_test_20261104/README.md) · [各扰动条件的结果](../experiment_results/20261105_latest/perturbation/primary_mean_std.csv)。完整变体和逐条编辑记录尚未发布。 |
 
 ## 如何阅读原始实验记录
 

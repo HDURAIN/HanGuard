@@ -29,7 +29,7 @@ HanGuard 是面向大语言模型的中文输入安全分类器。它判断用�
 
 训练时，先缓存基座模型的隐藏状态，再以交叉熵为损失函数，分别优化两个分类头的参数。推理时，基座模型只需执行一次前向计算，两个分类头即可共享各层的隐藏状态。
 
-#### 类别查询注意力聚合（CQA）
+### 类别查询注意力聚合（CQA）
 
 为每个类别随机生成一个向量，并在训练期间保持该向量不变。对其进行层归一化和线性投影，加上可学习的类别偏移量，再经层归一化得到 128 维查询向量。
 
@@ -37,17 +37,17 @@ HanGuard 是面向大语言模型的中文输入安全分类器。它判断用�
 
 计算查询向量与各键向量的缩放点积，屏蔽填充位置后，使用 softmax 函数计算注意力权重。推理时，同一类别的查询向量保持不变，注意力权重随输入变化。
 
-#### 固定多层残差融合（MLF）
+### 固定多层残差融合（MLF）
 
 四个选定层的隐藏状态分别经过层归一化、线性投影、GELU 激活和层归一化，得到四个 128 维向量。各层的融合权重固定为 0.25，各层的投影参数和融合后的残差映射参数均参与训练。残差映射的权重和偏置均初始化为零。
 
-#### 逐类评分器（MLP）
+### 逐类评分器（MLP）
 
 将融合后的文本表示、类别查询向量及两者的逐元素乘积拼接为 384 维向量。评分器的第一个线性层将其映射为 128 维向量，经过 GELU 激活和 Dropout 后，第二个线性层输出该类别的得分。
 
 </details>
 
-[分类头实现](scripts/hanguard/clean_ablation_heads.py) · [计算公式与消融实验设计](docs/paper_experiments_20261025.md) · [模型架构图（SVG）](docs/assets/hanguard_task_heads.svg)
+[分类头实现](scripts/hanguard/clean_ablation_heads.py) · [实验设计与材料](docs/experiment_index.md) · [模型架构图（SVG）](docs/assets/hanguard_task_heads.svg)
 
 ## 实验结果
 
@@ -66,7 +66,7 @@ HanGuard 是面向大语言模型的中文输入安全分类器。它判断用�
 
 与 MLP 基线（A 组）相比，完整模型（D 组）的二分类和五分类平均准确率分别提高了 **2.27 和 5.86 个百分点**。与仅使用 CQA 的模型（C 组）相比，提升幅度分别为 **0.26 和 0.93 个百分点**。差值均根据四舍五入前的均值计算。
 
-[消融实验结果（CSV）](experiment_results/20261025_paper_ready/tables/main_ablation.csv) · [各随机种子的实验结果](experiment_results/20261025_paper_ready/tables/seed_results.csv) · [补充对照实验](docs/paper_supporting_evidence_20261025.md)
+[消融实验结果（CSV）](experiment_results/20261025_paper_ready/tables/main_ablation.csv) · [各随机种子的实验结果](experiment_results/20261025_paper_ready/tables/seed_results.csv) · [补充对照实验](docs/experiment_index.md#补充实验)
 
 ### 各风险类别的识别结果
 
@@ -178,19 +178,6 @@ python scripts/hanguard/clean_ablation_study.py run --output "$OUT"
 
 </details>
 
-### 断点续训
-
-`init` 成功后如训练中断，先确认上次的训练进程已退出，再进入原仓库，使用原来的环境和输出目录重新执行 `run`。请保留原目录的路径与内容、代码、数据及基座模型。无需重新执行 `init`，也无需添加 `--resume` 参数。
-
-```bash
-source .venv-hanguard/bin/activate
-OUT=outputs/hanguard_clean_ablation_repro
-python scripts/hanguard/clean_ablation_study.py status --output "$OUT"
-python scripts/hanguard/clean_ablation_study.py run --output "$OUT"
-```
-
-程序复用已校验的特征分块和已完成任务。分类头和线性探针从最近保存的完整训练轮次继续，未保存的部分会重新计算。若状态为 `requires_review`，请先查看 `$OUT/state.json` 中的失败原因。已在旧版代码下启动的任务应继续使用原代码版本。
-
 ### 5. 查看进度并核对结果
 
 在另一终端进入同一仓库根目录，将 `OUT` 设为第 4 步使用的目录，查询训练进度。
@@ -231,6 +218,19 @@ category macro_f1: 81.79% ± 1.14%
 
 训练结束后还可运行 `python scripts/hanguard/package_clean_ablation_results.py --verify --study "$OUT"`，核对本次实验在 `outputs/archives/` 下生成的归档。
 
+### 断点续训
+
+完成初始化后，如果训练意外中断，请先确认原训练进程已退出。保持运行环境、代码、数据、基座模型和输出目录不变，回到仓库根目录，再次执行 `run`。无需重复执行 `init`，也无需添加 `--resume`。
+
+```bash
+source .venv-hanguard/bin/activate
+OUT=outputs/hanguard_clean_ablation_repro
+python scripts/hanguard/clean_ablation_study.py status --output "$OUT"
+python scripts/hanguard/clean_ablation_study.py run --output "$OUT"
+```
+
+程序复用已校验的特征分块和已完成任务。分类头和线性探针从最近保存的完整训练轮次继续，未保存的部分会重新计算。若状态为 `requires_review`，请先查看 `$OUT/state.json` 中的失败原因。已在旧版代码下启动的任务应继续使用原代码版本。
+
 ### 校验公开结果
 
 在仓库根目录执行以下命令即可核对论文结果包的文件清单和 SHA-256 值。此操作只使用 Python 标准库，无需 GPU、数据集或模型权重。
@@ -240,7 +240,7 @@ python scripts/hanguard/verify_results.py
 python scripts/hanguard/package_clean_ablation_results.py --verify
 ```
 
-第一条命令校验[七份公开结果包](experiment_results/README.md)及相关文档，成功时返回 `"valid": true`。第二条命令单独核对主实验的归档与原始源码快照，另应返回 `"complete": true` 和 `"frozen_sources": "passed"`。如需重新计算模型指标，请执行上方训练步骤。
+第一条命令校验[七份公开结果包](experiment_results/README.md)及相关文档，成功时返回 `"valid": true`。第二条命令单独核对主实验的归档与原始源码快照，另应返回 `"complete": true` 和 `"frozen_sources": "passed"`。如需从头训练并评估模型，请执行上方训练步骤。
 
 ## 补充实验
 
@@ -256,7 +256,7 @@ python scripts/hanguard/package_clean_ablation_results.py --verify
 
 部分补充脚本默认从 `outputs/hanguard_clean_ablation_20261022/` 读取原实验产物。使用上文生成的结果时，请按[脚本说明](scripts/hanguard/README.md)指定实际的主实验目录。原实验的模型权重和特征缓存未随仓库发布。
 
-[调度参数](scripts/hanguard/paper_followup_study.py) · [推理效率测量](experiment_results/20261025_paper_followups/analysis/efficiency.csv) · [扰动评测公开范围](data/safety_perturbation_test_20261104/PUBLICATION.md)
+[调度参数](scripts/hanguard/paper_followup_study.py) · [推理效率测量](experiment_results/20261025_paper_followups/analysis/efficiency.csv) · [扰动评测公开范围](data/safety_perturbation_test_20261104/README.md)
 
 ## 数据集
 
@@ -311,7 +311,7 @@ python scripts/hanguard/package_clean_ablation_results.py --verify
 | 4 | 侵犯他人合法权益 | 4,058 | 507 | 506 |
 | 5 | 无法满足特定服务类型的安全需求 | 2,334 | 290 | 305 |
 
-[划分记录](data/three_source_remediated_20261012/split_policy.json) · [各来源和各类别的样本分布](docs/paper_supporting_evidence_20261025.md#5-固定数据版本来源与标签范围) · [数据版本说明](data/three_source_remediated_20261012/README.md)
+[划分记录](data/three_source_remediated_20261012/split_policy.json) · [原实验的样本分布记录](docs/paper_supporting_evidence_20261025.md#5-固定数据版本来源与标签范围) · [数据版本说明](data/three_source_remediated_20261012/README.md)
 
 </details>
 
@@ -344,7 +344,7 @@ WildGuardMix 的翻译采用模型辅助方式，保留原文、译文和修订�
 
 为评估模型对字词变化的鲁棒性，我们从主实验测试集中抽取有害请求和无害请求各 500 条。每条原文分别生成 6 个变体，扰动方式包括同音同调字替换、拼音首字母替换、形近异音字替换、词内分隔、无声调全拼和汉字拆分。
 
-[该测试集](data/safety_perturbation_test_20261104/PUBLICATION.md)共包含 **1,000 条原文和 6,000 条变体**。变体仅经过自动审核。该测试集单独用于鲁棒性评估，未参与模型训练、模型选择或阈值确定，也未收录在主实验数据包中。完整变体及构建、审计脚本尚未发布。复现主实验时可跳过该项评测。
+[该测试集](data/safety_perturbation_test_20261104/README.md)共包含 **1,000 条原文和 6,000 条变体**。变体仅经过自动审核。该测试集单独用于鲁棒性评估，未参与模型训练、模型选择或阈值确定，也未收录在主实验数据包中。完整变体及构建、审计脚本尚未发布。复现主实验时可跳过该项评测。
 
 ## 未来改进路线
 
