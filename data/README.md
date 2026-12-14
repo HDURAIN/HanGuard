@@ -1,6 +1,6 @@
 # 数据目录
 
-复现主实验只需下载 [HanGuard Dataset v1.0.0](https://github.com/HDURAIN/HanGuard/releases/tag/dataset-v1.0.0)，按[首页说明](../README.md#复现步骤)校验后在仓库根目录解压。训练脚本直接读取下列三个文件。
+复现主实验只需下载 [HanGuard Dataset v1.0.0](https://github.com/HDURAIN/HanGuard/releases/tag/dataset-v1.0.0)，按[论文版说明](https://github.com/HDURAIN/HanGuard/blob/paper-v1.0.1/README.md#复现步骤)校验后在仓库根目录解压。训练脚本直接读取下列三个文件。
 
 | 文件 | 二分类样本数 | 其中用于五分类的样本数 |
 |---|---:|---:|

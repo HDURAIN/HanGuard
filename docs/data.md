@@ -1,6 +1,6 @@
 # 主实验数据
 
-从 [HanGuard Dataset v1.0.0](https://github.com/HDURAIN/HanGuard/releases/tag/dataset-v1.0.0) 下载压缩包后，在仓库根目录完成[校验与解压](../README.md#复现步骤)。`data/three_source_remediated_20261012/` 应包含 `train.parquet`、`validation.parquet`、`test.parquet` 以及对应的 [manifest.json](../data/three_source_remediated_20261012/manifest.json)、[release_qa.json](../data/three_source_remediated_20261012/release_qa.json) 和 [split_policy.json](../data/three_source_remediated_20261012/split_policy.json)。只克隆代码仓库无法获得三个 Parquet 文件。
+从 [HanGuard Dataset v1.0.0](https://github.com/HDURAIN/HanGuard/releases/tag/dataset-v1.0.0) 下载压缩包后，在仓库根目录完成[校验与解压](https://github.com/HDURAIN/HanGuard/blob/paper-v1.0.1/README.md#复现步骤)。`data/three_source_remediated_20261012/` 应包含 `train.parquet`、`validation.parquet`、`test.parquet` 以及对应的 [manifest.json](../data/three_source_remediated_20261012/manifest.json)、[release_qa.json](../data/three_source_remediated_20261012/release_qa.json) 和 [split_policy.json](../data/three_source_remediated_20261012/split_policy.json)。只克隆代码仓库无法获得三个 Parquet 文件。
 
 ## 来源与任务
 

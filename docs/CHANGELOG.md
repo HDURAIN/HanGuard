@@ -9,8 +9,8 @@
 ### paper-v1.0.0
 
 - 统一训练入口，独立保留冻结基座所需的特征提取、分类头、评估及调度代码。原 LoRA 部署实现和早期实验记录见[历史版本](../archive/README.md)。
-- 补充[断点续训](../README.md#断点续训)、补充实验显存要求及[扰动评测公开范围](../data/safety_perturbation_test_20261104/README.md)。
-- 新增七份公开结果包的[离线校验](../README.md#校验公开结果)。本地训练在 `outputs/` 下生成独立归档。数据划分、原论文指标和原始证据保持不变。
+- 补充[断点续训](https://github.com/HDURAIN/HanGuard/blob/paper-v1.0.1/README.md#断点续训)、补充实验显存要求及[扰动评测公开范围](../data/safety_perturbation_test_20261104/README.md)。
+- 新增七份公开结果包的[离线校验](https://github.com/HDURAIN/HanGuard/blob/paper-v1.0.1/README.md#校验公开结果)。本地训练在 `outputs/` 下生成独立归档。数据划分、原论文指标和原始证据保持不变。
 
 ## 1.0
 

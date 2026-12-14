@@ -15,6 +15,6 @@
 
 在仓库根目录运行 `python scripts/hanguard/verify_results.py` 核对各目录的文件及文档哈希。另可用 `python scripts/hanguard/package_clean_ablation_results.py --verify` 核对主实验源码快照和原始登记信息。校验只确认文件与清单的一致性。
 
-归档中的源码快照保留了当时的文件名、依赖和运行记录，供核对原实验使用。部分记录引用了实验服务器的 `outputs/`、模型或缓存路径。运行新版请使用[首页复现步骤](../README.md#复现步骤)和[当前脚本](../scripts/hanguard/README.md)。本地重跑结果写入 `outputs/`。
+归档中的源码快照保留了当时的文件名、依赖和运行记录，供核对原实验使用。部分记录引用了实验服务器的 `outputs/`、模型或缓存路径。运行新版请使用[论文版复现步骤](https://github.com/HDURAIN/HanGuard/blob/paper-v1.0.1/README.md#复现步骤)和[当前脚本](../scripts/hanguard/README.md)。本地重跑结果写入 `outputs/`。
 
 早期实验、已被替代的对照和失败记录见[历史版本](../archive/README.md)。

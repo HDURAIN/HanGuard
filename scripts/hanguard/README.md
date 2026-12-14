@@ -2,7 +2,7 @@
 
 ## 主实验
 
-在仓库根目录按[复现步骤](../../README.md#复现步骤)准备环境、Qwen3.5-4B 和主实验数据。两项任务共用同一个训练入口。`init` 只运行一次，训练中断后在同一输出目录执行 `run` 即可。
+在仓库根目录按[复现步骤](https://github.com/HDURAIN/HanGuard/blob/paper-v1.0.1/README.md#复现步骤)准备环境、Qwen3.5-4B 和主实验数据。两项任务共用同一个训练入口。`init` 只运行一次，训练中断后在同一输出目录执行 `run` 即可。
 
 | 入口或模块 | 用途 |
 |---|---|
@@ -31,7 +31,7 @@ python scripts/hanguard/package_clean_ablation_results.py --verify --study "$OUT
 
 ## 补充实验
 
-以下实验独立于主实验。请先阅读[实验索引](../../docs/experiment_index.md)和[单卡显存要求](../../README.md#补充实验)。脚本中的默认主实验目录为 `outputs/hanguard_clean_ablation_20261022/`。若已按首页示例训练，请将下表中的 `"$OUT"` 指向本地完成的主实验，保留缓存、检查点、预测和协议。
+以下实验独立于主实验。请先阅读[实验索引](../../docs/experiment_index.md)和[单卡显存要求](https://github.com/HDURAIN/HanGuard/blob/paper-v1.0.1/README.md#补充实验)。脚本中的默认主实验目录为 `outputs/hanguard_clean_ablation_20261022/`。若已按论文版示例训练，请将下表中的 `"$OUT"` 指向本地完成的主实验，保留缓存、检查点、预测和协议。
 
 | 实验 | 脚本和路径参数 | 需要另行准备的材料 |
 |---|---|---|
