@@ -23,9 +23,9 @@ def result(task, seed, accuracy=.8):
 class CleanPackageTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
         self.study = self.root / DEFAULT_STUDY
-        self.archive = self.root / DEFAULT_ARCHIVE
+        self.archive = self.root / 'outputs/archives' / self.study.name
 
     def tearDown(self):
         self.temp.cleanup()
@@ -133,7 +133,7 @@ class CleanPackageTests(unittest.TestCase):
         manifest_path = self.archive / 'manifest.json'
         manifest = read_json(manifest_path)
         for entry in manifest['files']:
-            if entry['path'] == str(archived.relative_to(self.archive)):
+            if entry['path'] == archived.relative_to(self.archive).as_posix():
                 entry['sha256'] = sha256(archived)
         write_json(manifest_path, manifest)
         with self.assertRaisesRegex(ValueError, 'Archived registered source differs'):
@@ -182,6 +182,14 @@ class CleanPackageTests(unittest.TestCase):
             verify(self.archive)
         with self.assertRaises(ValueError):
             refresh(self.root, self.root / 'outputs/hanguard_four_arm_experiments_20261019')
+
+    def test_refresh_cannot_replace_published_results(self):
+        published = self.root / DEFAULT_ARCHIVE
+        with self.assertRaisesRegex(ValueError, 'read-only'):
+            refresh(self.root, archive=published)
+        refresh(self.root)
+        self.assertFalse(published.exists())
+        self.assertTrue(verify(self.archive)['valid'])
 
     def test_refresh_removes_only_unchanged_previously_owned_files(self):
         path = self.study / 'probe_selection.json'

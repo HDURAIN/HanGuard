@@ -16,7 +16,7 @@ import shutil
 import statistics
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_OUTPUT = ROOT / 'experiment_results/20261025_paper_ready'
+DEFAULT_OUTPUT = ROOT / 'outputs/archives/20261025_paper_ready'
 PARENT = ROOT / 'outputs/hanguard_clean_ablation_20261022'
 FOLLOWUP = ROOT / 'outputs/hanguard_paper_followups_20261025'
 NATIVE = ROOT / 'outputs/qwen3guard_clean_test_20261025_v2'
@@ -56,7 +56,7 @@ def source_paths():
         FOLLOWUP / 'pooling/results.json', FOLLOWUP / 'external/results.json',
         ROOT / 'data/hanguard_two_source_remediated_20261012/descriptions.json',
         ROOT / 'scripts/hanguard/clean_ablation_heads.py',
-        ROOT / 'scripts/hanguard/multilabel_heads.py', Path(__file__).resolve()]
+        Path(__file__).resolve()]
     for task in ('binary', 'category'):
         paths += [PARENT / 'heads' / task / f's{s}' / 'selection.json' for s in SEEDS]
     paths += [FOLLOWUP / 'analysis' / name for name in (
@@ -236,7 +236,11 @@ def build_tables(e):
 
 
 def package(output=DEFAULT_OUTPUT):
-    output=Path(output).resolve();e=load_evidence();tables=build_tables(e)
+    output = Path(output).resolve()
+    if output.is_relative_to(ROOT / 'experiment_results'):
+        raise ValueError('Published results are read-only; choose a local --output directory')
+    e = load_evidence()
+    tables = build_tables(e)
     (output/'tables').mkdir(parents=True,exist_ok=True)
     for name,body in tables.items():(output/'tables'/name).write_text(body)
     copies={name:FOLLOWUP/'analysis'/name for name in ('paired_changes_by_seed.csv','paired_summary.csv','strata_summary.csv',

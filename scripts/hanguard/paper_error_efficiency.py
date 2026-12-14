@@ -192,8 +192,8 @@ def initialize(output=DEFAULT_OUTPUT, parent=DEFAULT_PARENT):
     inputs = {str(path): dict(sha256=sha(path), stat=_stat(path))
               for path in [*_parent_paths(parent), GUARD / 'protocol.json']}
     files = [Path(__file__).resolve(), ROOT / 'scripts/hanguard/clean_ablation_heads.py',
-             ROOT / 'scripts/hanguard/multilabel_heads.py', ROOT / 'scripts/hanguard/clean_ablation_runtime.py',
-             ROOT / 'scripts/hanguard/frozen_base_readout_study.py', ROOT / 'hanguard_model.py',
+             ROOT / 'scripts/hanguard/clean_ablation_runtime.py',
+             ROOT / 'scripts/hanguard/clean_ablation_backbone.py',
              ROOT / 'scripts/hanguard/qwen3guard_clean_queue.py']
     model = Path(protocol['model_path'])
     model_inputs = {name: value for name, value in protocol['inputs'].items()
@@ -669,7 +669,7 @@ def benchmark(output=DEFAULT_OUTPUT, parent=None, gpu=0):
         return 75
     import torch
     from scripts.hanguard import clean_ablation_runtime as runtime
-    from scripts.hanguard.frozen_base_readout_study import load_frozen_backbone
+    from scripts.hanguard.clean_ablation_backbone import load_frozen_backbone
     torch.set_num_threads(BENCHMARK['cpu_threads'])
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False

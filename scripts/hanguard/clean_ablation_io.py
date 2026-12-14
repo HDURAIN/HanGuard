@@ -8,6 +8,23 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def local_archive(root, study):
+    """Keep each rerun's evidence outside its working tree and the paper archive."""
+    root = Path(root).resolve()
+    study = Path(study).resolve()
+    if not study.is_relative_to(root) or not study.name.startswith("hanguard_clean_ablation_"):
+        raise ValueError("Use a repository-local hanguard_clean_ablation_* output directory")
+    published = root / "experiment_results"
+    archives = root / "outputs/archives"
+    if study.is_relative_to(published) or study.is_relative_to(archives):
+        raise ValueError("The study directory cannot be in a result archive")
+    archive = archives / study.name
+    # A symlink to an earlier run could otherwise replace its source snapshot.
+    if archive.resolve() != archive or archive.is_relative_to(study):
+        raise ValueError("The local result archive must be a separate, non-symlinked directory")
+    return archive
+
+
 class HistoricalArtifactReadGuard:
     """A process-local audit hook; project implementation code remains readable.
 

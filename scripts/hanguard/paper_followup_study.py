@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 from argparse import Namespace
-import fcntl
 import importlib
 import json
 import os
@@ -25,7 +24,7 @@ from scripts.hanguard import qwen3guard_clean_queue as common
 DEFAULT_OUTPUT = ROOT / "outputs/hanguard_paper_followups_20261025"
 DEFAULT_PARENT = ROOT / "outputs/hanguard_clean_ablation_20261022"
 DEFAULT_MODEL = ROOT / "models/chinese-macbert-base"
-ARCHIVE = ROOT / "experiment_results/20261025_paper_followups"
+ARCHIVE = ROOT / "outputs/archives/20261025_paper_followups"
 SCHEMA = "hanguard_three_paper_followups_v1"
 MODULES = dict(pooling="paper_pooling_controls", external="paper_external_classifier",
                analysis="paper_error_efficiency")
@@ -275,6 +274,7 @@ def refresh_archive(output):
 
 
 def run(args):
+    import fcntl
     output = args.output.resolve()
     protocol = verify(output)
     logs = output / "logs"

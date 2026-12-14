@@ -1,8 +1,4 @@
-"""Fresh nine-configuration frozen backbone readouts.
-
-Only source definitions are reused from earlier work; no experiment data,
-cache, learned state or selected layer is loaded by this module.
-"""
+"""Nine readouts for frozen HanGuard features, including CQA and MLF."""
 from __future__ import annotations
 
 import math
@@ -11,7 +7,6 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from scripts.hanguard.multilabel_heads import MultiLabelHead
 
 
 MAIN_ARMS = ('baseline', 'fusion_only', 'category_only', 'fusion_category')
@@ -24,6 +19,32 @@ def parameter_count(module: nn.Module, trainable_only: bool = True) -> int:
     """Count actual parameters, excluding the fixed layer/query buffers."""
     return sum(p.numel() for p in module.parameters()
                if p.requires_grad or not trainable_only)
+
+
+class CategoryQueries(nn.Module):
+    """Class-specific queries, shared projections and a shared logit scorer.
+
+    Keep submodule names and initialization order fixed for checkpoint and
+    seed compatibility. The query seeds are buffers, not learned weights.
+    """
+
+    def __init__(self, hidden_size, width, num_classes, dropout, query_seed):
+        super().__init__()
+        self.hidden_size = hidden_size
+        generator = torch.Generator(device='cpu').manual_seed(query_seed)
+        vectors = torch.randn(num_classes, hidden_size, generator=generator)
+        self.register_buffer('query_vectors', vectors)
+        self.query_project = nn.Linear(hidden_size, width)
+        self.query_residual = nn.Parameter(torch.zeros(num_classes, width))
+        self.query_norm = nn.LayerNorm(width)
+        self.value_project = nn.Sequential(nn.Linear(hidden_size, width), nn.GELU(), nn.LayerNorm(width))
+        self.shared_scorer = nn.Sequential(
+            nn.Linear(3 * width, width), nn.GELU(), nn.Dropout(dropout), nn.Linear(width, 1))
+
+    def category_queries(self):
+        with torch.autocast(device_type=self.query_vectors.device.type, enabled=False):
+            normalized = F.layer_norm(self.query_vectors.float(), (self.hidden_size,))
+            return self.query_norm(self.query_project(normalized) + self.query_residual)
 
 
 class FixedLayerFusion(nn.Module):
@@ -71,7 +92,7 @@ class CleanAblationHead(nn.Module):
                  dropout: float = .1, seed: int = 42, selected_layer: int = 32):
         super().__init__()
         if arm not in ARMS:
-            raise ValueError(f'Unknown four-arm head: {arm}')
+            raise ValueError(f'Unknown ablation head: {arm}')
         if hidden_size < 1 or width < 1 or num_classes not in (2, 5):
             raise ValueError('Positive hidden_size/width and num_classes=2 or 5 required')
         if not 0 <= dropout < 1:
@@ -91,9 +112,8 @@ class CleanAblationHead(nn.Module):
         with torch.random.fork_rng(devices=[]):
             torch.random.default_generator.manual_seed(self.seed)
             if self.has_category:
-                self.query_head = MultiLabelHead(
-                    hidden_size, width=width, num_labels=num_classes,
-                    mode='learned_queries', dropout=dropout, query_seed=self.seed)
+                self.query_head = CategoryQueries(
+                    hidden_size, width, num_classes, dropout, query_seed=self.seed)
             else:
                 self.project = nn.Linear(hidden_size, width)
                 self.dropout = nn.Dropout(dropout)
@@ -116,7 +136,7 @@ class CleanAblationHead(nn.Module):
             global_readout=f'L{self.selected_layer}_last_valid_token',
             shared_token_attention=self.shared_attention, repeat_last_capacity_control=self.repeat_last,
             category_readout='L32_all_valid_token_learned_queries' if self.has_category else None,
-            query_implementation='MultiLabelHead.learned_queries' if self.has_category else None,
+            query_implementation='CategoryQueries.category_queries' if self.has_category else None,
             fusion_layers=([32] * 4 if self.repeat_last else list(LAYERS)) if self.has_fusion else [],
             fusion_weights=[.25] * 4 if self.has_fusion else [],
             learnable_layer_weights=False, best_layer_anchor=False,
@@ -157,7 +177,6 @@ class CleanAblationHead(nn.Module):
                     pooled = pooled + self.branch(branch_layers)
                 return self.classifier(self.dropout(pooled))
 
-            # Identical operations and weights to MultiLabelHead.learned_queries.
             # Clear padding before any normalization: zero attention times NaN
             # would otherwise contaminate an otherwise valid pooled value.
             valid = mask.bool()

@@ -2,7 +2,6 @@
 import unittest
 import torch
 from scripts.hanguard.clean_ablation_heads import ARMS, MAIN_ARMS, CleanAblationHead
-from scripts.hanguard.four_arm_query_heads import FourArmHead
 
 
 class CleanHeadsTests(unittest.TestCase):
@@ -25,15 +24,42 @@ class CleanHeadsTests(unittest.TestCase):
         return CleanAblationHead(6, width=4, num_classes=classes, arm=arm,
                                  dropout=0., seed=42, selected_layer=selected_layer)
 
-    def test_original_four_keep_source_architecture_and_outputs(self):
+    def test_original_four_keep_checkpoint_layout_and_parameter_counts(self):
+        # Fixture is a six-dimensional backbone, width 4, two classes.
+        counts = dict(baseline=38, fusion_only=202, category_only=137, fusion_category=301)
+        query_names = {'query_vectors', 'query_residual'}
+        for key in ('query_project', 'query_norm', 'value_project.0', 'value_project.2',
+                    'shared_scorer.0', 'shared_scorer.3'):
+            query_names.update({f'{key}.weight', f'{key}.bias'})
+        fusion_names = {'branch.weights', 'branch.fusion_output.weight', 'branch.fusion_output.bias'}
+        fusion_names.update(f'branch.layer_values.{index}.{layer}.{parameter}'
+                            for index in range(4) for layer in (0, 2) for parameter in ('weight', 'bias'))
         for arm in MAIN_ARMS:
             with self.subTest(arm=arm):
-                new = self.build(arm)
-                reference = FourArmHead(6, width=4, arm=arm, dropout=0., seed=42)
-                self.assertEqual(new.parameter_count(), reference.parameter_count())
-                self.assertEqual(set(new.state_dict()), set(reference.state_dict()))
-                torch.testing.assert_close(new(self.last, self.tokens, self.mask),
-                                           reference(self.last[:, [7, 15, 23, 31]], self.tokens, self.mask), rtol=0., atol=0.)
+                head = self.build(arm)
+                expected = ({'query_head.' + name for name in query_names} if 'category' in arm
+                            else {'project.weight', 'project.bias', 'classifier.weight', 'classifier.bias'})
+                if 'fusion' in arm:
+                    expected.update(fusion_names)
+                self.assertEqual(head.parameter_count(), counts[arm])
+                self.assertEqual(set(head.state_dict()), expected)
+
+    def test_original_four_match_reference_logits(self):
+        # Reference logits from the dataset-v1.0.0 implementation, PyTorch 2.6
+        # on CPU. An identity projection exercises the otherwise zero residual.
+        expected = {
+            'baseline': [[.19394700, .28016627], [.07114734, .41719502], [.10507135, .31928223]],
+            'fusion_only': [[.62403876, -.06688493], [.14908586, .24291310], [.87835836, -.06779337]],
+            'category_only': [[-.07061036, -.04615690], [.02481505, .19059384], [.09017041, .16919899]],
+            'fusion_category': [[-.05592871, .07611834], [.09610878, .19393948], [.06445165, .11910190]],
+        }
+        for arm, logits in expected.items():
+            with self.subTest(arm=arm):
+                head = self.build(arm)
+                if head.has_fusion:
+                    torch.nn.init.eye_(head.branch.fusion_output.weight)
+                actual = head(self.last, self.tokens, self.mask)
+                torch.testing.assert_close(actual, torch.tensor(logits), atol=2e-6, rtol=1e-5)
 
     def test_all_nine_shapes_and_actual_parameter_counts(self):
         for classes in (2, 5):

@@ -1,5 +1,11 @@
 # HanGuard 更新日志
 
+## 2026 年 12 月 14 日 · 论文复现版
+
+- 统一训练入口，独立保留冻结基座所需的特征提取、分类头、评估及调度代码。原 LoRA 部署实现和早期实验记录见[历史版本](../archive/README.md)。
+- 补充[断点续训](../README.md#断点续训)、补充实验显存要求及[扰动评测公开范围](../data/safety_perturbation_test_20261104/PUBLICATION.md)。
+- 新增七份公开结果包的[离线校验](../README.md#校验公开结果)。本地训练在 `outputs/` 下生成独立归档。数据划分、原论文指标和原始证据保持不变。
+
 ## 1.0
 
 2026 年 12 月 10 日 · 周晗雨记录
@@ -42,14 +48,16 @@ HanGuard 为业务大模型提供中文输入安全检测。在请求进入业�
 
 **当前进展**　目前有害／无害二分类准确率为 **96.12%**，主要风险五分类准确率为 **83.13%**，均为三次实验在各自测试集上的平均值。五分类比同基座的基础 MLP 高 **5.86 个百分点**。第 5 类“无法满足特定服务类型的安全需求”表现最弱，召回率为 **61.75%**，F1 为 **68.38%**。
 
-**后续目标**　补充弱类和易混淆类别的标注样本，优化分类训练。**目标五分类总体准确率达到 90% 以上**
+**后续目标**　补充弱类和易混淆类别的标注样本，优化分类训练。目标是将五分类总体准确率提高到 90% 以上。
 
 #### 3. 天津电力场景适配
 
-**当前进展**　仓库已有电网场景演示用例，面向天津公司实际业务的专项适配和验证待开展。
+**当前进展**　电网场景演示用例保留在[历史版本](https://github.com/HDURAIN/HanGuard/tree/legacy-lora-20261214)，面向天津公司实际业务的专项适配和验证待开展。
 
 **后续目标**　根据天津公司提供的业务流程、典型请求和权限边界，建设**电力场景越狱评测样本库**，覆盖越狱风险样本和正常业务对照样本。同步适配**电力场景越狱检测模型**，在独立的业务评测集上验证越狱请求检出率和正常业务误拦截率。
 
-仓库资料 [项目 README](../README.md) · [论文实验稿](paper_experiments_20261025.md) · [主实验数据发布记录](../data/three_source_remediated_20261012/manifest.json) · [中文语料来源记录](https://github.com/HDURAIN/HanGuard/blob/35133c2d37f6445a826d907e52593d25d47dffd6/README.md#数据来源与处理方法) · [专项评测数据](../data/safety_perturbation_test_20261104/README.md) · [实验结果](experiment_results_latest.md) · [逐类指标](../experiment_results/20261105_latest/supplementary/five_class_metrics.csv) · [电网演示说明](../examples/README.md)
+#### 4. 难例挖掘
 
-#### 4. 探索hardsample
+重点复核第 1、4、5 类之间易混淆的训练样本，补充不同语境下的对照样本，观察各类别召回率和宏平均 F1 的变化。
+
+[项目首页](../README.md) · [数据说明](data.md) · [实验索引](experiment_index.md) · [字词扰动评测的公开范围](../data/safety_perturbation_test_20261104/PUBLICATION.md) · [逐类指标](../experiment_results/20261105_latest/supplementary/five_class_metrics.csv)

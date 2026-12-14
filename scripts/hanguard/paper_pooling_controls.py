@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager
-import fcntl
 import hashlib
 import json
 import math
@@ -72,6 +71,7 @@ def stat_identity(path):
 
 @contextmanager
 def locked(path, nonblocking=False):
+    import fcntl
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('a+') as stream:

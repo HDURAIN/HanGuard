@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from contextlib import contextmanager
-import fcntl
 import hashlib
 import importlib.metadata
 import json
@@ -28,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUTPUT = ROOT / 'outputs/qwen3guard_clean_test_20261025_v2'
 DEFAULT_STUDY = ROOT / 'outputs/hanguard_clean_ablation_20261022'
 DEFAULT_MODEL = ROOT / 'models/Qwen3Guard-Gen-4B'
-DEFAULT_ARCHIVE = ROOT / 'experiment_results/20261025_qwen3guard_clean_test_v2'
+DEFAULT_ARCHIVE = ROOT / 'outputs/archives/20261025_qwen3guard_clean_test_v2'
 SCHEMA = 'hanguard_qwen3guard_clean_test_v1'
 SETTINGS = dict(batch_size=32, max_batch_tokens=8192, chunk_rows=256,
                 max_new_tokens=128, do_sample=False, padding_side='left',
@@ -394,6 +393,7 @@ def _receipt(output, chunk, protocol_sha, check_hash=False):
 
 @contextmanager
 def _claim_lock(output):
+    import fcntl
     with (output / 'claims/.lock').open('a') as stream:
         fcntl.flock(stream, fcntl.LOCK_EX)
         try:

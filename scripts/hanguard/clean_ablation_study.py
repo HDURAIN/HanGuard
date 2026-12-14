@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import argparse
 import ast
-import fcntl
 import importlib.util
 import math
 import os
@@ -22,15 +21,16 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from scripts.hanguard.fragment_clean_lora_study import (
-    empty_cards, identity, inventory, read, same_process, sha, write,
+from scripts.hanguard.clean_ablation_io import HistoricalArtifactReadGuard, local_archive
+from scripts.hanguard.clean_ablation_queue import (
+    empty_cards, process_identity as identity, gpu_inventory as inventory,
+    read, same_process, sha, write,
 )
 
 SCHEMA = "hanguard_clean_complete_ablation_v1"
 DEFAULT_OUTPUT = ROOT / "outputs/hanguard_clean_ablation_20261022"
 DEFAULT_DATA = ROOT / "data/three_source_remediated_20261012"
 DEFAULT_MODEL = ROOT / "models/Qwen3.5-4B"
-DEFAULT_ARCHIVE = ROOT / "experiment_results/20261022_clean_ablation"
 TASKS = ("binary", "category")
 SEEDS = (42, 43, 44)
 ARMS = ("baseline", "fusion_only", "category_only", "fusion_category",
@@ -56,10 +56,13 @@ def source_closure():
     """Snapshot reusable implementation code without importing old studies."""
     seeds = [ROOT / "scripts/hanguard" / name for name in (
         "clean_ablation_study.py", "clean_ablation_features.py",
+        "clean_ablation_backbone.py", "clean_ablation_metrics.py", "clean_ablation_queue.py",
+        "remediated_dataset_contract.py",
         "clean_ablation_runtime.py", "clean_ablation_io.py", "clean_ablation_heads.py",
         "clean_ablation_training.py", "package_clean_ablation_results.py")]
     seeds += [ROOT / "tests" / name for name in (
         "test_clean_ablation_study.py", "test_clean_ablation_features.py",
+        "test_clean_ablation_shared.py",
         "test_clean_ablation_runtime.py", "test_clean_ablation_io.py", "test_clean_ablation_heads.py",
         "test_clean_ablation_training.py", "test_package_clean_ablation_results.py")]
     pending, seen = list(seeds), set()
@@ -70,7 +73,7 @@ def source_closure():
         seen.add(p)
         if p.suffix != ".py":
             continue
-        for node in ast.walk(ast.parse(p.read_text())):
+        for node in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
             modules = []
             if isinstance(node, ast.Import):
                 modules = [a.name for a in node.names]
@@ -105,13 +108,14 @@ def initialize(output=DEFAULT_OUTPUT, data=DEFAULT_DATA, model=DEFAULT_MODEL):
     import pandas as pd
     import pyarrow.parquet as pq
     from scripts.hanguard import remediated_dataset_contract as contract
-    from scripts.hanguard.frozen_base_readout_study import runtime_identity
+    from scripts.hanguard.clean_ablation_backbone import runtime_identity
 
     output, data, model = (Path(p).resolve() for p in (output, data, model))
     if output.exists() and any(output.iterdir()):
         raise FileExistsError("Use a new empty study directory")
     if data.is_relative_to(ROOT / "outputs") or data.is_relative_to(ROOT / "experiment_results"):
         raise ValueError("Input must be raw labeled data, not a historical experiment")
+    local_archive(ROOT, output)  # Reject an unsafe location before creating any files.
     if (model / "adapter_config.json").exists():
         raise ValueError("A pristine foundation model is required")
     contract.release_contract(data)
@@ -208,7 +212,7 @@ def initialize(output=DEFAULT_OUTPUT, data=DEFAULT_DATA, model=DEFAULT_MODEL):
     write(output / "protocol.json", value)
     write(output / "protocol_registration.json", dict(protocol_sha256=sha(output / "protocol.json")))
     for name in codes:
-        target = output / "source_snapshot" / str(Path(name).relative_to(ROOT)).replace("/", "__")
+        target = output / "source_snapshot" / Path(name).relative_to(ROOT).as_posix().replace("/", "__")
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(name, target)
         if sha(target) != codes[name]:
@@ -219,7 +223,7 @@ def initialize(output=DEFAULT_OUTPUT, data=DEFAULT_DATA, model=DEFAULT_MODEL):
 
 
 def verify(study, full_hash=False):
-    from scripts.hanguard.frozen_base_readout_study import runtime_identity
+    from scripts.hanguard.clean_ablation_backbone import runtime_identity
     study = Path(study).resolve()
     if (study / "STOP").exists() or (study.parent / "STOP").exists():
         raise RuntimeError("Study STOP requested")
@@ -318,7 +322,10 @@ def verify_selection_lock(study):
             if not path.is_relative_to(study):
                 raise ValueError("Selected artifact escaped this clean experiment or changed")
             info = path.stat()
-            records.append((name, str(path), info.st_dev, info.st_ino, info.st_size,
+            # Windows ctime records creation, so a same-size replacement with
+            # restored mtime needs a digest even after the file is stable.
+            digest = sha(path) if os.name == "nt" else None
+            records.append((name, str(path), info.st_dev, info.st_ino, info.st_size, digest,
                             info.st_mtime_ns, info.st_ctime_ns))
         return tuple(records)
     before = signature()
@@ -662,10 +669,12 @@ def verify_retired(study):
 
 
 def run(study):
+    import fcntl
     from scripts.hanguard import clean_ablation_features as features
     from scripts.hanguard import clean_ablation_training as training
     from scripts.hanguard import package_clean_ablation_results as package
     study = Path(study).resolve()
+    archive = local_archive(ROOT, study)
     verify(study, full_hash=True)
     with (study / "coordinator.lock").open("a+") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -695,8 +704,8 @@ def run(study):
             if result.get("complete") is not True:
                 raise RuntimeError("Fresh complete-ablation results are incomplete")
             scheduler.state("completed", automatic_run=False)
-            package.refresh(ROOT, study=study, archive=DEFAULT_ARCHIVE)
-            package.verify(DEFAULT_ARCHIVE)
+            package.refresh(ROOT, study=study, archive=archive)
+            package.verify(archive)
             return result
         except BaseException as error:
             scheduler.stop_owned()
@@ -704,7 +713,7 @@ def run(study):
                             error_type=type(error).__name__, reason=str(error))
             write(study / "failures" / f"{time.time_ns()}.json", read(study / "state.json"))
             try:
-                package.refresh(ROOT, study=study, archive=DEFAULT_ARCHIVE)
+                package.refresh(ROOT, study=study, archive=archive)
             except Exception:
                 pass
             raise
@@ -728,10 +737,9 @@ def parser():
 
 def main(argv=None):
     args = parser().parse_args(argv)
-    from scripts.hanguard.clean_ablation_io import HistoricalArtifactReadGuard
     # The live CLI coordinator and all its workers reject old result/cache
     # reads in addition to validating registered new-study artifact identities.
-    _guard = HistoricalArtifactReadGuard(args.output, DEFAULT_ARCHIVE)
+    _guard = HistoricalArtifactReadGuard(args.output, local_archive(ROOT, args.output))
     if args.action == "init":
         p = initialize(args.output, args.data, args.model)
         print(dict(registered=True, study=p["study"], formal_heads=p["formal_heads"], linear_probe_heads=p["linear_probe_heads"]))

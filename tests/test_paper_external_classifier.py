@@ -316,10 +316,14 @@ class AdmissionTests(unittest.TestCase):
 
 class InitializationTests(unittest.TestCase):
     def test_real_local_transformers_tokenizer_prepares_synthetic_full_documents(self):
-        from transformers import AutoTokenizer
-        tokenizer = AutoTokenizer.from_pretrained(external.DEFAULT_MODEL, local_files_only=True)
+        from transformers import AutoTokenizer, BertTokenizer
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
+            # Exercise the real WordPiece implementation without external model files.
+            model = root / 'tokenizer'
+            vocab = ['[PAD]', '[UNK]', '[CLS]', '[SEP]', '[MASK]', *'合成文本短']
+            BertTokenizer(vocab={word: i for i, word in enumerate(vocab)}).save_pretrained(model)
+            tokenizer = AutoTokenizer.from_pretrained(model, local_files_only=True)
             parent, output = root / 'synthetic_parent', root / 'prepared'
             frame = pd.DataFrame(dict(base_id=['a', 'b', 'c'], group_id=['ga', 'gb', 'gc'],
                 source=['chinese_curated'] * 3, prompt=['合成文本' * 400, '合成短文本', '\u200b'],

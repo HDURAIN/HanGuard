@@ -9,7 +9,6 @@ from __future__ import annotations
 import argparse
 from contextlib import contextmanager, nullcontext
 import copy
-import fcntl
 import hashlib
 import importlib.metadata
 import json
@@ -25,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PARENT = ROOT / 'outputs/hanguard_clean_ablation_20261022'
 DEFAULT_OUTPUT = ROOT / 'outputs/hanguard_paper_followups_20261025/external'
 DEFAULT_MODEL = ROOT / 'models/chinese-macbert-base'
-DEFAULT_ARCHIVE = ROOT / 'experiment_results/20261025_paper_followups/external'
+DEFAULT_ARCHIVE = ROOT / 'outputs/archives/20261025_paper_followups/external'
 SCHEMA = 'hanguard_external_macbert_document_classifier_v1'
 SEEDS = (42, 43, 44)
 NATIVE_SOURCES = ('chinese_curated', 'jailbench')
@@ -78,6 +77,7 @@ def _runtime():
 
 @contextmanager
 def exclusive(path):
+    import fcntl
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('a+') as stream:

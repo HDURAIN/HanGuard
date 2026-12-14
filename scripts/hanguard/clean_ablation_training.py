@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import argparse
 import copy
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -22,7 +21,8 @@ import torch
 from torch.nn import functional as F
 
 from scripts.hanguard.clean_ablation_heads import ARMS, MAIN_ARMS, LAYERS, CleanAblationHead
-from scripts.hanguard.frozen_lora_layer_diagnostics import (
+from scripts.hanguard.clean_ablation_queue import read as read_json, sha, write as dump
+from scripts.hanguard.clean_ablation_metrics import (
     accuracy_threshold, binary_metrics, group_cluster_bootstrap,
 )
 
@@ -38,26 +38,6 @@ CONTRASTS = (("fusion_only", "baseline"), ("category_only", "baseline"),
              ("fusion_category", "fusion_category_shared"),
              ("fusion_only", "probe_selected_single"),
              ("fusion_category", "probe_selected_single"))
-
-
-def sha(path):
-    digest = hashlib.sha256()
-    with Path(path).open("rb") as stream:
-        for block in iter(lambda: stream.read(8 * 1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
-
-
-def read_json(path):
-    return json.loads(Path(path).read_text())
-
-
-def dump(path, value):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + f".tmp.{os.getpid()}")
-    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
-    os.replace(temporary, path)
 
 
 def atomic_save(path, value):
@@ -140,9 +120,10 @@ def task_folder(study, task, seed):
 def _sources():
     paths = [Path(__file__), Path(__file__).with_name("clean_ablation_heads.py"),
              Path(__file__).with_name("clean_ablation_features.py"),
-             Path(__file__).with_name("multilabel_heads.py"),
-             Path(__file__).with_name("frozen_lora_layer_diagnostics.py")]
-    return {str(path.resolve()): sha(path) for path in paths if path.exists()}
+             Path(__file__).with_name("clean_ablation_backbone.py"),
+             Path(__file__).with_name("clean_ablation_metrics.py"),
+             Path(__file__).with_name("clean_ablation_queue.py")]
+    return {str(path.resolve()): sha(path) for path in paths}
 
 
 def verify_selection_lock(study):

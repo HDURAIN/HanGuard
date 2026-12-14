@@ -11,6 +11,4 @@ tqdm
 sentencepiece
 protobuf
 huggingface_hub
-fastapi==0.139.0
-uvicorn[standard]==0.51.0
-peft==0.18.1
+tokenizers==0.22.2

@@ -1,16 +1,20 @@
-# 历史归档
+# 历史版本
 
-本目录的压缩归档属于20260928历史整理。当前论文与后续实验轻量证据见[实验结果目录](../experiment_results/README.md)；20261025入口整理与核验见[仓库整理记录](../docs/repository_cleanup.md)。
+当前论文的训练及评估请使用[主分支说明](../README.md#复现步骤)。历史实现通过 Git 标签保留，原有文件路径、相互引用及实验记录可在对应版本中查阅。
 
-这里保存清理前的代码和必要来源证据，不是活动训练目录。所有归档均在项目根目录内部，清理不会处理服务器其他目录。
+| 版本 | 内容 |
+|---|---|
+| [`legacy-lora-20261214`](https://github.com/HDURAIN/HanGuard/tree/legacy-lora-20261214) | 整理前的完整代码快照（`e3763e6`），含早期 LoRA 训练、导出与推理服务、旧测试和研究过程记录。该快照也包含当时的论文实验代码。 |
+| [`dataset-v1.0.0`](https://github.com/HDURAIN/HanGuard/releases/tag/dataset-v1.0.0) | 主实验数据发布页。复现新版时使用该页的数据附件，代码版本见[复现步骤](../README.md#复现步骤)。 |
 
-- `repository_before_cleanup_20260928.tar.gz`：清理前的脚本、测试、README 和研究文档；对应 JSON 保存归档 SHA256。
-- `data_before_repair_20260928.tar.gz`：翻译修复依赖的历史三份 split 与元数据。归档不作为默认训练输入。
-- `old_experiments_20260928.tar.gz`：被清理实验的轻量协议、摘要、预测和审计材料。旧大权重、特征缓存不在该归档中。
-- `legacy_misc_20260928.tar.gz`：根目录旧 `final_*` 三集及类别权重、`legacy` 下的历史脚本与日志，已退出活动目录。
-- `old_root_artifacts_20260928.tar.gz`：旧输出根目录日志、运行标记与历史评估文件。
-- `source_provenance/`：历史 WildGuard 原文恢复所需的最小本地辅助资料。
+## 查阅旧版
 
-精确成员、归档校验与删除记录见 `outputs/repository_cleanup_20260928/`。已完成实验的原协议和保留代码快照保持原样；新训练入口只向新目录注册，不修改历史哈希。恢复旧流程时应使用对应快照，不能混用清理后的新代码与历史注册信息。
+[旧版训练指南](https://github.com/HDURAIN/HanGuard/blob/legacy-lora-20261214/docs/training.md) · [部署说明](https://github.com/HDURAIN/HanGuard/blob/legacy-lora-20261214/README.md#推理与部署) · [实验记录](https://github.com/HDURAIN/HanGuard/tree/legacy-lora-20261214/experiment_results) · [早期整理记录](https://github.com/HDURAIN/HanGuard/blob/legacy-lora-20261214/archive/README.md)
 
-归档文件仅本地保存，不进入 Git。若需要完全重现旧权重训练，须从对应数据和代码快照重新运行；清理不承诺保存每个旧检查点。
+如需单独查阅旧版，可在另一个目录中检出对应标签。
+
+```bash
+git clone --depth 1 --branch legacy-lora-20261214 https://github.com/HDURAIN/HanGuard.git HanGuard-legacy
+```
+
+旧版先训练 LoRA 适配器和二分类头，再冻结适配后的基座训练五分类头。旧推理包与本版冻结基座的分类头格式不同，评测结果也应按各自数据和协议解读。标签只保留当时已提交的文件，未公开的模型权重、缓存、服务器备份及旧版专用数据不随标签提供。继续中断任务时请使用启动该任务的原目录和原代码版本。

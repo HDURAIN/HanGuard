@@ -13,9 +13,14 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import math
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import statistics
+import sys
+
+if __package__ in (None, ''):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.hanguard.clean_ablation_io import local_archive
 from typing import Any
 
 
@@ -274,7 +279,7 @@ def tables(study: Path, root: Path) -> tuple[list[dict], list[dict], list[dict]]
 
 
 def readme(index: dict, means: list[dict]) -> str:
-    text = f'''# 全新缓存与训练的消融实验（20261022）
+    text = f'''# HanGuard 消融实验
 
 当前状态：**{index['status']}**。协议登记：**{index['registered']}**；注册源码核验：**{index['frozen_sources']['status']}**。
 
@@ -308,13 +313,12 @@ def readme(index: dict, means: list[dict]) -> str:
             macro = f"{entry['mean_macro_f1_percent']:.4f} ± {entry['sample_std_macro_f1_pp']:.4f}" if 'mean_macro_f1_percent' in entry else 'pending'
             text += f"| `{entry['arm']}` | {entry['status']} | {accuracy} | {macro} |\n"
         text += '\n'
-    return text + '''逐种子结果见 [results_summary.csv](results_summary.csv)，三种子汇总见 [seed_summary.csv](seed_summary.csv)，完成状态见 [coverage.csv](coverage.csv)。[index.json](index.json) 保存运行状态快照和源码核验；[manifest.json](manifest.json) 记录每项源文件及归档 SHA256。
+    return text + f'''逐种子结果见 [results_summary.csv](results_summary.csv)，三种子汇总见 [seed_summary.csv](seed_summary.csv)，完成状态见 [coverage.csv](coverage.csv)。[index.json](index.json) 保存运行状态快照和源码核验；[manifest.json](manifest.json) 记录每项源文件及归档 SHA256。
 
 `artifacts/` 只保存新研究的协议、状态、小型选择和结果 JSON、注册 Python 源码以及无原文的数值预测 CSV。不包含原文、特征、模型权重和日志。
 
 ```bash
-python scripts/hanguard/package_clean_ablation_results.py
-python scripts/hanguard/package_clean_ablation_results.py --verify
+python scripts/hanguard/package_clean_ablation_results.py --verify --study "{index['study']}"
 ```
 '''
 
@@ -322,7 +326,10 @@ python scripts/hanguard/package_clean_ablation_results.py --verify
 def refresh(root: Path, study: Path | None = None, archive: Path | None = None) -> dict:
     root = root.resolve()
     study = (root / DEFAULT_STUDY if study is None else study).resolve()
-    archive = (root / DEFAULT_ARCHIVE if archive is None else archive).resolve()
+    default = local_archive(root, study)
+    archive = default if archive is None else archive.resolve()
+    if archive.is_relative_to(root / 'experiment_results'):
+        raise ValueError('Published results are read-only; use an archive under outputs/')
     study.relative_to(root)
     archive.relative_to(root)
     if study == archive or study in archive.parents or archive in study.parents:
@@ -355,7 +362,7 @@ def refresh(root: Path, study: Path | None = None, archive: Path | None = None) 
             metadata = export_predictions(source, target)
         if sha256(source) != before:
             raise RuntimeError(f'Input changed during packaging: {relative}')
-        records.append(dict(path=str(target.relative_to(archive)), source=str(relative),
+        records.append(dict(path=target.relative_to(archive).as_posix(), source=relative.as_posix(),
                             source_sha256=before, sha256=sha256(target), **metadata))
     paths = set(study.glob('*.json'))
     paths.update((study / 'analysis').rglob('*.json'))
@@ -390,7 +397,7 @@ def refresh(root: Path, study: Path | None = None, archive: Path | None = None) 
     complete = bool(coverage) and all(row['status'] == 'complete' for row in coverage)
     state = read_json(study / 'state.json') if (study / 'state.json').is_file() else {}
     index = dict(schema='hanguard_clean_ablation_evidence_v1', generated_at=datetime.now(timezone.utc).isoformat(),
-                 study=str(study.relative_to(root)), registered=(study / 'protocol.json').is_file(),
+                 study=study.relative_to(root).as_posix(), registered=(study / 'protocol.json').is_file(),
                  status='complete' if complete else 'pending', complete=complete,
                  tasks=list(TASKS), seeds=list(SEEDS), arms=list(ARMS), systems=list(SYSTEMS),
                  formal_heads=54, linear_probes=192, scopes=SCOPES, coverage=coverage,
@@ -439,7 +446,7 @@ def verify(archive: Path) -> dict:
                 columns = next(csv.reader(stream), [])
             if safe_columns(columns) != columns:
                 raise ValueError('Unsafe prediction column')
-    actual = {str(path.relative_to(archive)) for path in archive.rglob('*') if path.is_file()}
+    actual = {path.relative_to(archive).as_posix() for path in archive.rglob('*') if path.is_file()}
     if actual != seen | {'manifest.json'}:
         raise ValueError('Unlisted or missing archive file')
     index = read_json(archive / 'index.json')
@@ -450,9 +457,11 @@ def verify(archive: Path) -> dict:
             # Absolute registrations preserve the repository suffix in the
             # source manifest; portable bundles verify that suffix, not the
             # machine-specific repository location.
+            # A Linux absolute registration must also verify on Windows.
+            path = PureWindowsPath(registered_path) if '\\' in registered_path else PurePosixPath(registered_path)
             matches = [entry for source, entry in source_records.items()
-                       if source == registered_path or (Path(registered_path).is_absolute()
-                          and Path(registered_path).as_posix().endswith('/' + source))]
+                       if source == path.as_posix() or (path.is_absolute()
+                          and path.as_posix().endswith('/' + source))]
             if len(matches) != 1 or matches[0]['sha256'] != registered_digest:
                 raise ValueError(f'Archived registered source differs: {registered_path}')
         if bindings and (not index['frozen_sources']['passed'] or len(bindings) != index['frozen_sources']['registered_sources']):
@@ -470,8 +479,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
     root = args.root.resolve()
     study = None if args.study is None else (root / args.study).resolve()
-    archive = (root / (args.archive or DEFAULT_ARCHIVE)).resolve()
-    result = verify(archive) if args.verify else refresh(root, study, archive)
+    archive = (root / args.archive).resolve() if args.archive else None
+    if args.verify:
+        target = archive or (local_archive(root, study) if study else root / DEFAULT_ARCHIVE)
+        result = verify(target)
+    else:
+        result = refresh(root, study, archive)
     print(json.dumps(result if args.verify else {key: result[key] for key in ('status', 'registered', 'complete', 'frozen_sources')}, ensure_ascii=False))
 
 

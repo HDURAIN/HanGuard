@@ -7,7 +7,6 @@ and scientific settings belong to qwen3guard_clean_eval.py's fresh protocol.
 from __future__ import annotations
 
 import argparse
-import fcntl
 import hashlib
 import json
 import os
@@ -175,6 +174,7 @@ def pending_work(progress):
 
 
 def run(args):
+    import fcntl
     output = args.output.resolve()
     if not (output / "protocol.json").exists():
         raise ValueError("Initialize the new evaluator protocol before launching the queue")

@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager
-import fcntl
 import gc
 import hashlib
 import json
@@ -25,30 +24,15 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from scripts.hanguard import frozen_base_readout_study as base
-from scripts.hanguard import ab_readout_parallel_queue as inventory
+from scripts.hanguard import clean_ablation_backbone as base
+from scripts.hanguard import clean_ablation_queue as inventory
+from scripts.hanguard.clean_ablation_queue import read, sha, write as dump
 from scripts.hanguard import clean_ablation_runtime as runtime
 
 SCHEMA = 'hanguard_clean_joint_all_blocks_full_tokens_v1'
 PREPARED_FILES = ('token_ids.npy', 'offsets.npy', 'lengths.npy',
                   'metadata.parquet', 'batch_plan.json')
 PAYLOAD_FILES = ('last.npy', 'tokens.npy', 'rows.npy', 'lengths.npy', 'offsets.npy', 'row_identity.json')
-
-
-def read(path):
-    return json.loads(Path(path).read_text())
-
-
-def dump(path, value):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(f'{path.name}.{os.getpid()}.{time.time_ns()}.tmp')
-    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n')
-    temporary.replace(path)
-
-
-def sha(path):
-    return base.sha(path)
 
 
 def _within(path, root):
@@ -101,6 +85,8 @@ def _folder(study, split):
 
 @contextmanager
 def _lock(folder):
+    import fcntl
+
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     with (folder / 'claims.lock').open('a+') as stream:
@@ -188,7 +174,7 @@ def prepare(study, split):
         meta['label'] = frame.prompt_harm_label.eq('harmful').astype(np.int8)
         meta['prompt_tokens'] = lengths
         order = np.argsort(lengths, kind='stable')
-        groups = [g.tolist() for g in base.legacy.microbatches(order, lengths,
+        groups = [g.tolist() for g in base.microbatches(order, lengths,
             extraction['token_budget'], extraction['max_micro'], extraction['pad_multiple'])]
         chunks = []
         groups_per_chunk = int(extraction.get('groups_per_chunk', extraction.get('group_chunk_size', 32)))
@@ -249,7 +235,7 @@ def _prepared(study, split):
     meta = pd.read_parquet(folder / 'metadata.parquet')
     groups = plan['groups']
     coverage = np.concatenate([np.asarray(g, np.int64) for g in groups])
-    expected = [g.tolist() for g in base.legacy.microbatches(np.argsort(lengths, kind='stable'), lengths,
+    expected = [g.tolist() for g in base.microbatches(np.argsort(lengths, kind='stable'), lengths,
         protocol['extraction']['token_budget'], protocol['extraction']['max_micro'], protocol['extraction']['pad_multiple'])]
     if (tokens.dtype != np.int32 or offsets.dtype != np.int64 or lengths.dtype != np.int32
             or offsets.shape != (len(lengths) + 1,) or offsets[0] != 0
@@ -335,7 +321,7 @@ def _signature(values):
 
 def _capture_group(capture, data, group, tokenizer, plan, device):
     group = np.asarray(group, np.int64)
-    batch = base.legacy.make_batch(data, group, tokenizer, plan['extraction'], device=device)
+    batch = base.make_batch(data, group, tokenizer, plan['extraction'], device=device)
     last, tokens = capture(batch)
     last, tokens = np.asarray(last), np.asarray(tokens)
     if (last.shape != (len(group), plan['num_layers'], plan['hidden_size'])

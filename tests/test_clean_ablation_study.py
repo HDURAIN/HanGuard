@@ -9,13 +9,13 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 from scripts.hanguard import clean_ablation_study as study
-from scripts.hanguard import frozen_base_readout_study as base
+from scripts.hanguard import clean_ablation_backbone as base
 
 
 class CleanStudyTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
         self.output = self.root / 'outputs/hanguard_clean_ablation_fixture'
         self.output.mkdir(parents=True)
         self.data = self.output / 'data'
@@ -46,7 +46,7 @@ class CleanStudyTests(unittest.TestCase):
                 'cuda_cache_path': str(self.output / 'runtime/cuda_cache')})
         self.save_protocol()
         study.write(self.output / 'state.json', {'state': 'registered'})
-        self.fake_identity = dict(pid=os.getpid(), uid=os.getuid(), start_time_ticks=100,
+        self.fake_identity = dict(pid=os.getpid(), uid=1000, start_time_ticks=100,
             command_sha256='a' * 64, argv=['synthetic'], cwd=str(study.ROOT))
 
     def tearDown(self):
@@ -283,7 +283,8 @@ class CleanStudyTests(unittest.TestCase):
         child = MagicMock()
         child.pid = 7777
         child.poll.return_value = None
-        with patch.object(study.subprocess, 'Popen', return_value=child) as popen:
+        with patch.object(study.subprocess, 'Popen', return_value=child) as popen, \
+             patch.object(study.os, 'getuid', return_value=self.fake_identity['uid'], create=True):
             def exact(pid):
                 return dict(self.fake_identity, pid=pid, argv=popen.call_args.args[0])
             with patch.object(study, 'identity', side_effect=exact):

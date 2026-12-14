@@ -57,14 +57,12 @@ def label_arrays(frame, *, require_type_mask=False):
 def release_contract(directory):
     """Require completed, hash-bound QA for an explicitly remediated release.
 
-    Legacy data keeps its existing QA rules in current_training. This function
-    never creates an activation pointer or writes a release artifact.
     """
     directory = Path(directory)
     manifest_path = directory / 'manifest.json'
     if not manifest_path.is_file():
         return {}
-    manifest = json.loads(manifest_path.read_text())
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
     declared = manifest.get('dataset_contract')
     if declared is None:
         return {}
@@ -76,7 +74,7 @@ def release_contract(directory):
     qa_path = directory / 'release_qa.json'
     if not qa_path.is_file():
         raise ValueError('Remediated dataset requires completed release QA before training registration')
-    qa = json.loads(qa_path.read_text())
+    qa = json.loads(qa_path.read_text(encoding='utf-8'))
     if qa.get('release_status') != 'qa_complete_with_documented_limitations':
         raise ValueError('Remediated dataset release QA is not complete')
     manifest_hashes = [qa[key] for key in ('manifest_sha256', 'dataset_manifest_sha256') if key in qa]
@@ -93,61 +91,3 @@ def release_contract(directory):
         if hashes[split] != sha(directory / f'{split}.parquet'):
             raise ValueError(f'Remediated release QA {split} hash differs')
     return dict(dataset_contract=declared, dataset_version=version)
-
-
-def category_parent_lineage(directory, parent):
-    """Verify a category subset inherits its binary parent's actual splits.
-
-    Legacy category/legacy binary combinations keep their historical contract.
-    A remediated binary parent requires an explicit versioned subset, so an old
-    category test cannot silently reuse examples from the parent's new train.
-    """
-    directory = Path(directory)
-    path = directory / 'manifest.json'
-    manifest = json.loads(path.read_text()) if path.is_file() else {}
-    declared = manifest.get('parent_dataset_version')
-    parent_dir = Path(parent['data_dir']) if parent.get('data_dir') else None
-    parent_manifest_path = parent_dir / 'manifest.json' if parent_dir is not None else None
-    parent_manifest = (json.loads(parent_manifest_path.read_text())
-                       if parent_manifest_path is not None and parent_manifest_path.is_file() else {})
-    remediated_parent = (parent.get('dataset_contract') == CONTRACT or
-                        parent_manifest.get('dataset_contract') == CONTRACT)
-    if declared is None and not remediated_parent:
-        return {}, {}
-    if (not isinstance(declared, str) or not declared.strip() or not remediated_parent or
-            parent_dir is None or parent_dir.name != declared):
-        raise ValueError('Category data requires its matching remediated binary parent dataset version; old/new data cannot be mixed')
-    release = release_contract(parent_dir)
-    if parent.get('dataset_version') != declared or release.get('dataset_version') != declared:
-        raise ValueError('Category parent_dataset_version differs from the registered binary parent release')
-    for key in ('parent_manifest_sha256', 'parent_dataset_manifest_sha256'):
-        if key in manifest and manifest[key] != sha(parent_manifest_path):
-            raise ValueError('Category subset parent manifest hash differs')
-    expected = parent.get('data_sha256', parent.get('data_hashes', {}))
-    if set(expected) == {f'{split}.parquet' for split in SPLITS}:
-        expected = {split: expected[f'{split}.parquet'] for split in SPLITS}
-    if set(expected) != set(SPLITS):
-        raise ValueError('Remediated binary parent must register all three split hashes')
-    bindings = {str(parent_manifest_path): sha(parent_manifest_path),
-                str(parent_dir / 'release_qa.json'): sha(parent_dir / 'release_qa.json')}
-    counts = {}
-    for split in SPLITS:
-        parent_path = parent_dir / f'{split}.parquet'
-        if sha(parent_path) != expected[split]:
-            raise ValueError(f'Registered binary parent {split} data changed')
-        bindings[str(parent_path)] = expected[split]
-        source = pd.read_parquet(parent_path).set_index('base_id')
-        subset = pd.read_parquet(directory / f'{split}.parquet').set_index('base_id')
-        if not source.index.is_unique or not subset.index.is_unique or not subset.index.isin(source.index).all():
-            raise ValueError(f'Category {split} IDs are not a subset of the binary parent same split')
-        matched = source.loc[subset.index]
-        for column in ('prompt', 'source', 'prompt_harm_label', 'split'):
-            if not subset[column].equals(matched[column]):
-                raise ValueError(f'Category {split} {column} differs from its binary parent same split')
-        categories, _, _ = label_arrays(subset)
-        parent_categories, _, _ = label_arrays(matched, require_type_mask=True)
-        if (categories < 0).any() or not np.array_equal(categories, parent_categories):
-            raise ValueError(f'Category {split} changed inherited known type labels')
-        counts[split] = len(subset)
-    return dict(parent_dataset_version=declared, parent_data_dir=str(parent_dir),
-                category_same_split_parent_rows_verified=counts), bindings

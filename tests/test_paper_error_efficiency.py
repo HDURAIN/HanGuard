@@ -202,7 +202,7 @@ class OnlineTests(unittest.TestCase):
 
     def test_complete_benchmark_fake_backbones_produce_registered_results_and_receipt(self):
         from scripts.hanguard import clean_ablation_runtime as runtime
-        from scripts.hanguard import frozen_base_readout_study as base
+        from scripts.hanguard import clean_ablation_backbone as base
         class Batch(dict):
             @property
             def input_ids(self): return self['input_ids']
