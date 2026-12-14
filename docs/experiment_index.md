@@ -29,4 +29,4 @@
 
 [论文实验稿](paper_experiments_20261025.md)和[补充材料](paper_supporting_evidence_20261025.md)保留实验归档时的内容，文件校验值见[论文材料清单](../experiment_results/20261025_paper_ready/manifest.json)。其中的 `outputs/` 路径指向原实验计算机的工作目录，公开仓库仅包含选定的归档文件。请通过上表查阅对应的协议、预测和统计结果。
 
-不同日期的对照实验汇总见[结果说明](experiment_results_latest.md)和[数据表](../experiment_results/20261105_latest/)。早期 LoRA 方案的训练和评测保存在[历史版本](https://github.com/HDURAIN/HanGuard/tree/legacy-lora-20261214)中。
+不同日期的对照实验汇总见[结果说明](experiment_results_latest.md)和[数据表](../experiment_results/20261105_latest/)。早期 LoRA 方案的训练和评测保存在[历史版本](https://github.com/HDURAIN/HanGuard/tree/legacy-lora-20261019)中。

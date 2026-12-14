@@ -348,7 +348,7 @@ WildGuardMix 的翻译采用模型辅助方式，保留原文、译文和修订�
 
 ## 未来改进路线
 
-- [ ] **基座模型与分类头联合训练**　以仅训练分类头的方案为基线，比较 LoRA 微调、部分层微调和全参数微调的分类效果、训练耗时与峰值显存占用。
+- [ ] **[基座模型与分类头联合训练](https://github.com/HDURAIN/HanGuard/tree/finetune-classifier-heads)**　以仅训练分类头的方案为基线，比较 LoRA 微调、部分层微调和全参数微调的分类效果、训练耗时与峰值显存占用。
 - [ ] **难例挖掘与数据增强**　重点复核第 1、4、5 类之间易混淆的训练样本，补充不同语境下的对照样本，评估各类别召回率和宏平均 F1 的变化。
 - [ ] **电力场景评估**　结合天津电力的业务流程和权限要求，构建独立评测集，评估越狱请求检出率和正常业务请求误拦截率。
 
@@ -358,4 +358,4 @@ WildGuardMix 的翻译采用模型辅助方式，保留原文、译文和修订�
 
 ## 历史版本
 
-早期 LoRA 方案的训练、导出、命令行推理和 HTTP 服务保存在 [`legacy-lora-20261214`](https://github.com/HDURAIN/HanGuard/tree/legacy-lora-20261214)。旧版接口无法直接加载本版分类头。版本说明及历史结果见[归档索引](archive/README.md)。
+早期 LoRA 方案的训练、导出、命令行推理和 HTTP 服务保存在 [`legacy-lora-20261019`](https://github.com/HDURAIN/HanGuard/tree/legacy-lora-20261019)。旧版接口无法直接加载本版分类头。版本说明及历史结果见[归档索引](archive/README.md)。

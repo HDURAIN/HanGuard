@@ -10,4 +10,4 @@
 | 查阅补充研究 | [SIREN 对照方法](siren_same_backbone_20261105.md) · [对照结果](siren_same_backbone_results_20261105.md) · [字词扰动评测的公开范围](../data/safety_perturbation_test_20261104/README.md) |
 | 阅读实现或运行测试 | [脚本说明](../scripts/hanguard/README.md) · [测试说明](../tests/README.md) |
 
-[更新日志](CHANGELOG.md)记录了当前方案与数据构成。早期 LoRA 训练、推理接口及其评测记录保存在[历史版本](https://github.com/HDURAIN/HanGuard/tree/legacy-lora-20261214)中。
+[更新日志](CHANGELOG.md)记录了当前方案与数据构成。早期 LoRA 训练、推理接口及其评测记录保存在[历史版本](https://github.com/HDURAIN/HanGuard/tree/legacy-lora-20261019)中。
