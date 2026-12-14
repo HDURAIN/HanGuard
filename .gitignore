@@ -9,6 +9,8 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .cache/
+start_claude.sh
+.claude/settings.local.json
 .DS_Store
 Thumbs.db
 *~
@@ -20,8 +22,7 @@ Thumbs.db
 # Model weights and reproducible training outputs stay local.
 models/
 checkpoints/
-outputs/*
-!outputs/.gitkeep
+outputs/
 *.safetensors
 *.bin
 *.pt
