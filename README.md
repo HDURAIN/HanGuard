@@ -4,15 +4,19 @@ HanGuard 是面向大语言模型的中文输入安全分类器。它判断用�
 
 主实验使用 Qwen3.5-4B 提取文本特征，固定其参数，仅训练两个分类头。三次实验采用不同的随机种子，二分类和五分类在各自测试集上的平均准确率分别为 **96.12%** 和 **83.13%**。
 
-[**复现步骤**](#复现步骤) · [数据集](#数据集) · [模型方法](#模型方法) · [实验结果](#实验结果) · [补充实验](#补充实验) · [未来改进路线](#未来改进路线) · [更新日志](docs/CHANGELOG.md)
+[**复现步骤**](#复现步骤) · [断点续训](#断点续训) · [实验结果](#实验结果) · [模型方法](#模型方法) · [数据集](#数据集) · [补充实验](#补充实验) · [未来改进路线](#未来改进路线)
 
-| 我想做什么 | 从哪里开始 |
+## 版本选择
+
+| 版本 | 用途 |
 |---|---|
-| 从头训练并复现论文结果 | [配置环境并开始训练](#1-配置训练环境) · [下载数据集](https://github.com/HDURAIN/HanGuard/releases/tag/dataset-v1.0.0) |
-| 继续中断的训练 | [从已有进度恢复](#断点续训) |
-| 核对论文表格和实验记录 | [消融实验](#消融实验) · [离线校验](#校验公开结果) · [实验索引](docs/experiment_index.md) |
+| [`main`](https://github.com/HDURAIN/HanGuard) | 查看当前研究方法、实验结果和维护中的复现指南 |
+| [`paper-v1.0.1`](https://github.com/HDURAIN/HanGuard/tree/paper-v1.0.1) | 使用论文代码[从头训练](#1-配置训练环境)、[继续训练](#断点续训)或[离线校验结果](#校验公开结果) |
+| [`dataset-v1.0.0`](https://github.com/HDURAIN/HanGuard/tree/dataset-v1.0.0) | 核对数据划分，从 [Release 附件](https://github.com/HDURAIN/HanGuard/releases/tag/dataset-v1.0.0)下载三份 Parquet 文件 |
+| [`experimental`](https://github.com/HDURAIN/HanGuard/tree/experimental) | 查看基座微调与分类头联合训练的研究计划和进展 |
+| [`legacy-lora-20261019`](https://github.com/HDURAIN/HanGuard/tree/legacy-lora-20261019) | 查阅已归档的两阶段 LoRA 训练、推理包导出与部署接口 |
 
-当前版本提供论文训练和评估代码。复现主实验只需 Qwen3.5-4B 和一份主实验数据包。训练完成后自动评估两个任务，无需另行训练部署模型。
+**首次复现**　使用 `paper-v1.0.1`、Qwen3.5-4B 和 `dataset-v1.0.0` 即可。主实验自动训练并评估两个分类头，无需另行训练部署模型。若只想核对论文表格，可直接查阅[消融实验](#消融实验)和[实验索引](docs/experiment_index.md)。
 
 ## 模型方法
 
@@ -127,7 +131,7 @@ modelscope download Qwen/Qwen3.5-4B \
 
 ### 3. 下载并校验训练数据
 
-[HanGuard Dataset v1.0.0（ZIP，260 MB）](https://github.com/HDURAIN/HanGuard/releases/download/dataset-v1.0.0/HanGuard-Dataset-v1.0.0.zip) · [SHA-256 校验文件](https://github.com/HDURAIN/HanGuard/releases/download/dataset-v1.0.0/HanGuard-Dataset-v1.0.0.zip.sha256) · [发布页](https://github.com/HDURAIN/HanGuard/releases/tag/dataset-v1.0.0)
+[HanGuard Dataset v1.0.0（ZIP，约 260 MiB）](https://github.com/HDURAIN/HanGuard/releases/download/dataset-v1.0.0/HanGuard-Dataset-v1.0.0.zip) · [SHA-256 校验文件](https://github.com/HDURAIN/HanGuard/releases/download/dataset-v1.0.0/HanGuard-Dataset-v1.0.0.zip.sha256) · [发布页](https://github.com/HDURAIN/HanGuard/releases/tag/dataset-v1.0.0)
 
 数据包已包含划分好的训练集、验证集和测试集。若已手动将压缩包和校验文件保存到仓库根目录，只需执行最后两行命令。
 
@@ -229,7 +233,7 @@ python scripts/hanguard/clean_ablation_study.py status --output "$OUT"
 python scripts/hanguard/clean_ablation_study.py run --output "$OUT"
 ```
 
-程序复用已校验的特征分块和已完成任务。分类头和线性探针从最近保存的完整训练轮次继续，未保存的部分会重新计算。若状态为 `requires_review`，请先查看 `$OUT/state.json` 中的失败原因。已在旧版代码下启动的任务应继续使用原代码版本。
+程序复用已校验的特征分块和已完成任务。分类头和线性探针从最近保存的完整训练轮次继续，未保存的部分会重新计算。若状态为 `requires_review`，请先查看 `$OUT/state.json` 中的失败原因。若分词准备阶段只写入了部分文件且缺少 `plan.json`，请先排查未完成的准备步骤。旧版 LoRA 任务请按[旧版续训说明](https://github.com/HDURAIN/HanGuard/blob/legacy-lora-20261019/README.md#断点续训)在原代码下恢复。
 
 ### 校验公开结果
 
@@ -244,25 +248,29 @@ python scripts/hanguard/package_clean_ablation_results.py --verify
 
 ## 补充实验
 
-[实验索引](docs/experiment_index.md)列出了各项实验的测试范围、指标和公开材料。以下是原调度脚本要求的**单卡空闲显存**，含预留空间。实际峰值随模型、批量及输入长度变化。
+以下实验可按需开展。表中数值为原调度程序要求的**单卡空闲显存**，包含预留空间。各任务独立调度，无需将显存要求相加。实际峰值随模型、批量和输入长度变化。
 
-| 任务 | 空闲显存 | 附加条件 |
+| 实验 | 单卡空闲显存 | 需另行准备的材料 |
 |---|---:|---|
-| 均值池化、共享注意力对照 | ≥8 GiB | 使用主实验已生成的特征缓存 |
-| MacBERT 五分类 | ≥14 GiB | 另需 Chinese-MacBERT-base 权重 |
-| 原生 Qwen3Guard 二分类 | ≥22 GiB | 另需 Qwen3Guard-Gen-4B 权重，采用[共享调度配置](experiment_results/20261025_qwen3guard_clean_test_v2/ADMISSION.md) |
-| 在线推理效率测量 | ≥40 GiB | 使用无其他计算进程的显卡，加载基座、分类头和对照模型 |
-| 已有预测的错误分析 | 无需 GPU | 使用 CPU 汇总 |
+| 均值池化、共享注意力对照 | ≥8 GiB | 本地生成的主实验特征缓存 |
+| MacBERT 五分类 | ≥14 GiB | `models/chinese-macbert-base/` 中的模型、分词器及来源记录 |
+| 原生 Qwen3Guard 二分类 | 空卡 ≥20 GiB，共享卡 ≥22 GiB | `models/Qwen3Guard-Gen-4B/` 中的权重和分词器 |
+| 在线推理效率测量 | 空卡 ≥40 GiB | 基座、分类头及对照模型的权重和运行记录 |
+| 已有预测的错误分析 | 无需 GPU | 主实验与 Qwen3Guard 的预测和运行记录 |
 
-部分补充脚本默认从 `outputs/hanguard_clean_ablation_20261022/` 读取原实验产物。使用上文生成的结果时，请按[脚本说明](scripts/hanguard/README.md)指定实际的主实验目录。原实验的模型权重和特征缓存未随仓库发布。
+部分脚本默认读取 `outputs/hanguard_clean_ablation_20261022/`。若主实验保存在其他目录，请按[脚本说明](scripts/hanguard/README.md#补充实验)传入 `--parent "$OUT"` 或 `--study "$OUT"`。公开结果表无法替代本地生成的权重、缓存和预测。单独运行池化对照或 MacBERT 的 `worker` 时，也可选择 `--device cpu`。
 
-[调度参数](scripts/hanguard/paper_followup_study.py) · [推理效率测量](experiment_results/20261025_paper_followups/analysis/efficiency.csv) · [扰动评测公开范围](data/safety_perturbation_test_20261104/README.md)
+[调度参数](scripts/hanguard/paper_followup_study.py) · [Qwen3Guard 空卡调度](scripts/hanguard/qwen3guard_clean_queue.py) · [共享卡调度](experiment_results/20261025_qwen3guard_clean_test_v2/ADMISSION.md) · [效率实测数据](experiment_results/20261025_paper_followups/analysis/efficiency.csv)
+
+**归档实验的资源要求**　[原生 SIREN](experiment_results/20261026_siren_native/protocol.json) 使用至少 28 GiB 空闲显存。[同基座 SIREN](experiment_results/20261105_siren_same_backbone/protocols/protocol.json) 按配置分档，特征提取为 20 或 28 GiB，分类头训练和评估为 8 或 12 GiB。这些数值来自原实验协议。可用材料及限制见[实验索引](docs/experiment_index.md)。
+
+**字词扰动评测**　[六类扰动测试](docs/experiment_results_latest.md#六类扰动测试)用于评估论文模型的鲁棒性。当前可查阅评测结果，[完整测试集和构建工具尚未公开](data/safety_perturbation_test_20261104/README.md#复现限制)。此项不参与主实验训练或模型选择。
 
 ## 数据集
 
 [主实验数据集](docs/CHANGELOG.md#二数据集)共包含 **83,502 条中文请求**。二分类使用全部样本，五分类使用其中 **21,800 条**具有明确风险类别标签的有害请求。两项任务共用同一个数据包。
 
-[下载 HanGuard Dataset v1.0.0（ZIP，260 MB）](https://github.com/HDURAIN/HanGuard/releases/download/dataset-v1.0.0/HanGuard-Dataset-v1.0.0.zip) · [下载与校验命令](#3-下载并校验训练数据) · [数据清单](data/three_source_remediated_20261012/manifest.json)
+[下载 HanGuard Dataset v1.0.0（ZIP，约 260 MiB）](https://github.com/HDURAIN/HanGuard/releases/download/dataset-v1.0.0/HanGuard-Dataset-v1.0.0.zip) · [下载与校验命令](#3-下载并校验训练数据) · [数据清单](data/three_source_remediated_20261012/manifest.json)
 
 ### 来源与构成
 
@@ -344,11 +352,11 @@ WildGuardMix 的翻译采用模型辅助方式，保留原文、译文和修订�
 
 为评估模型对字词变化的鲁棒性，我们从主实验测试集中抽取有害请求和无害请求各 500 条。每条原文分别生成 6 个变体，扰动方式包括同音同调字替换、拼音首字母替换、形近异音字替换、词内分隔、无声调全拼和汉字拆分。
 
-[该测试集](data/safety_perturbation_test_20261104/README.md)共包含 **1,000 条原文和 6,000 条变体**。变体仅经过自动审核。该测试集单独用于鲁棒性评估，未参与模型训练、模型选择或阈值确定，也未收录在主实验数据包中。完整变体及构建、审计脚本尚未发布。复现主实验时可跳过该项评测。
+[该测试集](data/safety_perturbation_test_20261104/README.md)共包含 **1,000 条原文和 6,000 条变体**。变体仅经过自动审核。该测试集单独用于鲁棒性评估，未参与模型训练、模型选择或阈值确定，也未收录在主实验数据包中。完整变体、逐条编辑和审核记录，以及构建、审计和测试脚本尚未发布。复现主实验时可跳过该项评测。
 
 ## 未来改进路线
 
-我们将在[探索分支 `experimental`](https://github.com/HDURAIN/HanGuard/tree/experimental) 上验证新方案。复现论文结果请使用 [`paper-v1.0.1`](https://github.com/HDURAIN/HanGuard/tree/paper-v1.0.1)。
+首项研究的设计与进展见[探索分支](https://github.com/HDURAIN/HanGuard/tree/experimental)。
 
 - [ ] **基座模型与分类头联合训练**　以仅训练分类头的方案为基线，比较 LoRA 微调、部分层微调和全参数微调的分类效果、训练耗时与峰值显存占用。
 - [ ] **难例挖掘与数据增强**　重点复核第 1、4、5 类之间易混淆的训练样本，补充不同语境下的对照样本，评估各类别召回率和宏平均 F1 的变化。
@@ -356,8 +364,4 @@ WildGuardMix 的翻译采用模型辅助方式，保留原文、译文和修订�
 
 ## 文档与开发
 
-[文档导航](docs/README.md) · [数据说明](data/README.md) · [脚本说明](scripts/hanguard/README.md) · [CPU 测试](tests/README.md) · [实验结果目录](experiment_results/README.md)
-
-## 历史版本
-
-早期 LoRA 方案的训练、导出、命令行推理和 HTTP 服务保存在 [`legacy-lora-20261019`](https://github.com/HDURAIN/HanGuard/tree/legacy-lora-20261019)。旧版接口无法直接加载本版分类头。版本说明及历史结果见[归档索引](archive/README.md)。
+[文档导航](docs/README.md) · [数据说明](data/README.md) · [脚本说明](scripts/hanguard/README.md) · [CPU 测试](tests/README.md) · [实验结果目录](experiment_results/README.md) · [更新日志](docs/CHANGELOG.md) · [版本与归档](archive/README.md)

@@ -1,13 +1,22 @@
-# 历史版本
+# 版本与归档
 
-当前论文的训练及评估请使用[主分支说明](../README.md#复现步骤)。历史实现通过 Git 标签保留，原有文件路径、相互引用及实验记录可在对应版本中查阅。
+复现论文请使用 [`paper-v1.0.1` 的训练指南](https://github.com/HDURAIN/HanGuard/blob/paper-v1.0.1/README.md#复现步骤)和 [`dataset-v1.0.0` 的数据附件](https://github.com/HDURAIN/HanGuard/releases/tag/dataset-v1.0.0)。后续研究见[探索分支](https://github.com/HDURAIN/HanGuard/tree/experimental)。
 
-| 版本 | 内容 |
-|---|---|
-| [`legacy-lora-20261019`](https://github.com/HDURAIN/HanGuard/tree/legacy-lora-20261019) | 早期 LoRA 训练、导出与推理服务、旧测试、研究记录及当时的论文实验代码。 |
-| [`dataset-v1.0.0`](https://github.com/HDURAIN/HanGuard/releases/tag/dataset-v1.0.0) | 主实验数据发布页。复现新版时使用该页的数据附件，代码版本见[复现步骤](../README.md#复现步骤)。 |
+## 标签与提交号
 
-LoRA 归档标签的日期取自[2026 年 10 月 19 日的实验记录](https://github.com/HDURAIN/HanGuard/blob/legacy-lora-20261019/experiment_results/20261019_fusion_ablation/README.md)。当时的研究主线已转向冻结原始基座、仅训练分类头。归档保留的是 2026 年 12 月 14 日整理前的代码快照（`e3763e6`）。
+2026 年 12 月 14 日，三个标签分别更新了说明文档，训练代码、数据清单和实验结果均保持原样。下表列出本次调整前后的提交。已下载旧版本的读者可以继续使用原目录。中断的实验请在原环境和原检出版本下恢复。
+
+| 标签 | 用途 | 调整前 | 调整后 |
+|---|---|---|---|
+| `paper-v1.0.1` | 论文训练与评估 | [`5bc34b3`](https://github.com/HDURAIN/HanGuard/tree/5bc34b353e933475307ebc4c1fda5b2bc339411f) | [`1906ff2`](https://github.com/HDURAIN/HanGuard/tree/1906ff2acae888a4934039805f7618aa603840a8) |
+| `dataset-v1.0.0` | 数据下载与校验 | [`80aff54`](https://github.com/HDURAIN/HanGuard/tree/80aff548749f1193ca3af1e20d5ad781b0248d9d) | [`09e56d9`](https://github.com/HDURAIN/HanGuard/tree/09e56d9dab5194225f03a8d0530f7aab9a1f7e4b) |
+| `legacy-lora-20261019` | 旧版 LoRA 训练与部署 | [`e3763e6`](https://github.com/HDURAIN/HanGuard/tree/e3763e605fde844c9493aab30f404c0a4a85eadd) | [`b2d4d07`](https://github.com/HDURAIN/HanGuard/tree/b2d4d074d672705e8da0a854a54c39fed30a3962) |
+
+可在仓库根目录用 `git rev-parse HEAD` 记录完整提交号。数据包请按[数据说明](https://github.com/HDURAIN/HanGuard/tree/dataset-v1.0.0)校验。GitHub 自动生成的源码压缩包随文档更新，两个已上传的数据附件保持不变。
+
+## LoRA 归档日期
+
+[2026 年 10 月 19 日的实验记录](https://github.com/HDURAIN/HanGuard/blob/legacy-lora-20261019/experiment_results/20261019_fusion_ablation/README.md)明确采用冻结原始基座的研究路线。标签以该日期命名，保留了 2026 年 12 月 14 日仓库整理前的训练、导出、推理和实验代码。旧版入口已统一为 [`legacy-lora-20261019`](https://github.com/HDURAIN/HanGuard/tree/legacy-lora-20261019)。
 
 ## 查阅旧版
 
